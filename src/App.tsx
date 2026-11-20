@@ -24,6 +24,7 @@ import AiEngineeringModule from "./components/AiEngineeringModule";
 import GolangModule from "./components/GolangModule";
 import PythonModule from "./components/PythonModule";
 import CsFundamentalsModule from "./components/CsFundamentalsModule";
+import JavaFullStackModule from "./components/JavaFullStackModule";
 import QuickCommandReference from "./components/QuickCommandReference";
 import GlobalSearch from "./components/GlobalSearch";
 
@@ -52,7 +53,8 @@ type Module =
   | "ai"
   | "golang"
   | "python"
-  | "csfundamentals";
+  | "csfundamentals"
+  | "javafullstack";
 
 interface NavItem {
   id: Module;
@@ -118,6 +120,13 @@ const navItems: NavItem[] = [
     short: "Java",
     icon: "☕",
     description: "JVM, OOP, collections, Spring Boot, and APIs",
+  },
+  {
+    id: "javafullstack",
+    title: "Java Full Stack (2+ YOE)",
+    short: "Java FS",
+    icon: "🚀",
+    description: "75 interview Q&As: React, MUI, Axios, Java OOP, Spring Boot, PostgreSQL, Nginx & Scenarios",
   },
   {
     id: "sql",
@@ -285,6 +294,7 @@ export default function LearningApp() {
       "golang",
       "python",
       "csfundamentals",
+      "javafullstack",
     ];
     if (validModules.includes(segment as Module)) {
       return segment as Module;
@@ -387,6 +397,8 @@ export default function LearningApp() {
         return <PythonModule />;
       case "csfundamentals":
         return <CsFundamentalsModule />;
+      case "javafullstack":
+        return <JavaFullStackModule />;
       default:
         return <HomePage onNavigate={onNavigate} />;
     }
@@ -653,6 +665,9 @@ function HomePage({ onNavigate }: { onNavigate?: (moduleId: Module) => void }) {
           </li>
           <li className="flex gap-2">
             <span aria-hidden>✓</span> CS Fundamentals: TCP 3-way handshake, congestion control, DNS/TLS 1.3, paging, and deadlocks
+          </li>
+          <li className="flex gap-2">
+            <span aria-hidden>✓</span> Java Full Stack (2+ YOE): 75 interview Q&amp;As across React, MUI, Axios, Spring Boot, PostgreSQL, Nginx &amp; Scenarios
           </li>
         </ul>
       </section>

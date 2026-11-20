@@ -9,6 +9,7 @@ A comprehensive learning application for React.js, TypeScript, Node.js, Git & Gi
 - **Node.js** - 65 concepts including Express, databases, authentication, and deployment
 - **Git & GitHub** - 48 concepts covering version control and collaboration
 - **Next.js** - 20 concepts from fundamentals to advanced features
+- **Java Full Stack (2+ YOE)** - 75 interview Q&As covering React, Material UI, Axios, Java OOP, Spring Boot, PostgreSQL, Nginx, Practical Scenarios & HR
 
 Each concept includes:
 - 📚 Theory sections with What, Why, How

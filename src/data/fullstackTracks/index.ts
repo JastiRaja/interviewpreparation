@@ -15,4 +15,5 @@ export { aiEngineeringTrack } from "./aiengineering";
 export { golangTrack } from "./golang";
 export { pythonTrack } from "./python";
 export { csFundamentalsTrack } from "./csfundamentals";
+export { javaFullStackTrack } from "./javafullstack";
 
