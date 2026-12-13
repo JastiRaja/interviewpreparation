@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import InterviewDrill from "./InterviewDrill";
 
 interface TheorySectionProps {
   what: string;
@@ -23,6 +24,7 @@ export default function TheorySection({
   collapsible = true,
 }: TheorySectionProps) {
   const [expanded, setExpanded] = useState(true);
+  const [practiceMode, setPracticeMode] = useState(false);
 
   const inner = (
     <div className="w-full max-w-full space-y-4 overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-4 shadow-sm sm:rounded-2xl sm:p-5 md:p-6 lg:p-7">
@@ -75,24 +77,37 @@ export default function TheorySection({
 
       {interviewQuestions && interviewQuestions.length > 0 && (
         <div className="w-full">
-          <h5 className="mb-3 flex flex-wrap items-center gap-2 text-base font-bold text-rose-700 sm:text-lg">
-            <span aria-hidden>🎤</span> <span>Interview questions</span>
-          </h5>
-          <div className="w-full space-y-3 sm:space-y-4">
-            {interviewQuestions.map((qa, index) => (
-              <div
-                key={index}
-                className="w-full overflow-hidden rounded-xl border border-zinc-200/80 border-l-4 border-l-rose-500 bg-zinc-50/60 p-3 sm:p-4"
-              >
-                <p className="mb-2 text-sm font-semibold text-zinc-900 break-words sm:text-base">
-                  Q: {qa.question}
-                </p>
-                <p className="text-sm leading-relaxed text-zinc-700 break-words sm:text-base">
-                  <span className="font-semibold text-zinc-800">A:</span> {qa.answer}
-                </p>
-              </div>
-            ))}
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h5 className="flex flex-wrap items-center gap-2 text-base font-bold text-rose-700 sm:text-lg">
+              <span aria-hidden>🎤</span> <span>Interview questions</span>
+            </h5>
+            <button
+              type="button"
+              onClick={() => setPracticeMode((v) => !v)}
+              className="rounded-lg border border-rose-200 bg-white px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50 sm:text-sm"
+            >
+              {practiceMode ? "Show all Q&A" : "Practice mode"}
+            </button>
           </div>
+          {practiceMode ? (
+            <InterviewDrill questions={interviewQuestions} />
+          ) : (
+            <div className="w-full space-y-3 sm:space-y-4">
+              {interviewQuestions.map((qa, index) => (
+                <div
+                  key={index}
+                  className="w-full overflow-hidden rounded-xl border border-zinc-200/80 border-l-4 border-l-rose-500 bg-zinc-50/60 p-3 sm:p-4"
+                >
+                  <p className="mb-2 text-sm font-semibold text-zinc-900 break-words sm:text-base">
+                    Q: {qa.question}
+                  </p>
+                  <p className="text-sm leading-relaxed text-zinc-700 break-words sm:text-base">
+                    <span className="font-semibold text-zinc-800">A:</span> {qa.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const cachingTrack: FullStackTrack = {
   layoutTitle: "Caching & performance",
   layoutSubtitle: "HTTP/CDN edge caching, Redis patterns, distributed locks, and invalidation",
   accent: "orange",
   defaultSectionId: "edge",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "edge",
       title: "Edge & HTTP caching",
@@ -313,5 +314,5 @@ async function writeBack(key: string, data: any) {
         },
       ],
     },
-  ],
+  ], "caching"),
 };

@@ -1,21 +1,30 @@
 # Interactive Learning Platform
 
-A comprehensive learning application for React.js, TypeScript, Node.js, Git & GitHub, and Next.js with interactive examples, theory sections, and interview preparation.
+Interview-focused learning app with **25 topics** across frontend, backend, platform, and interview prep. Core tracks load from data-driven JSON (`fullstackTracks`) with theory, key points, interview Q&A, and code examples; React also includes live demos (counter, todo list, practical drills).
 
 ## 🚀 Features
 
-- **React.js** - 60 concepts covering fundamentals, hooks, state management, performance, and more
-- **TypeScript** - 66 concepts from basics to advanced type system features
-- **Node.js** - 65 concepts including Express, databases, authentication, and deployment
-- **Git & GitHub** - 48 concepts covering version control and collaboration
-- **Next.js** - 20 concepts from fundamentals to advanced features
-- **Java Full Stack (2+ YOE)** - 75 interview Q&As covering React, Material UI, Axios, Java OOP, Spring Boot, PostgreSQL, Nginx, Practical Scenarios & HR
+**Primary tech tracks (concept counts)**
 
-Each concept includes:
-- 📚 Theory sections with What, Why, How
+- **React.js** — 70 concepts (hooks, performance, patterns) + interactive demos
+- **TypeScript** — 66 concepts
+- **Node.js** — 88 concepts
+- **Git & GitHub** — 48 concepts
+- **Next.js** — 30 concepts
+- **Tailwind CSS** — 54 concepts
+- **Java** — 54 concepts
+- **Java Full Stack (2+ YOE)** — dedicated interview Q&A track (React, Spring, SQL, scenarios, HR)
+
+**Additional modules** (registry): SQL, HTTP, auth, containers, caching, security, NoSQL, observability, system design, DSA, frontend engineering, cloud, behavioral, AI engineering, Golang, Python, CS fundamentals, and more.
+
+Each concept typically includes:
+
+- 📚 Theory (what / why / how)
 - 💡 Key points and best practices
 - 🎯 Interview questions and answers
-- 💻 Interactive code examples
+- 💻 Code examples (and React live demos where wired)
+
+**App capabilities:** grouped home by category, global concept search, progress saved in `localStorage`, interview drill mode, lazy-loaded modules.
 
 ## 🛠️ Tech Stack
 
@@ -83,6 +92,7 @@ vercel --prod
 ## 📝 Vercel Configuration
 
 The project includes a `vercel.json` file with:
+
 - Build command: `npm run build`
 - Output directory: `dist`
 - Framework: Vite
@@ -91,6 +101,7 @@ The project includes a `vercel.json` file with:
 ## 🌐 Environment Variables
 
 If you need environment variables:
+
 1. Go to your Vercel project settings
 2. Navigate to "Environment Variables"
 3. Add your variables
@@ -100,16 +111,17 @@ If you need environment variables:
 
 ```
 ├── src/
+│   ├── config/moduleRegistry.ts   # All 25 topics + lazy loaders
 │   ├── components/
-│   │   ├── ReactModule.tsx
-│   │   ├── TypeScriptModule.tsx
-│   │   ├── NodeJSModule.tsx
-│   │   ├── GitModule.tsx
-│   │   ├── NextJSModule.tsx
-│   │   ├── CodeExample.tsx
-│   │   └── TheorySection.tsx
+│   │   ├── ModuleLoader.tsx
+│   │   ├── FullStackTrackView.tsx
+│   │   ├── *Module.tsx            # Thin shells for legacy JSON tracks
+│   │   └── react/ReactDemos.tsx   # Interactive React demos
+│   ├── data/fullstackTracks/      # JSON sections per topic
+│   ├── search/conceptIndex.ts
 │   ├── App.tsx
 │   └── main.tsx
+├── scripts/                       # extract / audit / patch track data
 ├── vercel.json
 ├── vite.config.ts
 └── package.json
@@ -117,11 +129,12 @@ If you need environment variables:
 
 ## 🎓 Learning Modules
 
-- **React.js** - Components, Hooks, State Management, Performance
-- **TypeScript** - Types, Interfaces, Generics, Advanced Types
-- **Node.js** - Express, Databases, Authentication, Deployment
-- **Git & GitHub** - Version Control, Branching, Collaboration
-- **Next.js** - SSR, SSG, Routing, API Routes, Deployment
+- **React.js** — Components, hooks, state, performance, practical patterns
+- **TypeScript** — Types, generics, utility types, TS in React
+- **Node.js** — Runtime, Express, databases, auth, deployment
+- **Git & GitHub** — Version control, branching, collaboration
+- **Next.js** — App Router, RSC, data fetching, SEO, deployment
+- **Tailwind / Java / Interview tracks** — See registry and `src/data/fullstackTracks/`
 
 ## 📄 License
 

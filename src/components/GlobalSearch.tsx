@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { COMMAND_REFERENCE_BLOCKS } from "./QuickCommandReference";
+import { searchConcepts, type ConceptHit } from "../search/conceptIndex";
 
 export interface GlobalSearchTopic {
   id: string;
@@ -13,6 +14,7 @@ export interface GlobalSearchTopic {
 interface GlobalSearchProps {
   topics: GlobalSearchTopic[];
   onSelectTopic: (id: string) => void;
+  onSelectConcept: (hit: ConceptHit) => void;
   onJumpToCommandBlock: (blockId: string) => void;
   compact?: boolean;
 }
@@ -26,6 +28,7 @@ function matches(q: string, ...fields: (string | undefined)[]) {
 export default function GlobalSearch({
   topics,
   onSelectTopic,
+  onSelectConcept,
   onJumpToCommandBlock,
   compact,
 }: GlobalSearchProps) {
@@ -34,10 +37,16 @@ export default function GlobalSearch({
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [conceptHits, setConceptHits] = useState<ConceptHit[]>([]);
+  const [conceptSearchPending, setConceptSearchPending] = useState(false);
+
   const { topicHits, commandHits } = useMemo(() => {
     const q = query.trim();
     if (!q) {
-      return { topicHits: [] as GlobalSearchTopic[], commandHits: [] as typeof COMMAND_REFERENCE_BLOCKS };
+      return {
+        topicHits: [] as GlobalSearchTopic[],
+        commandHits: [] as typeof COMMAND_REFERENCE_BLOCKS,
+      };
     }
     const topicHits = topics.filter((t) =>
       matches(q, t.title, t.short, t.description, t.id)
@@ -48,7 +57,29 @@ export default function GlobalSearch({
     return { topicHits, commandHits };
   }, [query, topics]);
 
-  const hasResults = topicHits.length > 0 || commandHits.length > 0;
+  useEffect(() => {
+    const q = query.trim();
+    if (!q) {
+      setConceptHits([]);
+      setConceptSearchPending(false);
+      return;
+    }
+    let cancelled = false;
+    setConceptSearchPending(true);
+    searchConcepts(q)
+      .then((hits) => {
+        if (!cancelled) setConceptHits(hits);
+      })
+      .finally(() => {
+        if (!cancelled) setConceptSearchPending(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [query]);
+
+  const hasResults =
+    topicHits.length > 0 || conceptHits.length > 0 || commandHits.length > 0 || conceptSearchPending;
   const showPanel = open && query.trim().length > 0;
 
   const close = useCallback(() => {
@@ -110,7 +141,7 @@ export default function GlobalSearch({
           }}
           onFocus={() => setOpen(true)}
           placeholder="Search…"
-          aria-label="Search topics and command reference"
+          aria-label="Search topics, concepts, and commands"
           autoComplete="off"
           className={inputClass}
         />
@@ -143,8 +174,39 @@ export default function GlobalSearch({
               transition={{ duration: 0.15 }}
               className="fixed left-2 right-2 top-20 z-[100] max-h-[min(70vh,28rem)] overflow-y-auto overscroll-contain rounded-2xl border border-zinc-200/90 bg-white py-2 shadow-2xl shadow-zinc-900/15 md:absolute md:inset-x-auto md:left-auto md:right-0 md:top-full md:mt-2 md:w-[min(calc(100vw-2rem),22rem)] md:max-h-[min(70vh,26rem)]"
             >
-              {!hasResults && (
+              {conceptSearchPending && (
+                <p className="px-4 py-3 text-center text-sm text-zinc-500">Searching concepts…</p>
+              )}
+              {!conceptSearchPending && !hasResults && (
                 <p className="px-4 py-6 text-center text-sm text-zinc-500">No matches. Try another keyword.</p>
+              )}
+              {conceptHits.length > 0 && (
+                <div className="border-b border-zinc-100 pb-2">
+                  <p className="px-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Concepts</p>
+                  <ul>
+                    {conceptHits.map((c) => (
+                      <li key={`${c.moduleId}-${c.sectionId}-${c.conceptId}`}>
+                        <button
+                          type="button"
+                          role="option"
+                          className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left text-sm transition-colors hover:bg-violet-50"
+                          onClick={() => {
+                            onSelectConcept(c);
+                            close();
+                          }}
+                        >
+                          <span className="flex items-center gap-2 font-semibold text-zinc-900">
+                            <span>{c.moduleIcon}</span>
+                            <span className="line-clamp-1">{c.conceptTitle}</span>
+                          </span>
+                          <span className="line-clamp-1 text-xs text-zinc-500">
+                            {c.moduleTitle} · {c.snippet}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {topicHits.length > 0 && (
                 <div className="border-b border-zinc-100 pb-2">

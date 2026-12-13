@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const aiEngineeringTrack: FullStackTrack = {
   layoutTitle: "AI Engineering & GenAI Architecture",
   layoutSubtitle: "RAG architecture, Vector DBs, HNSW indexing, Embeddings, and LLM Tool Calling",
   accent: "violet",
   defaultSectionId: "rag-vectors",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "rag-vectors",
       title: "RAG & Vector Search",
@@ -269,5 +270,5 @@ app.post("/api/chat/stream", async (req, res) => {
         },
       ],
     },
-  ],
+  ], "aiengineering"),
 };

@@ -1,4 +1,5 @@
 import { useState, useEffect, type ReactNode } from "react";
+import type { TopicModuleId } from "../../config/moduleRegistry";
 import ModuleMobileFAB from "./ModuleMobileFAB";
 
 export interface LearningTrackSection {
@@ -10,6 +11,7 @@ export interface LearningTrackSection {
 }
 
 interface LearningTrackLayoutProps {
+  moduleId?: TopicModuleId;
   trackTitle: string;
   trackSubtitle: string;
   sections: LearningTrackSection[];
@@ -18,6 +20,7 @@ interface LearningTrackLayoutProps {
 }
 
 export default function LearningTrackLayout({
+  moduleId,
   trackTitle,
   trackSubtitle,
   sections,
@@ -60,6 +63,22 @@ export default function LearningTrackLayout({
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
+
+  useEffect(() => {
+    if (!moduleId || !activeConcept) return;
+    try {
+      localStorage.setItem(
+        `learn-progress:${moduleId}`,
+        JSON.stringify({
+          sectionId: activeSection,
+          conceptId: activeConcept,
+          updatedAt: Date.now(),
+        })
+      );
+    } catch {
+      /* storage unavailable */
+    }
+  }, [moduleId, activeSection, activeConcept]);
 
   const getFirstConceptIdForSection = (sectionId: string) => {
     const section = sections.find((item) => item.id === sectionId);

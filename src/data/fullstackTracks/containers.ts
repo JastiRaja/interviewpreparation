@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const containersTrack: FullStackTrack = {
   layoutTitle: "Containers, Kubernetes & deployment",
   layoutSubtitle: "Docker, multi-stage builds, K8s orchestration, CI/CD, and 12-factor apps",
   accent: "cyan",
   defaultSectionId: "docker",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "docker",
       title: "Containers & Docker",
@@ -32,6 +33,11 @@ export const containersTrack: FullStackTrack = {
               {
                 question: "How do Linux namespaces and cgroups differ in container runtimes?",
                 answer: "Namespaces provide visibility and process isolation (giving each container its own process tree, network interfaces, and mount points). cgroups (Control Groups) enforce resource limits and accounting (capping container CPU shares, memory limits, and disk I/O).",
+              },
+              {
+                question: "What is the difference between a Docker image and a container?",
+                answer:
+                  "An image is an immutable, layered filesystem template built from a Dockerfile (read-only layers + metadata). A container is a running instance of an image—a process with namespaces/cgroups plus a writable thin layer for runtime changes. `docker build` creates images; `docker run` creates containers. You can run many containers from one image; deleting a container does not remove the image.",
               },
             ],
           },
@@ -310,6 +316,11 @@ process.on("SIGINT", () => shutdown("SIGINT"));`,
                 question: "Explain the difference between Blue-Green and Canary deployments.",
                 answer: "Blue-Green maintains two identical production environments; new code is deployed to Green, tested, and router traffic is switched 100% instantly from Blue to Green. Canary deployments gradually route a small percentage (e.g. 5% -> 25% -> 100%) of real user traffic to the new version while monitoring error rates.",
               },
+              {
+                question: "Describe a typical GitLab CI/CD pipeline for a Spring Boot or Node app.",
+                answer:
+                  "Stages: test (mvn test / npm test) → build (docker build + push to registry with commit SHA tag) → deploy (only on main via rules). Use cache for dependencies, artifacts for JAR/image metadata, and protected variables for secrets. Same image artifact promotes to staging/prod; only env/config changes per environment (twelve-factor). Mention merge request pipelines vs main branch deploy.",
+              },
             ],
           },
           codeExample: {
@@ -348,5 +359,5 @@ jobs:
         },
       ],
     },
-  ],
+  ], "containers"),
 };

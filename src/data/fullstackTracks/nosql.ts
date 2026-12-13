@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const nosqlTrack: FullStackTrack = {
   layoutTitle: "NoSQL & distributed databases",
   layoutSubtitle: "CAP/PACELC, DynamoDB Single-Table Design, MongoDB, Cassandra, and Redis data models",
   accent: "teal",
   defaultSectionId: "models",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "models",
       title: "Distributed theorems & data models",
@@ -105,6 +106,11 @@ export async function getUserAndOrders(userId: string) {
             ],
             interviewQuestions: [
               {
+                question: "When would you choose MongoDB (e.g. Atlas) over PostgreSQL?",
+                answer:
+                  "MongoDB fits flexible/evolving document schemas, horizontal sharding for write-heavy workloads, and nested embed patterns (1-to-few) without heavy joins. Choose PostgreSQL when you need strong relational integrity, complex JOINs/reporting, ACID across multiple entities, and mature SQL tooling. Many systems use both: Postgres for transactions, Mongo for catalogs/events—justify with access patterns, not hype.",
+              },
+              {
                 question: "What is the ESR (Equality, Sort, Range) rule for MongoDB indexing?",
                 answer: "When creating compound indexes to support queries with filters and sorting: place Equality fields first, followed by Sort fields, and finally Range filter fields (e.g., { status: 1, created_at: -1, price: 1 }).",
               },
@@ -178,5 +184,5 @@ db.orders.aggregate([
         },
       ],
     },
-  ],
+  ], "nosql"),
 };

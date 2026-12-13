@@ -1,0 +1,2376 @@
+[
+  {
+    "id": "core",
+    "title": "Core/Beginner",
+    "icon": "🔰",
+    "heroTitle": "🔰 Core/Beginner Concepts",
+    "heroSubtitle": "Master the fundamentals that every React developer must know",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "1",
+        "number": 1,
+        "title": "Components",
+        "description": "Building blocks of React applications",
+        "priority": "🔥",
+        "theory": {
+          "what": "Components are independent, reusable pieces of UI that encapsulate both structure and behavior. They are the fundamental building blocks of React applications, allowing you to break complex UIs into smaller, manageable pieces.",
+          "why": "Components promote code reusability, maintainability, and testability. They enable you to build complex applications by composing simple, focused pieces. Each component manages its own state and can be developed, tested, and debugged independently.",
+          "how": "React components are JavaScript functions that return JSX. When you use a component (e.g., <Button />), React calls the function, processes the returned JSX, and renders it to the DOM. Components can receive data via props and maintain internal state using hooks.",
+          "keyPoints": [
+            "Components are functions that return JSX",
+            "They can be functional (modern) or class-based (legacy)",
+            "Components should be pure functions when possible (same input = same output)",
+            "Component names must start with uppercase letter",
+            "Components can be composed together to build complex UIs",
+            "Each component should have a single responsibility"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is a React component?",
+              "answer": "A React component is a reusable piece of code that returns JSX to describe what should appear on the screen. Components can be functional (functions) or class-based (classes). Functional components are the modern standard and use hooks for state and lifecycle management."
+            },
+            {
+              "question": "What's the difference between functional and class components?",
+              "answer": "Functional components are JavaScript functions that return JSX and use hooks for state/lifecycle. Class components are ES6 classes that extend React.Component and use this.state and lifecycle methods. Functional components are preferred because they're simpler, have better performance, and work better with hooks."
+            },
+            {
+              "question": "What is component composition?",
+              "answer": "Component composition is the practice of building complex UIs by combining smaller, simpler components. Instead of creating one large component, you break it down into smaller pieces that each handle a specific part of the UI. This makes code more maintainable, reusable, and easier to test."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Functional Components",
+            "description": "Modern React uses functional components",
+            "code": "// Simple functional component\nfunction Welcome() {\n  return <h1>Hello, World!</h1>;\n}\n\n// Arrow function component\nconst Welcome = () => {\n  return <h1>Hello, World!</h1>;\n}\n\n// Component with TypeScript\ninterface WelcomeProps {\n  name: string;\n}\n\nconst Welcome = ({ name }: WelcomeProps) => {\n  return <h1>Hello, {name}!</h1>;\n}"
+          },
+          {
+            "title": "Component Composition",
+            "description": "Build complex UIs from simple components",
+            "code": "// Small, reusable components\nfunction Button({ label, onClick }: { label: string; onClick: () => void }) {\n  return <button onClick={onClick}>{label}</button>;\n}\n\nfunction Card({ title, children }: { title: string; children: React.ReactNode }) {\n  return (\n    <div className=\"card\">\n      <h2>{title}</h2>\n      {children}\n    </div>\n  );\n}\n\n// Compose them together\nfunction App() {\n  return (\n    <Card title=\"Welcome\">\n      <Button label=\"Click Me\" onClick={() => alert('Clicked!')} />\n    </Card>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "number": 2,
+        "title": "JSX",
+        "description": "JavaScript + HTML syntax",
+        "priority": "🔥",
+        "theory": {
+          "what": "JSX (JavaScript XML) is a syntax extension for JavaScript that allows you to write HTML-like code in JavaScript. It's not HTML - it's a syntax that gets transpiled to React.createElement() calls.",
+          "why": "JSX makes React code more readable and intuitive. It allows developers to write UI code that looks similar to HTML, making it easier to visualize the component structure. It also provides compile-time error checking.",
+          "how": "JSX is transpiled by Babel (or similar tools) into React.createElement() calls. For example, <div>Hello</div> becomes React.createElement('div', null, 'Hello'). JSX expressions are evaluated, and you can embed JavaScript expressions using curly braces {}.",
+          "keyPoints": [
+            "JSX is syntactic sugar for React.createElement()",
+            "Must return a single root element (or use fragments)",
+            "Use className instead of class, htmlFor instead of for",
+            "JavaScript expressions go in curly braces {}",
+            "JSX prevents injection attacks by escaping values",
+            "Self-closing tags must end with />"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is JSX?",
+              "answer": "JSX is a syntax extension for JavaScript that allows you to write HTML-like code in JavaScript. It's transpiled to React.createElement() calls. JSX makes React code more readable and provides compile-time error checking."
+            },
+            {
+              "question": "Can you use JavaScript expressions in JSX?",
+              "answer": "Yes, you can embed any valid JavaScript expression in JSX using curly braces {}. This includes variables, function calls, ternary operators, and map() for lists. However, you cannot use statements like if/else or for loops directly - you need to use expressions."
+            },
+            {
+              "question": "What's the difference between JSX and HTML?",
+              "answer": "JSX looks like HTML but has key differences: use className instead of class, htmlFor instead of for, camelCase for event handlers (onClick not onclick), and it must return a single root element or use fragments. JSX is also transpiled to JavaScript, while HTML is markup."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "JSX Basics",
+            "description": "JSX allows you to write HTML-like syntax in JavaScript",
+            "code": "// JSX with expressions\nconst name = \"John\";\nconst element = <h1>Hello, {name}!</h1>;\n\n// JSX with attributes (use className, not class)\nconst button = (\n  <button className=\"btn\" onClick={handleClick}>\n    Click Me\n  </button>\n);\n\n// JSX must return a single element (use fragments)\nconst element = (\n  <>\n    <h1>Title</h1>\n    <p>Content</p>\n  </>\n);\n\n// Or wrap in a div\nconst element = (\n  <div>\n    <h1>Title</h1>\n    <p>Content</p>\n  </div>\n);"
+          },
+          {
+            "title": "JSX Expressions",
+            "description": "Embed JavaScript expressions in JSX",
+            "code": "function UserProfile({ user }: { user: { name: string; age: number } }) {\n  const isAdult = user.age >= 18;\n  \n  return (\n    <div>\n      <h1>{user.name}</h1>\n      <p>Age: {user.age}</p>\n      <p>Status: {isAdult ? 'Adult' : 'Minor'}</p>\n      <p>Next year: {user.age + 1}</p>\n      <p>Uppercase: {user.name.toUpperCase()}</p>\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "number": 3,
+        "title": "Props",
+        "description": "Passing data to components",
+        "priority": "🔥",
+        "theory": {
+          "what": "Props (short for properties) are read-only data passed from parent components to child components. They allow components to be reusable and configurable by accepting different data.",
+          "why": "Props enable component reusability and data flow in React. They allow parent components to pass data down to children, creating a unidirectional data flow. Props are immutable, which helps prevent bugs and makes components predictable.",
+          "how": "Props are passed as attributes to JSX elements. Inside the component, they're received as function parameters. Props are read-only - you cannot modify them. If you need to change data, it should be managed by the parent component's state.",
+          "keyPoints": [
+            "Props are read-only (immutable)",
+            "Data flows down from parent to child via props",
+            "Props can be any JavaScript value (strings, numbers, objects, functions)",
+            "Use TypeScript interfaces to type props",
+            "Never modify props directly",
+            "Default props can be set using default parameters"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are props in React?",
+              "answer": "Props are read-only data passed from parent components to child components. They allow components to be reusable and configurable. Props are immutable - you cannot modify them inside the child component. If data needs to change, it should be managed by the parent's state."
+            },
+            {
+              "question": "Can you modify props in a component?",
+              "answer": "No, props are read-only and should never be modified. React enforces this to maintain unidirectional data flow and prevent bugs. If you need to change data, it should be managed by the parent component's state, and the parent should pass down a callback function to update that state."
+            },
+            {
+              "question": "What's the difference between props and state?",
+              "answer": "Props are data passed from parent to child (downward flow) and are immutable. State is data managed within a component and can be changed using setState or useState. Props are for configuration, state is for interactivity. When state changes, the component re-renders."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Props Basics",
+            "description": "Props are read-only and passed from parent to child",
+            "code": "// Define props interface\ninterface CardProps {\n  title: string;\n  description: string;\n  onClick?: () => void;\n}\n\n// Component receives props\nfunction Card({ title, description, onClick }: CardProps) {\n  return (\n    <div onClick={onClick}>\n      <h3>{title}</h3>\n      <p>{description}</p>\n    </div>\n  );\n}\n\n// Usage - passing props\nfunction App() {\n  return (\n    <Card \n      title=\"React Learning\" \n      description=\"Learn React fundamentals\"\n      onClick={() => console.log('Clicked')}\n    />\n  );\n}\n\n// Props are read-only - DON'T modify them\nfunction BadComponent({ count }: { count: number }) {\n  count++; // ❌ ERROR! Props are immutable\n  return <div>{count}</div>;\n}"
+          },
+          {
+            "title": "Default Props & Children",
+            "description": "Using default values and children prop",
+            "code": "interface ButtonProps {\n  label?: string;\n  variant?: 'primary' | 'secondary';\n  children?: React.ReactNode;\n}\n\nfunction Button({ \n  label, \n  variant = 'primary',\n  children \n}: ButtonProps) {\n  return (\n    <button className={\\`btn btn-\\${variant}\\`}>\n      {children || label}\n    </button>\n  );\n}\n\n// Usage\n<Button label=\"Click Me\" />\n<Button variant=\"secondary\">Click Me</Button>\n<Button>\n  <span>Custom Content</span>\n</Button>"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "number": 4,
+        "title": "State",
+        "description": "Component state management",
+        "priority": "🔥",
+        "theory": {
+          "what": "State is data that belongs to a component and can change over time. When state changes, React re-renders the component to reflect the new state. State makes components interactive and dynamic.",
+          "why": "State enables components to be interactive. Without state, components would be static. State allows components to respond to user input, API responses, and other events. It's the source of truth for component data that can change.",
+          "how": "In functional components, state is managed using the useState hook. When you call setState (or the setter from useState), React schedules a re-render. React batches state updates for performance. State updates are asynchronous - the state doesn't change immediately after calling setState.",
+          "keyPoints": [
+            "State is component-specific data that can change",
+            "State changes trigger re-renders",
+            "State updates are asynchronous and batched",
+            "Never mutate state directly - always use setState",
+            "State should be lifted up when multiple components need it",
+            "Keep state as minimal as possible"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is state in React?",
+              "answer": "State is data that belongs to a component and can change over time. When state changes, React re-renders the component. State makes components interactive and dynamic. In functional components, state is managed using the useState hook."
+            },
+            {
+              "question": "What happens when you call setState?",
+              "answer": "When you call setState (or the setter from useState), React schedules a re-render. The state update is asynchronous - the state doesn't change immediately. React batches multiple setState calls for performance. After the state updates, React re-renders the component and its children if needed."
+            },
+            {
+              "question": "Can you update state directly?",
+              "answer": "No, you should never mutate state directly. Always use setState or the setter function from useState. Direct mutation won't trigger a re-render and can cause bugs. For objects and arrays, create new copies using spread operators or methods like map/filter."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useState Hook",
+            "description": "Manage component state with useState",
+            "code": "import { useState } from 'react';\n\nfunction Counter() {\n  // State declaration\n  const [count, setCount] = useState(0);\n  \n  // State can be any type\n  const [name, setName] = useState('');\n  const [user, setUser] = useState<{ name: string } | null>(null);\n  const [items, setItems] = useState<string[]>([]);\n\n  return (\n    <div>\n      <p>Count: {count}</p>\n      <button onClick={() => setCount(count + 1)}>+</button>\n      <button onClick={() => setCount(count - 1)}>-</button>\n      <button onClick={() => setCount(0)}>Reset</button>\n    </div>\n  );\n}"
+          },
+          {
+            "title": "State Updates",
+            "description": "Important patterns for state updates",
+            "code": "function TodoList() {\n  const [todos, setTodos] = useState<string[]>([]);\n  const [input, setInput] = useState('');\n\n  // ✅ Correct: Functional update for previous state\n  const increment = () => {\n    setCount(prev => prev + 1);\n  };\n\n  // ✅ Correct: Spread operator for arrays\n  const addTodo = () => {\n    setTodos([...todos, input]);\n  };\n\n  // ✅ Correct: Spread operator for objects\n  const [user, setUser] = useState({ name: '', age: 0 });\n  const updateName = (name: string) => {\n    setUser({ ...user, name });\n  };\n\n  // ❌ Wrong: Mutating state directly\n  const badAddTodo = () => {\n    todos.push(input); // Don't do this!\n    setTodos(todos);\n  };\n}"
+          }
+        ],
+        "demo": "counter"
+      },
+      {
+        "id": "5",
+        "number": 5,
+        "title": "Events",
+        "description": "Handling user interactions",
+        "priority": "🔥",
+        "theory": {
+          "what": "Events in React are handled using event handlers (functions) passed as props. React uses SyntheticEvents, a wrapper around native browser events that provides consistent behavior across browsers.",
+          "why": "Event handling enables interactivity in React applications. SyntheticEvents normalize browser differences, improve performance through event delegation, and provide a consistent API. Event handlers allow components to respond to user actions like clicks, form submissions, and keyboard input.",
+          "how": "Pass event handler functions as props (onClick, onChange, onSubmit, etc.). Use arrow functions or bind methods. Access event data via the event parameter. Prevent default behavior with e.preventDefault(). Stop propagation with e.stopPropagation(). Use TypeScript event types for type safety.",
+          "keyPoints": [
+            "Use event handler props (onClick, onChange, etc.)",
+            "React uses SyntheticEvents (normalized events)",
+            "Access event data via event parameter",
+            "Use e.preventDefault() to prevent default behavior",
+            "TypeScript provides event types for type safety"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you handle events in React?",
+              "answer": "Pass event handler functions as props like onClick, onChange, onSubmit. React uses SyntheticEvents (wrapper around native events) for consistency. Access event data via the event parameter. Use e.preventDefault() to prevent default behavior, e.stopPropagation() to stop bubbling. Use TypeScript event types (React.MouseEvent, React.ChangeEvent) for type safety. Event handlers can be inline arrow functions or defined separately."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Event Handling",
+            "description": "React uses SyntheticEvents (wrapper around native events)",
+            "code": "function Button() {\n  // Inline handler\n  const handleClick = () => {\n    console.log('Clicked!');\n  };\n\n  // With event parameter\n  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {\n    console.log(e.target.value);\n  };\n\n  // With parameters\n  const handleDelete = (id: number) => {\n    console.log('Delete', id);\n  };\n\n  return (\n    <div>\n      <button onClick={handleClick}>Click</button>\n      <input onChange={handleChange} />\n      <button onClick={() => handleDelete(1)}>Delete</button>\n    </div>\n  );\n}"
+          },
+          {
+            "title": "Common Event Types",
+            "description": "TypeScript event types for common events",
+            "code": "function Form() {\n  // Input change\n  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {\n    console.log(e.target.value);\n  };\n\n  // Textarea change\n  const handleTextareaChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {\n    console.log(e.target.value);\n  };\n\n  // Select change\n  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {\n    console.log(e.target.value);\n  };\n\n  // Form submit\n  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {\n    e.preventDefault(); // Prevent page refresh\n    console.log('Form submitted');\n  };\n\n  // Mouse events\n  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {\n    console.log('Mouse entered');\n  };\n\n  return (\n    <form onSubmit={handleSubmit}>\n      <input onChange={handleInputChange} />\n      <textarea onChange={handleTextareaChange} />\n      <select onChange={handleSelectChange}>\n        <option>Option 1</option>\n      </select>\n      <button type=\"submit\">Submit</button>\n    </form>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "number": 6,
+        "title": "Conditional Rendering",
+        "description": "Render different content based on conditions",
+        "priority": "🔥",
+        "theory": {
+          "what": "Conditional rendering allows you to display different UI based on conditions. React supports multiple patterns: if/else statements, ternary operators, logical AND (&&), and early returns.",
+          "why": "Conditional rendering is essential for dynamic UIs. It enables showing/hiding content, displaying loading states, handling authentication, and creating responsive interfaces. Different patterns suit different use cases.",
+          "how": "Use if/else for early returns. Use ternary operator (condition ? true : false) for inline conditional rendering. Use logical AND (condition && <Component />) to conditionally render. Use early returns for guard clauses. Combine patterns as needed.",
+          "keyPoints": [
+            "Multiple patterns: if/else, ternary, logical AND",
+            "Ternary: condition ? true : false",
+            "Logical AND: condition && <Component />",
+            "Early returns for guard clauses",
+            "Choose pattern based on use case"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are the different ways to conditionally render in React?",
+              "answer": "1) if/else statements for early returns, 2) Ternary operator (condition ? <True /> : <False />) for inline conditional rendering, 3) Logical AND (condition && <Component />) to conditionally render when true, 4) Early returns for guard clauses. Choose based on use case: ternary for two options, logical AND for single option, if/else for complex logic."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Conditional Rendering Patterns",
+            "description": "Multiple ways to conditionally render in React",
+            "code": "function UserProfile({ user, isLoggedIn }: { \n  user: { name: string } | null; \n  isLoggedIn: boolean;\n}) {\n  // 1. if/else statement\n  if (!isLoggedIn) {\n    return <div>Please log in</div>;\n  }\n\n  // 2. Ternary operator\n  return (\n    <div>\n      {isLoggedIn ? <Welcome /> : <Login />}\n      {user ? <UserInfo user={user} /> : <Loading />}\n    </div>\n  );\n\n  // 3. Logical AND (&&)\n  return (\n    <div>\n      {isLoggedIn && <Welcome />}\n      {user && <UserInfo user={user} />}\n      {items.length > 0 && <ItemList items={items} />}\n    </div>\n  );\n\n  // 4. Early return\n  if (!user) return <Loading />;\n  return <UserInfo user={user} />;\n}"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "number": 7,
+        "title": "Lists & Keys",
+        "description": "Rendering arrays of data",
+        "priority": "🔥",
+        "theory": {
+          "what": "Lists in React are rendered using the map() method. Keys are special attributes that help React identify which items have changed, been added, or removed. Keys should be stable, unique, and predictable.",
+          "why": "Keys help React efficiently update the UI by tracking which items changed. Without keys, React may re-render all items unnecessarily. Keys enable React to maintain component state correctly when list order changes.",
+          "how": "Use array.map() to render lists. Provide a unique key prop for each item. Use stable IDs (item.id) as keys when possible. Use index as key only if items don't reorder. Never use random values or array indices for keys if items can be reordered.",
+          "keyPoints": [
+            "Use map() to render arrays",
+            "Keys must be unique among siblings",
+            "Use stable IDs (item.id) as keys",
+            "Index as key only if no reordering",
+            "Keys help React track changes efficiently"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why are keys important when rendering lists in React?",
+              "answer": "Keys help React identify which items changed, were added, or removed. They enable efficient updates by tracking items between renders. Keys should be stable, unique, and predictable. Use item IDs as keys when possible. Using index as key is acceptable only if items don't reorder. Without proper keys, React may incorrectly update component state and cause performance issues."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Rendering Lists",
+            "description": "Always provide a unique key prop when rendering lists",
+            "code": "interface Item {\n  id: number;\n  name: string;\n}\n\nfunction ItemList({ items }: { items: Item[] }) {\n  return (\n    <ul>\n      {/* ✅ Good: Use unique ID as key */}\n      {items.map((item) => (\n        <li key={item.id}>{item.name}</li>\n      ))}\n\n      {/* ⚠️ Acceptable: Use index if no stable ID */}\n      {items.map((item, index) => (\n        <li key={index}>{item.name}</li>\n      ))}\n\n      {/* ❌ Bad: No key */}\n      {items.map((item) => (\n        <li>{item.name}</li> // Warning: Missing key\n      ))}\n    </ul>\n  );\n}\n\n// Keys help React identify which items changed\n// Keys should be stable, unique, and predictable"
+          },
+          {
+            "title": "Complex List Rendering",
+            "description": "Rendering lists with components",
+            "code": "interface Todo {\n  id: number;\n  text: string;\n  completed: boolean;\n}\n\nfunction TodoItem({ todo }: { todo: Todo }) {\n  return (\n    <div>\n      <input type=\"checkbox\" checked={todo.completed} />\n      <span>{todo.text}</span>\n    </div>\n  );\n}\n\nfunction TodoList({ todos }: { todos: Todo[] }) {\n  return (\n    <div>\n      {todos.length === 0 ? (\n        <p>No todos yet</p>\n      ) : (\n        todos.map((todo) => (\n          <TodoItem key={todo.id} todo={todo} />\n        ))\n      )}\n    </div>\n  );\n}"
+          }
+        ],
+        "demo": "todo"
+      }
+    ]
+  },
+  {
+    "id": "hooks",
+    "title": "Hooks",
+    "icon": "🪝",
+    "heroTitle": "🪝 React Hooks",
+    "heroSubtitle": "State, effects, and reusable hook logic",
+    "heroGradient": "from-violet-500 to-purple-600",
+    "concepts": [
+      {
+        "id": "8",
+        "number": 8,
+        "title": "useState",
+        "description": "Manage component state",
+        "priority": "🔥",
+        "theory": {
+          "what": "useState is a React Hook that allows functional components to manage local state. It returns an array with the current state value and a function to update it.",
+          "why": "useState enables functional components to have state, which was previously only possible with class components. It's the most fundamental hook and is used in almost every React component that needs interactivity.",
+          "how": "useState takes an initial value (or a function that returns the initial value for lazy initialization). It returns an array: [state, setState]. The setState function can accept a new value or a function that receives the previous state and returns the new state. State updates trigger re-renders.",
+          "keyPoints": [
+            "useState returns [state, setState] array",
+            "Initial state can be a value or a function (for expensive computations)",
+            "setState can accept a value or a function (prevState => newState)",
+            "State updates are batched for performance",
+            "Multiple useState calls can be used for different state variables",
+            "State is preserved between re-renders"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useState and how does it work?",
+              "answer": "useState is a React Hook that adds state to functional components. It takes an initial value and returns an array with the current state and a setter function. When you call the setter, React schedules a re-render with the new state. useState preserves state between re-renders."
+            },
+            {
+              "question": "What's the difference between passing a value and a function to useState?",
+              "answer": "Passing a value directly (useState(0)) calculates the initial state on every render (though React only uses it on mount). Passing a function (useState(() => expensiveComputation())) only runs the function once on mount, which is better for expensive calculations."
+            },
+            {
+              "question": "When should you use the functional form of setState?",
+              "answer": "Use the functional form (setCount(prev => prev + 1)) when the new state depends on the previous state, or when you have multiple rapid updates. This ensures you're working with the latest state value and prevents race conditions."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useState Hook",
+            "description": "Manage component state",
+            "code": "import { useState } from 'react';\n\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  const [name, setName] = useState('');\n  \n  // Lazy initialization\n  const [data, setData] = useState(() => {\n    // Expensive computation only runs once\n    return computeInitialValue();\n  });\n\n  return (\n    <div>\n      <p>{count}</p>\n      <button onClick={() => setCount(count + 1)}>+</button>\n      <input value={name} onChange={(e) => setName(e.target.value)} />\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "number": 9,
+        "title": "useEffect",
+        "description": "Handle side effects (API calls, subscriptions, DOM manipulation)",
+        "priority": "🔥",
+        "theory": {
+          "what": "useEffect is a React Hook that lets you perform side effects in functional components. Side effects include data fetching, subscriptions, manually changing the DOM, and timers.",
+          "why": "useEffect allows functional components to handle side effects that were previously handled by lifecycle methods in class components. It separates side effects from rendering logic, making components easier to understand and test.",
+          "how": "useEffect runs after the render is committed to the screen. It takes a function (the effect) and an optional dependency array. If the dependency array is empty, the effect runs once after mount. If it has dependencies, it runs when those dependencies change. The effect can return a cleanup function.",
+          "keyPoints": [
+            "useEffect runs after render",
+            "Empty dependency array [] = runs once on mount",
+            "No dependency array = runs on every render",
+            "Dependencies in array = runs when dependencies change",
+            "Return a cleanup function to clean up subscriptions/timers",
+            "Effects run after the browser has painted"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useEffect and when do you use it?",
+              "answer": "useEffect is a Hook for performing side effects in functional components. Use it for API calls, subscriptions, timers, or any operation that needs to happen after render. It replaces componentDidMount, componentDidUpdate, and componentWillUnmount from class components."
+            },
+            {
+              "question": "What does the dependency array do in useEffect?",
+              "answer": "The dependency array controls when the effect runs. Empty array [] means run once on mount. No array means run on every render. Array with values means run when those values change. It's crucial for preventing infinite loops and ensuring effects run at the right time."
+            },
+            {
+              "question": "What is the cleanup function in useEffect?",
+              "answer": "The cleanup function (returned from useEffect) runs before the component unmounts or before the effect runs again. Use it to clean up subscriptions, timers, or event listeners to prevent memory leaks. It's essential for effects that create resources that need cleanup."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useEffect Hook",
+            "description": "Handle side effects (API calls, subscriptions, DOM manipulation)",
+            "code": "import { useEffect, useState } from 'react';\n\nfunction DataFetcher({ userId }: { userId: number }) {\n  const [data, setData] = useState(null);\n  const [loading, setLoading] = useState(true);\n\n  // 1. Run on every render (no dependency array)\n  useEffect(() => {\n    console.log('Runs on every render');\n  });\n\n  // 2. Run once on mount (empty dependency array)\n  useEffect(() => {\n    fetch('/api/data')\n      .then(res => res.json())\n      .then(data => setData(data));\n  }, []); // Empty array = run once\n\n  // 3. Run when dependencies change\n  useEffect(() => {\n    fetch(\\`/api/user/\\${userId}\\`)\n      .then(res => res.json())\n      .then(data => setData(data));\n  }, [userId]); // Runs when userId changes\n\n  // 4. Cleanup function\n  useEffect(() => {\n    const timer = setInterval(() => {\n      console.log('Tick');\n    }, 1000);\n\n    // Cleanup: runs when component unmounts or before effect re-runs\n    return () => {\n      clearInterval(timer);\n    };\n  }, []);\n\n  return <div>{data ? JSON.stringify(data) : 'Loading...'}</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "number": 10,
+        "title": "useContext",
+        "description": "Access React Context without prop drilling",
+        "theory": {
+          "what": "useContext is a React Hook that allows you to consume a React Context value. It lets you access context data without prop drilling.",
+          "why": "useContext provides a clean way to access context values in functional components. It eliminates the need for Consumer components and makes context consumption more straightforward.",
+          "how": "useContext takes a context object (created by createContext) and returns the current context value. The value comes from the nearest Provider above the component. If there's no Provider, it returns the default value.",
+          "keyPoints": [
+            "Consumes context values in functional components",
+            "Takes context object as argument",
+            "Returns value from nearest Provider",
+            "Re-renders when context value changes",
+            "Simpler than Consumer component pattern",
+            "Always check if context exists before using"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useContext and how does it work?",
+              "answer": "useContext is a Hook that allows functional components to consume React Context values. It takes a context object and returns the current context value from the nearest Provider. If there's no Provider, it returns the default value. It's simpler than the Consumer component pattern."
+            },
+            {
+              "question": "What happens when context value changes?",
+              "answer": "When the context value changes, all components using useContext with that context will re-render. This is why you should be careful with context - if the value is an object that's recreated on every render, it will cause unnecessary re-renders of all consumers."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useContext Hook",
+            "description": "Access React Context without prop drilling",
+            "code": "import { createContext, useContext, useState } from 'react';\n\n// 1. Create context\ninterface ThemeContextType {\n  theme: 'light' | 'dark';\n  toggleTheme: () => void;\n}\n\nconst ThemeContext = createContext<ThemeContextType | undefined>(undefined);\n\n// 2. Provider component\nfunction ThemeProvider({ children }: { children: React.ReactNode }) {\n  const [theme, setTheme] = useState<'light' | 'dark'>('light');\n\n  const toggleTheme = () => {\n    setTheme(prev => prev === 'light' ? 'dark' : 'light');\n  };\n\n  return (\n    <ThemeContext.Provider value={{ theme, toggleTheme }}>\n      {children}\n    </ThemeContext.Provider>\n  );\n}\n\n// 3. Custom hook to use context\nfunction useTheme() {\n  const context = useContext(ThemeContext);\n  if (!context) {\n    throw new Error('useTheme must be used within ThemeProvider');\n  }\n  return context;\n}\n\n// 4. Use in components\nfunction Button() {\n  const { theme, toggleTheme } = useTheme();\n  \n  return (\n    <button onClick={toggleTheme}>\n      Current theme: {theme}\n    </button>\n  );\n}\n\n// 5. Wrap app with provider\nfunction App() {\n  return (\n    <ThemeProvider>\n      <Button />\n    </ThemeProvider>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "number": 11,
+        "title": "useRef",
+        "description": "Access DOM elements or store mutable values that don't trigger re-renders",
+        "theory": {
+          "what": "useRef is a React Hook that returns a mutable ref object that persists across renders. It can hold a reference to a DOM element or store any mutable value that doesn't trigger re-renders when changed.",
+          "why": "useRef is useful for accessing DOM elements directly, storing mutable values that don't need to trigger re-renders, tracking previous values, and storing timer IDs or other values that persist but don't affect rendering.",
+          "how": "Create ref: const ref = useRef(initialValue). Access current value: ref.current. Attach to DOM: <div ref={ref}>. Update ref.current doesn't trigger re-render. Use for DOM access, storing previous values, or mutable values that persist across renders.",
+          "keyPoints": [
+            "Returns mutable ref object",
+            "Persists across renders",
+            "Access DOM elements directly",
+            "ref.current changes don't trigger re-renders",
+            "Use for DOM access or mutable values"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useRef and when would you use it?",
+              "answer": "useRef returns a mutable ref object that persists across renders. Use it to: 1) Access DOM elements directly (inputRef.current.focus()), 2) Store mutable values that don't trigger re-renders (render count, timer IDs), 3) Track previous values. Changing ref.current doesn't cause re-renders, making it useful for values that need to persist but don't affect UI."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useRef Hook",
+            "description": "Access DOM elements or store mutable values that don't trigger re-renders",
+            "code": "import { useRef, useEffect } from 'react';\n\nfunction TextInput() {\n  // 1. Access DOM element\n  const inputRef = useRef<HTMLInputElement>(null);\n\n  useEffect(() => {\n    // Focus input on mount\n    inputRef.current?.focus();\n  }, []);\n\n  // 2. Store mutable value (doesn't cause re-render)\n  const renderCount = useRef(0);\n  \n  useEffect(() => {\n    renderCount.current += 1;\n    console.log('Rendered', renderCount.current, 'times');\n  });\n\n  // 3. Store previous value\n  const prevValueRef = useRef<string>();\n  \n  useEffect(() => {\n    prevValueRef.current = value;\n  });\n\n  return (\n    <div>\n      <input ref={inputRef} />\n      <p>Renders: {renderCount.current}</p>\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "number": 12,
+        "title": "useMemo",
+        "description": "Memoize expensive calculations",
+        "theory": {
+          "what": "useMemo is a React Hook that memoizes expensive calculations. It returns a memoized value that only recalculates when dependencies change, preventing unnecessary recalculations on every render.",
+          "why": "useMemo optimizes performance by avoiding expensive recalculations. It's useful for expensive computations, filtering/sorting large arrays, or creating derived values. However, don't overuse it - React is already fast, and useMemo has its own overhead.",
+          "how": "Wrap expensive calculation: const memoized = useMemo(() => expensiveCalc(), [deps]). Only recalculates when dependencies change. Use for expensive operations, not for simple calculations. Dependencies array determines when to recalculate.",
+          "keyPoints": [
+            "Memoizes expensive calculations",
+            "Only recalculates when deps change",
+            "Use for expensive operations",
+            "Don't overuse - has overhead",
+            "Dependencies array controls recalculation"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useMemo and when should you use it?",
+              "answer": "useMemo memoizes expensive calculations, recalculating only when dependencies change. Use it for expensive operations like filtering/sorting large arrays, complex calculations, or creating derived values. Don't use it for simple calculations - React is already fast and useMemo has overhead. The dependencies array determines when recalculation happens."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useMemo Hook",
+            "description": "Memoize expensive calculations",
+            "code": "import { useMemo, useState } from 'react';\n\nfunction ExpensiveList({ items, filter }: { items: number[]; filter: string }) {\n  // Without useMemo: recalculates on every render\n  const filteredItems = items.filter(item => item.toString().includes(filter));\n\n  // With useMemo: only recalculates when items or filter changes\n  const memoizedItems = useMemo(() => {\n    console.log('Filtering items...'); // Only logs when dependencies change\n    return items.filter(item => item.toString().includes(filter));\n  }, [items, filter]);\n\n  return (\n    <ul>\n      {memoizedItems.map(item => (\n        <li key={item}>{item}</li>\n      ))}\n    </ul>\n  );\n}\n\n// Use case: Expensive calculations\nfunction ProductList({ products }: { products: Product[] }) {\n  const [sortBy, setSortBy] = useState('name');\n\n  const sortedProducts = useMemo(() => {\n    return [...products].sort((a, b) => {\n      if (sortBy === 'name') return a.name.localeCompare(b.name);\n      return a.price - b.price;\n    });\n  }, [products, sortBy]);\n\n  return <div>{/* Render sorted products */}</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "13",
+        "number": 13,
+        "title": "useCallback",
+        "description": "Memoize functions to prevent unnecessary re-renders",
+        "theory": {
+          "what": "useCallback is a React Hook that memoizes functions. It returns a memoized callback that only changes when dependencies change, preventing unnecessary re-renders of child components that receive the function as a prop.",
+          "why": "useCallback prevents function recreation on every render, which is important when passing functions to memoized child components (React.memo). It ensures referential equality, allowing React.memo to work correctly. Use it to optimize performance when passing callbacks to expensive child components.",
+          "how": "Wrap function: const memoized = useCallback(() => {}, [deps]). Function only changes when dependencies change. Use with React.memo for child components. Empty deps array means function never changes. Include all dependencies used in the function.",
+          "keyPoints": [
+            "Memoizes functions",
+            "Prevents function recreation",
+            "Use with React.memo for optimization",
+            "Ensures referential equality",
+            "Dependencies control when function changes"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useCallback and when should you use it?",
+              "answer": "useCallback memoizes functions, returning the same function reference unless dependencies change. Use it when passing functions to memoized child components (React.memo) to prevent unnecessary re-renders. It ensures referential equality. Don't use it unnecessarily - only when optimizing performance with React.memo. Include all dependencies used in the function."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useCallback Hook",
+            "description": "Memoize functions to prevent unnecessary re-renders",
+            "code": "import { useCallback, useState, memo } from 'react';\n\n// Without useCallback: new function created on every render\nfunction Parent() {\n  const [count, setCount] = useState(0);\n  const [name, setName] = useState('');\n\n  // ❌ Bad: New function on every render\n  const handleClick = () => {\n    console.log('Clicked');\n  };\n\n  // ✅ Good: Memoized function\n  const handleClickMemoized = useCallback(() => {\n    console.log('Clicked');\n  }, []); // Empty deps = function never changes\n\n  // With dependencies\n  const handleSubmit = useCallback((data: string) => {\n    console.log('Submit', data, name);\n  }, [name]); // Recreate when name changes\n\n  return (\n    <div>\n      <ExpensiveChild onClick={handleClickMemoized} />\n      <input value={name} onChange={(e) => setName(e.target.value)} />\n    </div>\n  );\n}\n\n// Memo prevents re-render if props haven't changed\nconst ExpensiveChild = memo(({ onClick }: { onClick: () => void }) => {\n  console.log('ExpensiveChild rendered');\n  return <button onClick={onClick}>Click</button>;\n});"
+          }
+        ]
+      },
+      {
+        "id": "14",
+        "number": 14,
+        "title": "useReducer",
+        "description": "Manage complex state with reducer pattern (alternative to useState)",
+        "theory": {
+          "what": "useReducer is a React Hook that manages complex state using a reducer function. It's an alternative to useState, especially useful when state logic is complex or involves multiple sub-values. It follows the reducer pattern similar to Redux.",
+          "why": "useReducer is better than useState for complex state logic, when next state depends on previous state, or when you need to manage multiple related state values. It makes state updates predictable and easier to test. It's useful for forms, state machines, or complex state transitions.",
+          "how": "Define reducer: (state, action) => newState. Use hook: const [state, dispatch] = useReducer(reducer, initialState). Dispatch actions: dispatch({ type: 'ACTION', payload }). Reducer handles all state updates. Use for complex state logic.",
+          "keyPoints": [
+            "Manages complex state with reducer",
+            "Alternative to useState",
+            "Follows reducer pattern",
+            "Use for complex state logic",
+            "dispatch() sends actions to reducer"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is useReducer and when would you use it instead of useState?",
+              "answer": "useReducer manages complex state using a reducer function. Use it instead of useState when: 1) State logic is complex, 2) Next state depends on previous state, 3) Managing multiple related state values, 4) You need predictable state updates. It follows the reducer pattern: define reducer function, use useReducer hook, dispatch actions. It's better for complex state management."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useReducer Hook",
+            "description": "Manage complex state with reducer pattern (alternative to useState)",
+            "code": "import { useReducer } from 'react';\n\n// State type\ninterface CounterState {\n  count: number;\n  step: number;\n}\n\n// Action types\ntype CounterAction =\n  | { type: 'increment' }\n  | { type: 'decrement' }\n  | { type: 'reset' }\n  | { type: 'setStep'; step: number };\n\n// Reducer function\nfunction counterReducer(state: CounterState, action: CounterAction): CounterState {\n  switch (action.type) {\n    case 'increment':\n      return { ...state, count: state.count + state.step };\n    case 'decrement':\n      return { ...state, count: state.count - state.step };\n    case 'reset':\n      return { ...state, count: 0 };\n    case 'setStep':\n      return { ...state, step: action.step };\n    default:\n      return state;\n  }\n}\n\nfunction Counter() {\n  const [state, dispatch] = useReducer(counterReducer, {\n    count: 0,\n    step: 1\n  });\n\n  return (\n    <div>\n      <p>Count: {state.count}</p>\n      <p>Step: {state.step}</p>\n      <button onClick={() => dispatch({ type: 'increment' })}>+</button>\n      <button onClick={() => dispatch({ type: 'decrement' })}>-</button>\n      <button onClick={() => dispatch({ type: 'reset' })}>Reset</button>\n      <input\n        type=\"number\"\n        value={state.step}\n        onChange={(e) =>\n          dispatch({ type: 'setStep', step: Number(e.target.value) })\n        }\n      />\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "15",
+        "number": 15,
+        "title": "Custom Hooks",
+        "description": "Extract component logic into reusable functions",
+        "theory": {
+          "what": "Custom Hooks are JavaScript functions that start with 'use' and can call other Hooks. They allow you to extract component logic into reusable functions, sharing stateful logic between components without changing component hierarchy.",
+          "why": "Custom Hooks enable code reuse, separation of concerns, and cleaner components. They extract complex logic from components, making components easier to read and test. They follow the DRY (Don't Repeat Yourself) principle and enable sharing logic across multiple components.",
+          "how": "Create function starting with 'use': function useCustomHook() { /* use hooks */ return value; }. Use hooks inside (useState, useEffect, etc.). Return values or functions. Use in components: const value = useCustomHook(). Follow naming convention: useXxx.",
+          "keyPoints": [
+            "Functions starting with 'use'",
+            "Can call other Hooks",
+            "Extract reusable logic",
+            "Share stateful logic between components",
+            "Follow naming convention: useXxx"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Custom Hooks and how do you create them?",
+              "answer": "Custom Hooks are JavaScript functions starting with 'use' that can call other Hooks. They extract component logic into reusable functions. Create: function useCustomHook() { const [state, setState] = useState(); return { state, setState }; }. Use in components: const { state } = useCustomHook(). They enable code reuse, separation of concerns, and sharing stateful logic between components without changing component hierarchy."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Custom Hooks",
+            "description": "Extract component logic into reusable functions",
+            "code": "// Custom hook: useLocalStorage\nfunction useLocalStorage<T>(key: string, initialValue: T) {\n  const [storedValue, setStoredValue] = useState<T>(() => {\n    try {\n      const item = window.localStorage.getItem(key);\n      return item ? JSON.parse(item) : initialValue;\n    } catch (error) {\n      return initialValue;\n    }\n  });\n\n  const setValue = (value: T | ((val: T) => T)) => {\n    try {\n      const valueToStore = value instanceof Function ? value(storedValue) : value;\n      setStoredValue(valueToStore);\n      window.localStorage.setItem(key, JSON.stringify(valueToStore));\n    } catch (error) {\n      console.error(error);\n    }\n  };\n\n  return [storedValue, setValue] as const;\n}\n\n// Custom hook: useFetch\nfunction useFetch<T>(url: string) {\n  const [data, setData] = useState<T | null>(null);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    fetch(url)\n      .then(res => res.json())\n      .then(data => {\n        setData(data);\n        setLoading(false);\n      })\n      .catch(err => {\n        setError(err.message);\n        setLoading(false);\n      });\n  }, [url]);\n\n  return { data, loading, error };\n}\n\n// Usage\nfunction MyComponent() {\n  const [name, setName] = useLocalStorage('name', '');\n  const { data, loading, error } = useFetch<User[]>('/api/users');\n\n  return <div>{/* Use hooks */}</div>;\n}\n\n// Custom hooks must start with \"use\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dataflow",
+    "title": "Data Flow",
+    "icon": "🧠",
+    "heroTitle": "🧠 Data Flow",
+    "heroSubtitle": "One-way binding, lifting state, and context",
+    "heroGradient": "from-cyan-500 to-blue-600",
+    "concepts": [
+      {
+        "id": "16",
+        "number": 16,
+        "title": "One-way Data Binding",
+        "description": "Data flows down, events flow up",
+        "theory": {
+          "what": "One-way data binding means data flows in one direction: from parent to child via props. Events flow in the opposite direction: from child to parent via callbacks. This creates a predictable data flow pattern.",
+          "why": "One-way data binding makes applications easier to understand and debug. It creates a clear data flow, prevents data inconsistencies, and makes it easier to track where data comes from and how it changes. It's a fundamental React principle.",
+          "how": "Data flows DOWN: Pass data from parent to child via props. Events flow UP: Pass callback functions from parent to child, child calls callback to notify parent. Parent manages state, children receive data and notify parent of changes via callbacks.",
+          "keyPoints": [
+            "Data flows down (parent → child)",
+            "Events flow up (child → parent)",
+            "Props pass data down",
+            "Callbacks pass events up",
+            "Creates predictable data flow"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Explain one-way data binding in React.",
+              "answer": "One-way data binding means data flows in one direction: from parent to child via props. Events flow in the opposite direction: from child to parent via callback functions. Parent components manage state and pass data down via props. Child components receive data and notify parents of changes via callbacks. This creates predictable, easy-to-debug data flow."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "One-way Data Flow",
+            "description": "Data flows down, events flow up",
+            "code": "// Data flows DOWN (parent → child via props)\nfunction Parent() {\n  const [count, setCount] = useState(0);\n  \n  return <Child count={count} />; // Data flows down\n}\n\nfunction Child({ count }: { count: number }) {\n  return <div>{count}</div>; // Receives data\n}\n\n// Events flow UP (child → parent via callbacks)\nfunction Parent() {\n  const [count, setCount] = useState(0);\n  \n  const handleIncrement = () => {\n    setCount(count + 1); // Parent updates state\n  };\n  \n  return <Child onIncrement={handleIncrement} />; // Callback flows down\n}\n\nfunction Child({ onIncrement }: { onIncrement: () => void }) {\n  return <button onClick={onIncrement}>+</button>; // Event flows up\n}"
+          }
+        ]
+      },
+      {
+        "id": "17",
+        "number": 17,
+        "title": "Lifting State Up",
+        "description": "Move state to the nearest common ancestor",
+        "theory": {
+          "what": "Lifting state up means moving state from child components to their nearest common ancestor (parent). This allows multiple children to share and update the same state.",
+          "why": "Lifting state up enables sharing state between sibling components, synchronizing components, and centralizing state management. When multiple components need the same data, lift it to their common parent. It's a common React pattern for shared state.",
+          "how": "Identify components that need shared state. Move state from child to nearest common ancestor. Pass state down via props. Pass state updaters (setState functions) down via callbacks. Children update parent state via callbacks. Parent re-renders and passes new state down.",
+          "keyPoints": [
+            "Move state to common ancestor",
+            "Share state between siblings",
+            "Pass state down via props",
+            "Pass updaters down via callbacks",
+            "Common pattern for shared state"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is lifting state up and when would you use it?",
+              "answer": "Lifting state up means moving state from child components to their nearest common ancestor. Use it when multiple sibling components need to share state or when components need to be synchronized. Move state to the common parent, pass state down via props, pass state updaters down via callbacks. Children update parent state via callbacks, parent re-renders and passes new state down."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Lifting State Up",
+            "description": "Move state to the nearest common ancestor",
+            "code": "// ❌ Bad: State in child components\nfunction TemperatureInput() {\n  const [temperature, setTemperature] = useState('');\n  return <input value={temperature} onChange={(e) => setTemperature(e.target.value)} />;\n}\n\n// ✅ Good: State lifted to parent\nfunction Calculator() {\n  const [temperature, setTemperature] = useState('');\n  const scale = 'celsius';\n  \n  return (\n    <div>\n      <TemperatureInput\n        scale=\"celsius\"\n        temperature={temperature}\n        onTemperatureChange={setTemperature}\n      />\n      <TemperatureInput\n        scale=\"fahrenheit\"\n        temperature={convertToFahrenheit(temperature)}\n        onTemperatureChange={(t) => setTemperature(convertToCelsius(t))}\n      />\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "number": 18,
+        "title": "Controlled vs Uncontrolled Components",
+        "description": "React controls the form element's value",
+        "priority": "🔥",
+        "theory": {
+          "what": "Controlled components have their value controlled by React state, while uncontrolled components store their value in the DOM. Controlled components use value prop and onChange, uncontrolled components use defaultValue and refs.",
+          "why": "Controlled components give React full control over form data, making it easier to validate, transform, and manage form state. Uncontrolled components are simpler for basic forms but offer less control. Most React forms use controlled components.",
+          "how": "Controlled: React state controls the input value via the value prop, and onChange updates the state. Uncontrolled: The DOM controls the value, accessed via refs. React recommends controlled components for most use cases.",
+          "keyPoints": [
+            "Controlled: value + onChange (React controls)",
+            "Uncontrolled: defaultValue + ref (DOM controls)",
+            "Controlled components are preferred in React",
+            "Controlled allows validation and transformation",
+            "Uncontrolled is simpler but less flexible",
+            "Use controlled for most forms"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between controlled and uncontrolled components?",
+              "answer": "Controlled components have their value controlled by React state via the value prop and onChange handler. Uncontrolled components store their value in the DOM and access it via refs. Controlled components give React full control over form data, while uncontrolled components are simpler but offer less control."
+            },
+            {
+              "question": "When would you use an uncontrolled component?",
+              "answer": "Uncontrolled components are useful for simple forms, integrating with non-React code, or when you need better performance with large forms. However, controlled components are generally preferred because they provide better control, validation, and state management."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Controlled Components",
+            "description": "React controls the form element's value",
+            "code": "// Controlled: React controls the value\nfunction ControlledInput() {\n  const [value, setValue] = useState('');\n  \n  return (\n    <input\n      value={value}\n      onChange={(e) => setValue(e.target.value)}\n    />\n  );\n}\n\n// Uncontrolled: DOM controls the value\nfunction UncontrolledInput() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  \n  const handleSubmit = () => {\n    console.log(inputRef.current?.value); // Access value via ref\n  };\n  \n  return (\n    <div>\n      <input ref={inputRef} defaultValue=\"initial\" />\n      <button onClick={handleSubmit}>Submit</button>\n    </div>\n  );\n}\n\n// Use controlled for most cases\n// Use uncontrolled for simple forms or third-party libraries"
+          }
+        ]
+      },
+      {
+        "id": "19",
+        "number": 19,
+        "title": "Prop Drilling",
+        "description": "Passing props through multiple levels",
+        "theory": {
+          "what": "Prop drilling is the process of passing props through multiple levels of components, even when intermediate components don't use those props. It's passing data from a parent component down through multiple child components to reach a deeply nested component.",
+          "why": "Prop drilling is a common problem in React applications. While it works, it makes code harder to maintain, creates unnecessary coupling, and makes components less reusable. It's a sign that you might need Context API or state management.",
+          "how": "Prop drilling occurs when you pass props through components that don't use them. Solution: Use Context API to share data without prop drilling. Or use state management libraries (Redux, Zustand). Or restructure components to reduce nesting. Context API is the built-in React solution.",
+          "keyPoints": [
+            "Passing props through unused components",
+            "Creates maintenance issues",
+            "Makes components less reusable",
+            "Use Context API to solve",
+            "Or use state management libraries"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is prop drilling and how do you solve it?",
+              "answer": "Prop drilling is passing props through multiple component levels, even when intermediate components don't use them. It makes code harder to maintain. Solutions: 1) Use Context API to share data without prop drilling, 2) Use state management libraries (Redux, Zustand), 3) Restructure components to reduce nesting. Context API is React's built-in solution for avoiding prop drilling."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Prop Drilling Problem",
+            "description": "Passing props through multiple levels",
+            "code": "// ❌ Prop drilling: passing props through components that don't need them\nfunction App() {\n  const [user, setUser] = useState({ name: 'John' });\n  return <Header user={user} />; // Header doesn't need user\n}\n\nfunction Header({ user }: { user: User }) {\n  return <Navigation user={user} />; // Navigation doesn't need user\n}\n\nfunction Navigation({ user }: { user: User }) {\n  return <UserMenu user={user} />; // Finally uses user\n}\n\n// ✅ Solution: Use Context API\nconst UserContext = createContext<User | null>(null);\n\nfunction App() {\n  const [user, setUser] = useState({ name: 'John' });\n  return (\n    <UserContext.Provider value={user}>\n      <Header /> {/* No props needed */}\n    </UserContext.Provider>\n  );\n}\n\nfunction UserMenu() {\n  const user = useContext(UserContext); // Direct access\n  return <div>{user?.name}</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "20",
+        "number": 20,
+        "title": "Context API",
+        "description": "Share data without prop drilling",
+        "priority": "🔥",
+        "theory": {
+          "what": "Context API provides a way to pass data through the component tree without prop drilling. It allows you to share values between components without explicitly passing props through every level.",
+          "why": "Context solves the prop drilling problem - when you need to pass data through many component levels. It's useful for global data like themes, user authentication, language settings, etc. However, it should be used sparingly as it can make components harder to test and reason about.",
+          "how": "Context is created using createContext(), provided using a Provider component, and consumed using useContext hook. The Provider wraps components that need access to the context value. When the context value changes, all consuming components re-render.",
+          "keyPoints": [
+            "Context solves prop drilling",
+            "Create context with createContext()",
+            "Provide value with <Context.Provider>",
+            "Consume with useContext hook",
+            "All consumers re-render when context value changes",
+            "Use sparingly - can make components harder to test"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Context API and when do you use it?",
+              "answer": "Context API allows you to share data across the component tree without prop drilling. Use it for global data like themes, user info, or language settings that many components need. However, use it sparingly - if only a few components need the data, prop drilling might be simpler."
+            },
+            {
+              "question": "What are the drawbacks of using Context?",
+              "answer": "Context can make components harder to test and reason about. All consumers re-render when context value changes, which can cause performance issues if not managed carefully. It also makes it harder to see data flow. Use Context for truly global data, not for avoiding a few prop levels."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Context API",
+            "description": "Share data without prop drilling",
+            "code": "// Already covered in useContext hook section\n// Context is the solution to prop drilling"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "styling",
+    "title": "Styling",
+    "icon": "🎨",
+    "heroTitle": "🎨 Styling in React",
+    "heroSubtitle": "CSS modules, CSS-in-JS, and utility classes",
+    "heroGradient": "from-pink-500 to-rose-600",
+    "concepts": [
+      {
+        "id": "21",
+        "number": 21,
+        "title": "Inline Styling",
+        "description": "Style objects in JavaScript",
+        "theory": {
+          "what": "Inline styling in React involves passing style objects directly to JSX elements via the style prop. Styles are written as JavaScript objects with camelCase property names.",
+          "why": "Inline styles are useful for dynamic styles based on props or state, component-specific styles, or when you want to avoid CSS files. However, they don't support pseudo-classes, media queries, or animations, and can make JSX harder to read.",
+          "how": "Pass style object to style prop: style={{ color: 'red', fontSize: '16px' }}. Use camelCase for CSS properties (backgroundColor, not background-color). Use strings for values. Can use variables or computed values. Styles are scoped to the component.",
+          "keyPoints": [
+            "Style prop accepts JavaScript objects",
+            "Use camelCase for CSS properties",
+            "Good for dynamic styles",
+            "No pseudo-classes or media queries",
+            "Styles scoped to component"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you apply inline styles in React?",
+              "answer": "Pass a style object to the style prop: style={{ color: 'red', fontSize: '16px' }}. Use camelCase for CSS properties (backgroundColor instead of background-color). Values are strings. Inline styles are useful for dynamic styles based on props/state, but don't support pseudo-classes or media queries."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Inline Styles",
+            "description": "Style objects in JavaScript",
+            "code": "function Button() {\n  const buttonStyle = {\n    backgroundColor: 'blue',\n    color: 'white',\n    padding: '10px 20px',\n    border: 'none',\n    borderRadius: '5px',\n    cursor: 'pointer'\n  };\n  \n  return <button style={buttonStyle}>Click Me</button>;\n}\n\n// Dynamic styles\nfunction DynamicButton({ isActive }: { isActive: boolean }) {\n  return (\n    <button\n      style={{\n        backgroundColor: isActive ? 'green' : 'gray',\n        padding: '10px'\n      }}\n    >\n      Button\n    </button>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "22",
+        "number": 22,
+        "title": "CSS Files",
+        "description": "Import CSS files in components",
+        "theory": {
+          "what": "CSS Files are traditional stylesheets imported into React components. You can import CSS files directly, and styles are applied globally unless scoped using CSS Modules or other techniques.",
+          "why": "CSS files are familiar, support all CSS features (pseudo-classes, media queries, animations), and allow separation of concerns. However, styles are global by default, which can cause naming conflicts. Use CSS Modules or scoped CSS for component-specific styles.",
+          "how": "Import CSS file: import './styles.css'. Styles are applied globally. Use class names: className='button'. Use CSS Modules for scoped styles: import styles from './Button.module.css', then className={styles.button}. CSS files support all CSS features.",
+          "keyPoints": [
+            "Import CSS files directly",
+            "Styles are global by default",
+            "Use className prop",
+            "Support all CSS features",
+            "Use CSS Modules for scoped styles"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use CSS files in React?",
+              "answer": "Import CSS files: import './styles.css'. Apply classes using className prop: className='button'. Styles are global by default. Use CSS Modules (import styles from './Button.module.css') for scoped, component-specific styles. CSS files support all CSS features like pseudo-classes, media queries, and animations."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "CSS Files",
+            "description": "Import CSS files in components",
+            "code": "// styles.css\n.button {\n  background-color: blue;\n  color: white;\n  padding: 10px 20px;\n}\n\n// Component.tsx\nimport './styles.css';\n\nfunction Button() {\n  return <button className=\"button\">Click Me</button>;\n}\n\n// Global styles in index.css\n// Component-specific styles in Component.css"
+          }
+        ]
+      },
+      {
+        "id": "23",
+        "number": 23,
+        "title": "CSS Modules",
+        "description": "Scoped CSS classes (prevents naming conflicts)",
+        "theory": {
+          "what": "CSS Modules are CSS files where class names are scoped locally by default. They prevent naming conflicts by automatically generating unique class names. Each component gets its own scoped styles.",
+          "why": "CSS Modules solve the global CSS problem - they provide scoped styles that don't leak to other components. They prevent naming conflicts, make styles easier to maintain, and work well with component-based architecture. They're a good middle ground between global CSS and CSS-in-JS.",
+          "how": "Create file: Button.module.css. Import: import styles from './Button.module.css'. Use: className={styles.button}. Class names are automatically scoped. Can use :global() for global styles. Works with build tools (Vite, CRA) automatically.",
+          "keyPoints": [
+            "Scoped CSS classes",
+            "Prevents naming conflicts",
+            "File naming: Component.module.css",
+            "Import and use styles object",
+            "Automatic class name scoping"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are CSS Modules and how do they work?",
+              "answer": "CSS Modules are CSS files where class names are scoped locally. Create files like Button.module.css, import as import styles from './Button.module.css', use as className={styles.button}. Class names are automatically scoped to prevent conflicts. They provide component-scoped styles without the complexity of CSS-in-JS libraries."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "CSS Modules",
+            "description": "Scoped CSS classes (prevents naming conflicts)",
+            "code": "// Button.module.css\n.button {\n  background-color: blue;\n  color: white;\n}\n\n// Button.tsx\nimport styles from './Button.module.css';\n\nfunction Button() {\n  return <button className={styles.button}>Click Me</button>;\n}\n\n// CSS Modules automatically scope class names\n// .button becomes .Button_button__abc123"
+          }
+        ]
+      },
+      {
+        "id": "24",
+        "number": 24,
+        "title": "Styled Components",
+        "description": "CSS-in-JS library (npm install styled-components)",
+        "theory": {
+          "what": "Styled Components is a CSS-in-JS library that lets you write CSS directly in JavaScript. It uses tagged template literals to create styled React components. Styles are scoped to components and can use props and themes.",
+          "why": "Styled Components provides scoped styles, dynamic styling based on props, theme support, and eliminates class name conflicts. It keeps styles close to components and enables powerful styling features. However, it adds a runtime cost and learning curve.",
+          "how": "Install: npm install styled-components. Create styled component: const Button = styled.button`color: red;`. Use props: const Button = styled.button`color: ${props => props.primary ? 'blue' : 'red'};`. Use themes. Styles are scoped automatically. Supports all CSS features.",
+          "keyPoints": [
+            "CSS-in-JS library",
+            "Write CSS in JavaScript",
+            "Scoped styles automatically",
+            "Dynamic styles based on props",
+            "Theme support"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Styled Components and when would you use them?",
+              "answer": "Styled Components is a CSS-in-JS library that lets you write CSS in JavaScript using tagged template literals. Use it when you want scoped styles, dynamic styling based on props, theme support, and want to keep styles close to components. It eliminates class name conflicts but adds runtime cost."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Styled Components",
+            "description": "CSS-in-JS library (npm install styled-components)",
+            "code": "import styled from 'styled-components';\n\n// Create styled component\nconst Button = styled.button\\`\n  background-color: \\${props => props.primary ? 'blue' : 'gray'};\n  color: white;\n  padding: 10px 20px;\n  border: none;\n  border-radius: 5px;\n  \n  &:hover {\n    opacity: 0.8;\n  }\n\\`;\n\n// Usage\nfunction App() {\n  return (\n    <div>\n      <Button>Default</Button>\n      <Button primary>Primary</Button>\n    </div>\n  );\n}\n\n// Props-based styling\nconst Container = styled.div<{ isActive: boolean }>\\`\n  background: \\${props => props.isActive ? 'green' : 'white'};\n\\`;"
+          }
+        ]
+      },
+      {
+        "id": "25",
+        "number": 25,
+        "title": "Tailwind CSS",
+        "description": "Utility-first CSS framework (used in this project!)",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind CSS is a utility-first CSS framework that provides low-level utility classes to build custom designs. Instead of writing custom CSS, you use pre-built utility classes directly in your JSX.",
+          "why": "Tailwind enables rapid UI development, consistent design systems, smaller CSS bundles (unused styles are purged), and eliminates naming conflicts. It's highly customizable and works well with component-based frameworks. It's popular for modern React applications.",
+          "how": "Install: npm install -D tailwindcss. Configure tailwind.config.js. Add directives to CSS: @tailwind base; @tailwind components; @tailwind utilities;. Use utility classes: className='bg-blue-500 text-white px-4 py-2'. Customize via config. Purge unused styles in production.",
+          "keyPoints": [
+            "Utility-first CSS framework",
+            "Use utility classes in JSX",
+            "Highly customizable",
+            "Smaller bundles (purging)",
+            "Rapid development"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Tailwind CSS and how does it work?",
+              "answer": "Tailwind CSS is a utility-first CSS framework. Instead of writing custom CSS, you use pre-built utility classes like 'bg-blue-500 text-white px-4'. It enables rapid development, consistent designs, and smaller bundles (unused styles are purged). Configure via tailwind.config.js and use utility classes directly in className."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Tailwind CSS",
+            "description": "Utility-first CSS framework (used in this project!)",
+            "code": "// Install: npm install -D tailwindcss\n// Configure in tailwind.config.js\n\nfunction Button({ variant }: { variant: 'primary' | 'secondary' }) {\n  return (\n    <button\n      className={\\`px-4 py-2 rounded-lg font-semibold \\${\n        variant === 'primary'\n          ? 'bg-blue-500 text-white hover:bg-blue-600'\n          : 'bg-gray-200 text-gray-800 hover:bg-gray-300'\n      } transition-colors\\`}\n    >\n      Click Me\n    </button>\n  );\n}\n\n// Responsive design\n<div className=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4\">\n  {/* Responsive grid */}\n</div>\n\n// This project uses Tailwind CSS!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "routing",
+    "title": "Routing",
+    "icon": "🌐",
+    "heroTitle": "🌐 Routing",
+    "heroSubtitle": "Client-side navigation with React Router",
+    "heroGradient": "from-indigo-500 to-violet-600",
+    "concepts": [
+      {
+        "id": "26",
+        "number": 26,
+        "title": "React Router",
+        "description": "Install: npm install react-router-dom",
+        "priority": "🔥",
+        "theory": {
+          "what": "React Router is a library for routing in React applications. It enables navigation between different views/components based on the URL, making React apps feel like multi-page applications.",
+          "why": "React Router enables client-side routing, allowing navigation without full page reloads. This creates a faster, smoother user experience. It's essential for building single-page applications (SPAs) with multiple views.",
+          "how": "React Router uses the BrowserRouter to wrap your app, Routes to define route paths, and Route components to map paths to components. It uses the History API to update the URL without page reloads. Navigation can be done with Link components or programmatically with useNavigate.",
+          "keyPoints": [
+            "Enables client-side routing in SPAs",
+            "Uses BrowserRouter, Routes, and Route components",
+            "Navigation with Link or useNavigate hook",
+            "Access route params with useParams",
+            "Supports nested routes and protected routes",
+            "No page reload on navigation"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is React Router and why do we need it?",
+              "answer": "React Router is a library for routing in React applications. It enables client-side navigation between different views based on the URL, making React apps feel like multi-page applications without full page reloads. It's essential for building SPAs with multiple pages/views."
+            },
+            {
+              "question": "How does React Router work?",
+              "answer": "React Router uses the BrowserRouter to wrap the app and listen to URL changes. Routes define path-to-component mappings. When the URL changes, React Router renders the matching component. It uses the History API to update the URL without page reloads, creating a seamless navigation experience."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "React Router Setup",
+            "description": "Install: npm install react-router-dom",
+            "code": "import { BrowserRouter, Routes, Route, Link, useParams, useNavigate } from 'react-router-dom';\n\nfunction App() {\n  return (\n    <BrowserRouter>\n      <nav>\n        <Link to=\"/\">Home</Link>\n        <Link to=\"/about\">About</Link>\n        <Link to=\"/users/123\">User 123</Link>\n      </nav>\n      \n      <Routes>\n        <Route path=\"/\" element={<Home />} />\n        <Route path=\"/about\" element={<About />} />\n        <Route path=\"/users/:id\" element={<UserProfile />} />\n        <Route path=\"*\" element={<NotFound />} />\n      </Routes>\n    </BrowserRouter>\n  );\n}\n\n// Access route params\nfunction UserProfile() {\n  const { id } = useParams<{ id: string }>();\n  return <div>User ID: {id}</div>;\n}\n\n// Programmatic navigation\nfunction Login() {\n  const navigate = useNavigate();\n  \n  const handleLogin = () => {\n    // Login logic...\n    navigate('/dashboard'); // Navigate programmatically\n  };\n  \n  return <button onClick={handleLogin}>Login</button>;\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "state",
+    "title": "State Management",
+    "icon": "📦",
+    "heroTitle": "📦 State Management",
+    "heroSubtitle": "Redux, Zustand, and modern alternatives",
+    "heroGradient": "from-amber-500 to-orange-600",
+    "concepts": [
+      {
+        "id": "27",
+        "number": 27,
+        "title": "Local State",
+        "description": "State within a single component",
+        "theory": {
+          "what": "Local state is state that exists within a single component and is only accessible within that component. It's managed using useState hook and is isolated to the component where it's declared.",
+          "why": "Local state is perfect for component-specific data like form inputs, UI state (open/closed), or temporary values. It keeps state close to where it's used, making components self-contained and easier to understand. Use local state when data doesn't need to be shared.",
+          "how": "Use useState hook: const [state, setState] = useState(initialValue). State is only accessible within the component. Update with setState. Local state is the simplest form of state management and should be your default choice unless you need to share state.",
+          "keyPoints": [
+            "State within single component",
+            "Managed with useState",
+            "Only accessible in component",
+            "Use for component-specific data",
+            "Simplest state management"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is local state and when do you use it?",
+              "answer": "Local state is state that exists within a single component, managed with useState. Use it for component-specific data like form inputs, UI state (modals, toggles), or temporary values. It keeps state close to where it's used and should be your default choice unless you need to share state between components."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Local State (useState)",
+            "description": "State within a single component",
+            "code": "// Local state - only accessible in component\nfunction Counter() {\n  const [count, setCount] = useState(0); // Local state\n  return <div>{count}</div>;\n}\n\n// Use for: Component-specific UI state, form inputs, toggles"
+          }
+        ]
+      },
+      {
+        "id": "28",
+        "number": 28,
+        "title": "Global State",
+        "description": "State shared across multiple components",
+        "theory": {
+          "what": "Global state is state that can be accessed by multiple components across the application. It's shared state that doesn't belong to a single component. Common solutions include Context API, Redux, Zustand, and other state management libraries.",
+          "why": "Global state is needed when multiple components need to share data, when you want to avoid prop drilling, or when state needs to persist across navigation. It's useful for user authentication, theme settings, shopping cart, or application-wide settings.",
+          "how": "Use Context API for simple global state: createContext(), Provider, useContext. Use Redux/Zustand for complex state management. Lift state to a common ancestor for simple cases. Choose based on complexity: Context for simple, Redux/Zustand for complex.",
+          "keyPoints": [
+            "Shared across multiple components",
+            "Use Context API or state libraries",
+            "Avoids prop drilling",
+            "Use for app-wide data",
+            "Choose based on complexity"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is global state and when do you use it?",
+              "answer": "Global state is state shared across multiple components. Use it when multiple components need the same data, to avoid prop drilling, or when state needs to persist across navigation. Use Context API for simple cases, Redux/Zustand for complex state management. Examples: user authentication, theme, shopping cart."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Global State (Context API)",
+            "description": "State shared across multiple components",
+            "code": "// Global state with Context\nconst AppStateContext = createContext<{\n  user: User | null;\n  theme: 'light' | 'dark';\n}>({ user: null, theme: 'light' });\n\nfunction App() {\n  const [user, setUser] = useState<User | null>(null);\n  const [theme, setTheme] = useState<'light' | 'dark'>('light');\n  \n  return (\n    <AppStateContext.Provider value={{ user, theme }}>\n      <Components />\n    </AppStateContext.Provider>\n  );\n}\n\n// Use for: User data, theme, language settings"
+          }
+        ]
+      },
+      {
+        "id": "29",
+        "number": 29,
+        "title": "Redux / Redux Toolkit",
+        "description": "Install: npm install @reduxjs/toolkit react-redux",
+        "priority": "🔥",
+        "theory": {
+          "what": "Redux is a predictable state container for JavaScript apps. Redux Toolkit is the official, opinionated way to write Redux logic. It provides a store to hold state, actions to describe changes, and reducers to specify how state updates.",
+          "why": "Redux provides predictable state management, time-travel debugging, middleware support, and works well with React. Redux Toolkit simplifies Redux with less boilerplate, better defaults, and built-in best practices. Use for complex applications with lots of shared state.",
+          "how": "Install: npm install @reduxjs/toolkit react-redux. Create store with configureStore. Create slices with createSlice (reducers + actions). Use Provider to wrap app. Use useSelector to read state, useDispatch to dispatch actions. Redux Toolkit reduces boilerplate significantly.",
+          "keyPoints": [
+            "Predictable state container",
+            "Redux Toolkit simplifies Redux",
+            "Store, actions, reducers pattern",
+            "useSelector and useDispatch hooks",
+            "Good for complex state management"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Redux and when would you use it?",
+              "answer": "Redux is a predictable state container. Use it for complex applications with lots of shared state, when you need time-travel debugging, or when state logic is complex. Redux Toolkit simplifies Redux with less boilerplate. Create store, slices (reducers + actions), use Provider, useSelector to read, useDispatch to dispatch actions."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Redux Toolkit",
+            "description": "Install: npm install @reduxjs/toolkit react-redux",
+            "code": "// store.ts\nimport { configureStore, createSlice } from '@reduxjs/toolkit';\n\nconst counterSlice = createSlice({\n  name: 'counter',\n  initialState: { value: 0 },\n  reducers: {\n    increment: (state) => { state.value += 1; },\n    decrement: (state) => { state.value -= 1; },\n  },\n});\n\nexport const { increment, decrement } = counterSlice.actions;\n\nexport const store = configureStore({\n  reducer: {\n    counter: counterSlice.reducer,\n  },\n});\n\n// App.tsx\nimport { Provider } from 'react-redux';\nimport { useSelector, useDispatch } from 'react-redux';\n\nfunction Counter() {\n  const count = useSelector((state: RootState) => state.counter.value);\n  const dispatch = useDispatch();\n  \n  return (\n    <div>\n      <span>{count}</span>\n      <button onClick={() => dispatch(increment())}>+</button>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <Provider store={store}>\n      <Counter />\n    </Provider>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "30",
+        "number": 30,
+        "title": "Zustand / Jotai / Recoil",
+        "description": "Simpler alternatives to Redux",
+        "theory": {
+          "what": "Zustand, Jotai, and Recoil are modern, lightweight state management libraries for React. They offer simpler APIs than Redux while providing global state management. Zustand is minimal, Jotai uses atomic state, Recoil uses atoms and selectors.",
+          "why": "These libraries provide simpler alternatives to Redux with less boilerplate, easier learning curves, and good performance. Zustand is minimal and straightforward. Jotai uses atomic state (fine-grained reactivity). Recoil was created by Facebook for React. Choose based on your needs.",
+          "how": "Zustand: Create store with create(), use store hook. Jotai: Create atoms with atom(), use atom hook. Recoil: Create atoms with atom(), use RecoilRoot, useRecoilValue/useSetRecoilState. All are simpler than Redux and work well with React.",
+          "keyPoints": [
+            "Modern state management libraries",
+            "Simpler than Redux",
+            "Less boilerplate",
+            "Zustand: minimal, Jotai: atomic, Recoil: atoms",
+            "Good alternatives to Redux"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Zustand, Jotai, and Recoil?",
+              "answer": "Modern state management libraries simpler than Redux. Zustand is minimal and straightforward. Jotai uses atomic state for fine-grained reactivity. Recoil uses atoms and selectors, created by Facebook. All provide global state management with less boilerplate than Redux. Choose based on your needs and preferences."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Modern State Management Libraries",
+            "description": "Simpler alternatives to Redux",
+            "code": "// Zustand (simplest)\nimport create from 'zustand';\n\nconst useStore = create((set) => ({\n  count: 0,\n  increment: () => set((state) => ({ count: state.count + 1 })),\n}));\n\nfunction Counter() {\n  const { count, increment } = useStore();\n  return <button onClick={increment}>{count}</button>;\n}\n\n// Jotai (atomic state)\nimport { atom, useAtom } from 'jotai';\n\nconst countAtom = atom(0);\nfunction Counter() {\n  const [count, setCount] = useAtom(countAtom);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}\n\n// Recoil (Facebook)\nimport { atom, useRecoilState } from 'recoil';\n\nconst countState = atom({ key: 'count', default: 0 });\nfunction Counter() {\n  const [count, setCount] = useRecoilState(countState);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "effects",
+    "title": "Side Effects",
+    "icon": "🔄",
+    "heroTitle": "🔄 Side Effects",
+    "heroSubtitle": "useEffect patterns, fetching, and cleanup",
+    "heroGradient": "from-teal-500 to-cyan-600",
+    "concepts": [
+      {
+        "id": "31",
+        "number": 31,
+        "title": "useEffect Lifecycle",
+        "description": "Understanding when effects run",
+        "priority": "🔥",
+        "theory": {
+          "what": "useEffect lifecycle refers to when effects run during the component lifecycle. Effects run after render, can run on mount, on updates, and cleanup functions run before unmount or before the effect re-runs.",
+          "why": "Understanding useEffect lifecycle is crucial for proper side effect management. Effects run after render, allowing you to perform side effects safely. Cleanup functions prevent memory leaks and ensure proper resource management.",
+          "how": "No deps: runs after every render. Empty deps []: runs once on mount. With deps [a, b]: runs when dependencies change. Return cleanup function: runs before unmount or before effect re-runs. Always cleanup timers, subscriptions, and event listeners.",
+          "keyPoints": [
+            "Runs after render",
+            "Empty deps [] = mount only",
+            "With deps = runs when deps change",
+            "Return cleanup function",
+            "Cleanup prevents memory leaks"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "When does useEffect run?",
+              "answer": "useEffect runs after render. With no deps, it runs after every render. With empty deps [], it runs once on mount. With dependencies [a, b], it runs when those dependencies change. Cleanup functions (return value) run before unmount or before the effect re-runs. Always cleanup timers, subscriptions, and event listeners."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "useEffect Lifecycle",
+            "description": "Understanding when effects run",
+            "code": "useEffect(() => {\n  // Runs after every render\n});\n\nuseEffect(() => {\n  // Runs once on mount\n}, []);\n\nuseEffect(() => {\n  // Runs when dependencies change\n}, [dependency1, dependency2]);\n\nuseEffect(() => {\n  // Setup\n  return () => {\n    // Cleanup (runs before unmount or before effect re-runs)\n  };\n}, []);"
+          }
+        ]
+      },
+      {
+        "id": "32",
+        "number": 32,
+        "title": "Fetching APIs",
+        "description": "Common patterns for fetching data",
+        "priority": "🔥",
+        "theory": {
+          "what": "Fetching APIs in React involves making HTTP requests to get data from servers. Common patterns include using useEffect to fetch on mount, handling loading and error states, and updating state with fetched data.",
+          "why": "API fetching is essential for dynamic applications. React components need to fetch data from APIs to display real-time information. Proper fetching patterns ensure good UX with loading states, error handling, and data updates.",
+          "how": "Use useEffect to fetch on mount or when dependencies change. Use useState for data, loading, and error states. Use async/await or Promises. Handle errors with try/catch. Show loading state while fetching. Display error state on failure. Update state with fetched data.",
+          "keyPoints": [
+            "Use useEffect for fetching",
+            "Manage loading and error states",
+            "Use async/await or Promises",
+            "Handle errors properly",
+            "Update state with fetched data"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you fetch data from APIs in React?",
+              "answer": "Use useEffect to fetch data on mount or when dependencies change. Manage three states: data, loading, and error. Use async/await or Promises. Handle errors with try/catch. Show loading state while fetching, error state on failure. Update state with fetched data. Always handle edge cases like component unmounting during fetch."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "API Fetching Patterns",
+            "description": "Common patterns for fetching data",
+            "code": "function UserProfile({ userId }: { userId: number }) {\n  const [user, setUser] = useState<User | null>(null);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    setLoading(true);\n    fetch(\\`/api/users/\\${userId}\\`)\n      .then(res => {\n        if (!res.ok) throw new Error('Failed to fetch');\n        return res.json();\n      })\n      .then(data => {\n        setUser(data);\n        setError(null);\n      })\n      .catch(err => {\n        setError(err.message);\n      })\n      .finally(() => {\n        setLoading(false);\n      });\n  }, [userId]);\n\n  if (loading) return <div>Loading...</div>;\n  if (error) return <div>Error: {error}</div>;\n  if (!user) return <div>No user found</div>;\n\n  return <div>{user.name}</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "33",
+        "number": 33,
+        "title": "Axios / Fetch",
+        "description": "Two ways to make HTTP requests",
+        "theory": {
+          "what": "Fetch is the native browser API for making HTTP requests. Axios is a popular third-party library that provides a simpler API and additional features. Both are used for API calls in React applications.",
+          "why": "Fetch is built-in and doesn't require installation. Axios provides better error handling, automatic JSON parsing, interceptors, and request/response transformation. Choose based on your needs: Fetch for simple cases, Axios for more features.",
+          "how": "Fetch: fetch(url, options).then(res => res.json()). Axios: axios.get(url) or axios.post(url, data). Axios automatically parses JSON, has better error handling, supports interceptors, and provides request/response transformation. Both support async/await.",
+          "keyPoints": [
+            "Fetch: native browser API",
+            "Axios: third-party library",
+            "Axios: automatic JSON parsing",
+            "Axios: better error handling",
+            "Choose based on needs"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between Fetch and Axios?",
+              "answer": "Fetch is the native browser API, while Axios is a third-party library. Axios provides automatic JSON parsing, better error handling, interceptors, request/response transformation, and timeout support. Fetch requires manual JSON parsing and error handling. Use Fetch for simple cases, Axios for more features and convenience."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Axios vs Fetch",
+            "description": "Two ways to make HTTP requests",
+            "code": "// Using Fetch (built-in)\nfetch('/api/users', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({ name: 'John' })\n})\n  .then(res => res.json())\n  .then(data => console.log(data));\n\n// Using Axios (npm install axios)\nimport axios from 'axios';\n\naxios.get('/api/users')\n  .then(res => console.log(res.data));\n\naxios.post('/api/users', { name: 'John' })\n  .then(res => console.log(res.data));\n\n// Axios advantages:\n// - Automatic JSON parsing\n// - Better error handling\n// - Request/response interceptors\n// - Built-in timeout support"
+          }
+        ]
+      },
+      {
+        "id": "34",
+        "number": 34,
+        "title": "Loading & Error States",
+        "description": "Essential patterns for API calls",
+        "priority": "🔥",
+        "theory": {
+          "what": "Loading and error states are essential UX patterns for API calls. Loading state shows users that data is being fetched. Error state handles and displays errors when API calls fail. Both improve user experience.",
+          "why": "Loading states prevent confusion and show progress. Error states inform users of problems and allow recovery. Without these states, users don't know if the app is working, loading, or broken. They're essential for production applications.",
+          "how": "Use useState for loading and error states. Set loading to true when starting fetch, false when done. Set error when catch block executes. Show loading UI (spinner, skeleton) while loading. Show error UI (message, retry button) on error. Handle all error cases.",
+          "keyPoints": [
+            "Essential for good UX",
+            "Manage loading and error states",
+            "Show loading UI while fetching",
+            "Show error UI on failure",
+            "Handle all error cases"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you handle loading and error states in React?",
+              "answer": "Use useState for loading and error states. Set loading to true when starting fetch, false when done. Set error in catch block. Show loading UI (spinner, skeleton) while loading. Show error UI (message, retry button) on error. Always handle edge cases like network failures, invalid responses, and component unmounting."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Loading and Error Handling",
+            "description": "Essential patterns for API calls",
+            "code": "function DataFetcher() {\n  const [data, setData] = useState<Data | null>(null);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n\n  useEffect(() => {\n    const fetchData = async () => {\n      try {\n        setLoading(true);\n        setError(null);\n        const response = await fetch('/api/data');\n        if (!response.ok) throw new Error('Failed to fetch');\n        const result = await response.json();\n        setData(result);\n      } catch (err) {\n        setError(err instanceof Error ? err.message : 'Unknown error');\n      } finally {\n        setLoading(false);\n      }\n    };\n\n    fetchData();\n  }, []);\n\n  if (loading) return <div>Loading...</div>;\n  if (error) return <div>Error: {error}</div>;\n  if (!data) return <div>No data</div>;\n\n  return <div>{/* Render data */}</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "35",
+        "number": 35,
+        "title": "Polling / Cleanup",
+        "description": "Periodic updates and cleanup",
+        "theory": {
+          "what": "Polling is periodically fetching data at intervals (e.g., every 5 seconds). Cleanup functions in useEffect prevent memory leaks by cleaning up resources like timers, subscriptions, and event listeners when components unmount.",
+          "why": "Polling enables real-time updates without WebSockets. Cleanup prevents memory leaks, stops unnecessary operations, and ensures proper resource management. Without cleanup, timers and subscriptions continue running after component unmounts.",
+          "how": "Use setInterval for polling inside useEffect. Return cleanup function that clears interval. Cleanup runs before unmount or before effect re-runs. Always cleanup: timers (setInterval, setTimeout), subscriptions, event listeners, WebSocket connections.",
+          "keyPoints": [
+            "Polling: periodic data fetching",
+            "Use setInterval for polling",
+            "Always return cleanup function",
+            "Cleanup prevents memory leaks",
+            "Cleanup timers, subscriptions, listeners"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why is cleanup important in useEffect?",
+              "answer": "Cleanup prevents memory leaks by stopping timers, subscriptions, and event listeners when components unmount. Without cleanup, these resources continue running, causing memory leaks and unexpected behavior. Always return a cleanup function from useEffect when you create timers, subscriptions, or event listeners."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Polling and Cleanup",
+            "description": "Periodic updates and cleanup",
+            "code": "function LiveData() {\n  const [data, setData] = useState(null);\n\n  useEffect(() => {\n    // Polling: fetch data every 5 seconds\n    const interval = setInterval(() => {\n      fetch('/api/live-data')\n        .then(res => res.json())\n        .then(setData);\n    }, 5000);\n\n    // Cleanup: clear interval on unmount\n    return () => {\n      clearInterval(interval);\n    };\n  }, []);\n\n  return <div>{data && JSON.stringify(data)}</div>;\n}\n\n// Always cleanup:\n// - Timers (setInterval, setTimeout)\n// - Subscriptions\n// - Event listeners\n// - WebSocket connections"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "performance",
+    "title": "Performance",
+    "icon": "🚀",
+    "heroTitle": "🚀 Performance",
+    "heroSubtitle": "Memoization, splitting, and the virtual DOM",
+    "heroGradient": "from-emerald-500 to-green-600",
+    "concepts": [
+      {
+        "id": "36",
+        "number": 36,
+        "title": "React.memo",
+        "description": "Prevent re-renders when props haven't changed",
+        "theory": {
+          "what": "React.memo is a higher-order component that memoizes a component, preventing re-renders when props haven't changed. It's a performance optimization tool.",
+          "why": "React.memo prevents unnecessary re-renders when a component's props haven't changed. This improves performance, especially for expensive components. However, it should be used judiciously as the comparison itself has a cost.",
+          "how": "React.memo wraps a component and does a shallow comparison of props. If props are the same (by reference for objects/arrays), it skips re-rendering. You can provide a custom comparison function for more control.",
+          "keyPoints": [
+            "Prevents re-renders when props haven't changed",
+            "Does shallow comparison of props",
+            "Use for expensive components",
+            "Custom comparison function available",
+            "Only helps if parent re-renders frequently",
+            "Comparison has a cost - use judiciously"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is React.memo and when do you use it?",
+              "answer": "React.memo is a HOC that memoizes a component, preventing re-renders when props haven't changed. Use it for expensive components that receive the same props frequently. However, use it judiciously - the comparison itself has a cost, and it only helps if the parent re-renders often."
+            },
+            {
+              "question": "How does React.memo work?",
+              "answer": "React.memo wraps a component and performs a shallow comparison of props. If props are the same (by reference for objects/arrays), it skips re-rendering and returns the cached result. You can provide a custom comparison function for more control over when to re-render."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "React.memo",
+            "description": "Prevent re-renders when props haven't changed",
+            "code": "import { memo } from 'react';\n\n// Without memo: re-renders on every parent render\nfunction ExpensiveComponent({ data }: { data: Data }) {\n  // Expensive computation\n  const processed = expensiveProcess(data);\n  return <div>{processed}</div>;\n}\n\n// With memo: only re-renders if props change\nconst MemoizedComponent = memo(ExpensiveComponent, (prevProps, nextProps) => {\n  // Custom comparison (optional)\n  return prevProps.data.id === nextProps.data.id;\n});\n\n// Usage\nfunction Parent() {\n  const [count, setCount] = useState(0);\n  const [data, setData] = useState({ id: 1, name: 'Test' });\n  \n  return (\n    <div>\n      <button onClick={() => setCount(count + 1)}>Count: {count}</button>\n      <MemoizedComponent data={data} /> {/* Won't re-render when count changes */}\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "37",
+        "number": 37,
+        "title": "Code Splitting",
+        "description": "Load components only when needed",
+        "theory": {
+          "what": "Code splitting means loading only the JavaScript needed for the current route or feature instead of one giant bundle. In React, `React.lazy` plus dynamic `import()` defers loading a module until it is rendered.",
+          "why": "Smaller initial downloads improve Time to Interactive. Users on slow networks get usable UI faster; rarely visited screens do not bloat the main chunk.",
+          "how": "Use `const Page = lazy(() => import('./Page'))` and wrap usage in `<Suspense fallback={...}>`. Bundlers (Vite/Webpack) emit separate async chunks. Route-based splitting is the most common pattern with React Router.",
+          "keyPoints": [
+            "Each dynamic import typically becomes its own chunk",
+            "Provide a meaningful Suspense fallback (skeleton or spinner)",
+            "Prefetch routes on hover/link visibility for snappier navigation"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does React.lazy relate to code splitting?",
+              "answer": "Code splitting is what your bundler does: it emits separate JS chunks (e.g. per route). `React.lazy(() => import('./Page'))` is how you *use* that split: the first time that component renders, React fetches that chunk, suspends, and shows your `<Suspense>` fallback until the module loads. So splitting creates the pieces; `lazy` + dynamic `import()` decide *when* a piece loads at runtime."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Code Splitting",
+            "description": "Load components only when needed",
+            "code": "import { lazy, Suspense } from 'react';\n\n// Lazy load component\nconst HeavyComponent = lazy(() => import('./HeavyComponent'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<div>Loading...</div>}>\n      <HeavyComponent />\n    </Suspense>\n  );\n}\n\n// Route-based code splitting\nconst Home = lazy(() => import('./pages/Home'));\nconst About = lazy(() => import('./pages/About'));\n\nfunction App() {\n  return (\n    <BrowserRouter>\n      <Suspense fallback={<div>Loading...</div>}>\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </Suspense>\n    </BrowserRouter>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "38",
+        "number": 38,
+        "title": "Lazy Loading",
+        "description": "Load resources on demand",
+        "theory": {
+          "what": "Lazy loading defers loading of code or media until needed: route chunks via `lazy()`, images with `loading=\"lazy\"`, or data when the user scrolls or opens a panel.",
+          "why": "Reduces bandwidth and main-thread work up front. Especially important for image-heavy pages and large third-party libraries loaded only on specific screens.",
+          "how": "Combine route-level `lazy()` with Suspense; for images use native lazy loading or intersection observers; for data use pagination or infinite scroll with careful loading states.",
+          "keyPoints": [
+            "Lazy loading ≠ async rendering—still plan error and empty states",
+            "Test slow networks: Suspense fallbacks should not flash forever",
+            "SEO: lazy-loaded content may need SSR or pre-render for crawlers"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the difference between code splitting and lazy loading?",
+              "answer": "Code splitting is a build-time outcome: the bundler outputs multiple JS files (chunks). Lazy loading is a runtime policy: you defer loading something until it is needed—whether that is a code chunk (React.lazy + dynamic import()), an image (loading=\"lazy\"), or data (infinite scroll). Splitting gives you separate files; lazy loading decides when each file or asset is requested."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Lazy Loading",
+            "description": "Load resources on demand",
+            "code": "// Already covered in Code Splitting\n// Also applies to images:\n\nfunction Image({ src, alt }: { src: string; alt: string }) {\n  const [loaded, setLoaded] = useState(false);\n  \n  return (\n    <div>\n      {!loaded && <div>Loading image...</div>}\n      <img\n        src={src}\n        alt={alt}\n        loading=\"lazy\" // Native browser lazy loading\n        onLoad={() => setLoaded(true)}\n        style={{ display: loaded ? 'block' : 'none' }}\n      />\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "39",
+        "number": 39,
+        "title": "Suspense",
+        "description": "Show fallback while loading",
+        "theory": {
+          "what": "`Suspense` lets you declaratively show a fallback while a child component is not ready—typically a lazy-loaded component or (with React 18+ and concurrent features) async data sources integrated with the framework.",
+          "why": "Avoids blank screens and centralizes loading UI. Nested Suspense boundaries can show granular fallbacks (page vs widget).",
+          "how": "Wrap lazy components: `<Suspense fallback={<Spinner />}><Lazy /></Suspense>`. For data fetching, patterns depend on your stack (Relay, React Query with suspense, or `use()` in modern React).",
+          "keyPoints": [
+            "Fallback should be fast to render (avoid heavy fallbacks)",
+            "Multiple Suspense boundaries improve perceived performance",
+            "Error boundaries are separate—Suspense does not catch render errors"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What does Suspense not do?",
+              "answer": "It does not catch JavaScript errors in children—use Error Boundaries for that. It coordinates showing a fallback while children are suspended (loading), not failed."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Suspense",
+            "description": "Show fallback while loading",
+            "code": "import { Suspense } from 'react';\n\n// Suspense for lazy components\n<Suspense fallback={<Spinner />}>\n  <LazyComponent />\n</Suspense>\n\n// Suspense for data fetching (React 18+)\nfunction DataComponent() {\n  const data = use(fetchData()); // use() hook for promises\n  return <div>{data}</div>;\n}\n\nfunction App() {\n  return (\n    <Suspense fallback={<Loading />}>\n      <DataComponent />\n    </Suspense>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "40",
+        "number": 40,
+        "title": "Virtual DOM",
+        "description": "React's reconciliation algorithm",
+        "theory": {
+          "what": "The Virtual DOM is a JavaScript representation of the real DOM. React maintains a virtual representation of the UI in memory and syncs it with the real DOM through a process called reconciliation.",
+          "why": "The Virtual DOM enables React's efficient updates. Instead of directly manipulating the DOM (which is slow), React compares the virtual DOM trees and updates only the changed parts. This makes React fast and efficient.",
+          "how": "When state changes, React creates a new virtual DOM tree. It then compares (diffs) this new tree with the previous one using a reconciliation algorithm. React identifies the minimal set of changes needed and updates only those parts in the real DOM.",
+          "keyPoints": [
+            "Virtual DOM is a JavaScript representation of the real DOM",
+            "React compares virtual DOM trees to find differences",
+            "Only changed parts are updated in the real DOM",
+            "This makes React updates efficient",
+            "Virtual DOM enables declarative programming",
+            "Reconciliation is the process of syncing virtual and real DOM"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the Virtual DOM?",
+              "answer": "The Virtual DOM is a JavaScript representation of the real DOM that React maintains in memory. When state changes, React creates a new virtual DOM tree, compares it with the previous one, and updates only the changed parts in the real DOM. This makes React updates efficient."
+            },
+            {
+              "question": "Why does React use Virtual DOM?",
+              "answer": "React uses Virtual DOM for performance. Direct DOM manipulation is slow. By maintaining a virtual representation and only updating what changed, React minimizes expensive DOM operations. The Virtual DOM also enables React's declarative programming model."
+            },
+            {
+              "question": "How does React update the DOM efficiently?",
+              "answer": "React uses a reconciliation algorithm that compares the new virtual DOM tree with the previous one. It identifies the minimal set of changes (the diff) and applies only those changes to the real DOM. React also batches updates and uses keys to efficiently update lists."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Virtual DOM",
+            "description": "React's reconciliation algorithm",
+            "code": "// React creates a virtual representation of the DOM\n// When state changes:\n// 1. React creates a new virtual DOM tree\n// 2. Compares (diffs) with previous virtual DOM\n// 3. Updates only the changed parts in real DOM\n\n// This is why React is fast:\n// - Batch updates\n// - Efficient diffing algorithm\n// - Minimal DOM manipulation\n\n// You don't need to manually optimize this\n// React handles it automatically"
+          }
+        ]
+      },
+      {
+        "id": "41",
+        "number": 41,
+        "title": "Reconciliation",
+        "description": "How React updates the DOM",
+        "theory": {
+          "what": "Reconciliation is React's algorithm for comparing the new virtual DOM tree with the previous one and determining the minimal set of changes needed to update the real DOM.",
+          "why": "Reconciliation makes React efficient by minimizing DOM operations. Instead of replacing the entire DOM, React only updates what changed. This is crucial for performance, especially in large applications.",
+          "how": "React uses a diffing algorithm that compares elements by type and key. If elements are the same type, React updates only the changed attributes. If elements are different types, React replaces the entire subtree. Keys help React identify which items changed in lists.",
+          "keyPoints": [
+            "Reconciliation compares virtual DOM trees",
+            "Only changed parts are updated in real DOM",
+            "Elements compared by type and key",
+            "Keys are crucial for efficient list updates",
+            "React batches updates for performance",
+            "Different element types = full replacement"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is reconciliation in React?",
+              "answer": "Reconciliation is React's algorithm for comparing the new virtual DOM tree with the previous one and determining what changed. React then updates only the changed parts in the real DOM, making updates efficient. It uses a diffing algorithm that compares elements by type and key."
+            },
+            {
+              "question": "How does React decide what to update?",
+              "answer": "React compares elements by type and key. If elements are the same type, React updates only the changed attributes. If elements are different types, React replaces the entire subtree. For lists, keys help React identify which items changed, moved, or were removed."
+            },
+            {
+              "question": "Why are keys important in lists?",
+              "answer": "Keys help React identify which items changed, were added, or removed in lists. Without keys, React has to compare items by position, which can cause unnecessary re-renders and bugs. Keys should be stable, unique, and predictable - ideally IDs from your data."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Reconciliation",
+            "description": "How React updates the DOM",
+            "code": "// React's reconciliation process:\n// 1. Elements of different types → Replace entire tree\n// 2. DOM elements of same type → Update changed attributes\n// 3. Component elements of same type → Update props, re-render\n// 4. Keys help React identify which items changed\n\n// Keys are crucial for lists:\n// ✅ Good: Stable, unique keys\n{items.map(item => <Item key={item.id} data={item} />)}\n\n// ❌ Bad: Index as key (if list can reorder)\n{items.map((item, index) => <Item key={index} data={item} />)}\n\n// React uses keys to match items between renders"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "testing",
+    "title": "Testing",
+    "icon": "🧪",
+    "heroTitle": "🧪 Testing",
+    "heroSubtitle": "Jest and React Testing Library",
+    "heroGradient": "from-lime-500 to-green-600",
+    "concepts": [
+      {
+        "id": "42",
+        "number": 42,
+        "title": "Jest",
+        "description": "Install: npm install -D jest @testing-library/jest-dom",
+        "theory": {
+          "what": "Jest is a JavaScript test runner with built-in assertions, mocking (`jest.fn`), timers, and snapshot testing. It is the default choice for many React projects and pairs with `@testing-library/react`.",
+          "why": "Automated tests catch regressions during refactors, document expected behavior, and enable CI pipelines to block broken deploys.",
+          "how": "Configure via `jest.config` or framework presets (`react-scripts`, Vite plugins). Write tests in `*.test.tsx`, run `jest` or `npm test`. Use `describe`/`it`/`test`, matchers like `toBe`, `toEqual`, and mock modules with `jest.mock`.",
+          "keyPoints": [
+            "jsdom environment simulates a browser for RTL",
+            "Snapshot tests are brittle for UI—prefer user-centric queries",
+            "Colocate tests next to components or under `__tests__`"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the difference between `toBe` and `toEqual`?",
+              "answer": "`toBe` uses strict equality (`===`) for primitives and same reference for objects. `toEqual` deep-compares object/array contents, so two different objects with the same shape pass."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Jest Testing Framework",
+            "description": "Install: npm install -D jest @testing-library/jest-dom",
+            "code": "// Button.test.tsx\nimport { render, screen } from '@testing-library/react';\nimport Button from './Button';\n\ntest('renders button with text', () => {\n  render(<Button>Click Me</Button>);\n  const button = screen.getByText('Click Me');\n  expect(button).toBeInTheDocument();\n});\n\ntest('calls onClick when clicked', () => {\n  const handleClick = jest.fn();\n  render(<Button onClick={handleClick}>Click</Button>);\n  \n  const button = screen.getByText('Click');\n  button.click();\n  \n  expect(handleClick).toHaveBeenCalledTimes(1);\n});"
+          }
+        ]
+      },
+      {
+        "id": "43",
+        "number": 43,
+        "title": "React Testing Library",
+        "description": "Test components like users interact with them",
+        "priority": "🔥",
+        "theory": {
+          "what": "React Testing Library (RTL) renders components into a document and exposes queries (`getByRole`, `getByLabelText`) that mirror how users find elements—preferring accessibility roles over CSS selectors.",
+          "why": "Tests that resemble real usage survive refactors better than tests that assert on implementation details (internal state, private methods).",
+          "how": "Use `render(<App />)`, query with `screen`, interact with `user-event` (recommended) or `fireEvent`, and assert with `expect` from Jest. Async UI: `findBy*` and `waitFor`.",
+          "keyPoints": [
+            "Query priority: role, label, placeholder, text, then test id",
+            "`userEvent` simulates realistic input better than raw `fireEvent`",
+            "Avoid testing implementation—test observable outcomes"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why prefer `getByRole` over `getByTestId`?",
+              "answer": "Roles reflect how assistive technologies expose elements, so tests align with accessibility. `data-test-id` is an escape hatch when no accessible name exists yet."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "React Testing Library",
+            "description": "Test components like users interact with them",
+            "code": "import { render, screen, fireEvent, waitFor } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\n\nfunction LoginForm() {\n  const [email, setEmail] = useState('');\n  const handleSubmit = (e: FormEvent) => {\n    e.preventDefault();\n    // Submit logic\n  };\n  \n  return (\n    <form onSubmit={handleSubmit}>\n      <input\n        value={email}\n        onChange={(e) => setEmail(e.target.value)}\n        placeholder=\"Email\"\n      />\n      <button type=\"submit\">Login</button>\n    </form>\n  );\n}\n\ntest('user can type email and submit', async () => {\n  const user = userEvent.setup();\n  render(<LoginForm />);\n  \n  const input = screen.getByPlaceholderText('Email');\n  await user.type(input, 'test@example.com');\n  \n  expect(input).toHaveValue('test@example.com');\n  \n  const button = screen.getByText('Login');\n  await user.click(button);\n  \n  // Assert submission\n});"
+          }
+        ]
+      },
+      {
+        "id": "44",
+        "number": 44,
+        "title": "Unit vs Integration Tests",
+        "description": "Different levels of testing",
+        "theory": {
+          "what": "Unit tests verify a single function or small component in isolation, often with mocks. Integration tests exercise multiple units together—e.g. form + validation hook + API mock—still in jsdom. E2E tests drive a real browser (Cypress, Playwright).",
+          "why": "The testing pyramid favors many fast unit tests, fewer integration tests, and a thin layer of E2E—balancing speed, flakiness, and confidence.",
+          "how": "Mock network at the boundary (MSW). For React, RTL tests are often integration-style: render a subtree with providers (Router, QueryClient) and simulate user flows.",
+          "keyPoints": [
+            "Over-mocking integration tests hides real failure modes",
+            "E2E is expensive—reserve for critical paths",
+            "Snapshot entire trees sparingly; assert behavior"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Where does an RTL form test usually sit in the pyramid?",
+              "answer": "It is typically an integration test: multiple components and hooks cooperate without a real browser, faster than E2E but broader than a pure unit test of one pure function."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Test Types",
+            "description": "Different levels of testing",
+            "code": "// Unit Test: Test individual functions/components in isolation\ntest('adds two numbers', () => {\n  expect(add(2, 3)).toBe(5);\n});\n\n// Integration Test: Test how components work together\ntest('user can add todo and see it in list', () => {\n  render(<TodoApp />);\n  const input = screen.getByPlaceholderText('Add todo');\n  const button = screen.getByText('Add');\n  \n  fireEvent.change(input, { target: { value: 'New Todo' } });\n  fireEvent.click(button);\n  \n  expect(screen.getByText('New Todo')).toBeInTheDocument();\n});\n\n// E2E Test: Test entire user flows (Cypress, Playwright)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advanced",
+    "title": "Advanced",
+    "icon": "🧱",
+    "heroTitle": "🧱 Advanced React",
+    "heroSubtitle": "Boundaries, HOCs, portals, and concurrent features",
+    "heroGradient": "from-slate-600 to-zinc-700",
+    "concepts": [
+      {
+        "id": "45",
+        "number": 45,
+        "title": "Error Boundaries",
+        "description": "Catch JavaScript errors in component tree",
+        "theory": {
+          "what": "An error boundary is a class component (or framework feature) that implements `static getDerivedStateFromError` and/or `componentDidCatch` to intercept errors thrown during render, lifecycle, or constructors in its subtree.",
+          "why": "Without boundaries, a single thrown error can unmount the whole app. Boundaries let you show a fallback UI, log to monitoring, and keep the rest of the app running.",
+          "how": "Wrap risky subtrees in a class boundary. Does not catch errors in event handlers, async code, or SSR—handle those with try/catch or error reporting utilities.",
+          "keyPoints": [
+            "Cannot be a function component in the classic API—use a class or library",
+            "Does not catch errors inside the boundary’s own render",
+            "React 18+ error overlay in dev is separate from production behavior"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What errors won’t an error boundary catch?",
+              "answer": "Errors in event handlers, `setTimeout`, server rendering, or errors thrown in the boundary itself—those need explicit try/catch or different patterns."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Error Boundaries",
+            "description": "Catch JavaScript errors in component tree",
+            "code": "import { Component, ErrorInfo, ReactNode } from 'react';\n\ninterface Props {\n  children: ReactNode;\n}\n\ninterface State {\n  hasError: boolean;\n  error: Error | null;\n}\n\nclass ErrorBoundary extends Component<Props, State> {\n  constructor(props: Props) {\n    super(props);\n    this.state = { hasError: false, error: null };\n  }\n\n  static getDerivedStateFromError(error: Error): State {\n    return { hasError: true, error };\n  }\n\n  componentDidCatch(error: Error, errorInfo: ErrorInfo) {\n    console.error('Error caught:', error, errorInfo);\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return <div>Something went wrong: {this.state.error?.message}</div>;\n    }\n    return this.props.children;\n  }\n}\n\n// Usage\nfunction App() {\n  return (\n    <ErrorBoundary>\n      <MyComponent />\n    </ErrorBoundary>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "46",
+        "number": 46,
+        "title": "Higher Order Components (HOC)",
+        "description": "Function that takes a component and returns a new component",
+        "theory": {
+          "what": "A higher-order component is a function `withFoo(Component)` that returns a new component wrapping the original, injecting props, behavior, or context.",
+          "why": "Historically used for cross-cutting concerns (auth, i18n, analytics). Hooks often replace HOCs for new code, but libraries still expose HOC APIs.",
+          "how": "Forward unrelated props with spread, set `displayName` for DevTools, and avoid creating wrapper components inside render (performance).",
+          "keyPoints": [
+            "Static composition vs hooks: hooks reduce nesting hell",
+            "Ref forwarding needs `forwardRef` inside HOCs",
+            "Multiple HOCs hurt readability—prefer composition or hooks"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "HOC vs custom hook?",
+              "answer": "Hooks share stateful logic without wrapper components and avoid prop name collisions. HOCs still wrap the tree and are useful when wrapping class components or library patterns require it."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "HOC Pattern",
+            "description": "Function that takes a component and returns a new component",
+            "code": "// HOC: Adds loading state to any component\nfunction withLoading<P extends object>(\n  Component: React.ComponentType<P>\n) {\n  return function WithLoadingComponent(props: P & { isLoading?: boolean }) {\n    if (props.isLoading) {\n      return <div>Loading...</div>;\n    }\n    return <Component {...(props as P)} />;\n  };\n}\n\n// Usage\nconst ButtonWithLoading = withLoading(Button);\n\n<ButtonWithLoading isLoading={true} label=\"Click\" />\n\n// Common HOCs: withRouter, withAuth, withTheme"
+          }
+        ]
+      },
+      {
+        "id": "47",
+        "number": 47,
+        "title": "Render Props",
+        "description": "Component that uses a function as a child",
+        "theory": {
+          "what": "Render props pass a function as `children` or a named prop (`render`, `children`) so a parent can share state/logic while the caller decides the UI.",
+          "why": "Inverts control: reusable logic (mouse tracking, data fetching) lives in one component; different UIs consume the same state via a function.",
+          "how": "Define `props.children(state)` or `props.render(state)`. Watch for unnecessary re-renders; memoize callbacks if needed. Largely superseded by hooks for new code.",
+          "keyPoints": [
+            "Also called “function as children” pattern",
+            "Can complicate the tree—hooks often simplify",
+            "Still seen in older libraries (React Router v5 patterns, etc.)"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Render prop vs controlled component?",
+              "answer": "Controlled components lift state to parents via value/onChange props. Render props share internal state upward through a function—different mechanism, similar goal of customization."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Render Props Pattern",
+            "description": "Component that uses a function as a child",
+            "code": "// Render prop component\nfunction Mouse({ render }: { render: (mouse: { x: number; y: number }) => ReactNode }) {\n  const [mouse, setMouse] = useState({ x: 0, y: 0 });\n\n  useEffect(() => {\n    const handleMouseMove = (e: MouseEvent) => {\n      setMouse({ x: e.clientX, y: e.clientY });\n    };\n    window.addEventListener('mousemove', handleMouseMove);\n    return () => window.removeEventListener('mousemove', handleMouseMove);\n  }, []);\n\n  return <>{render(mouse)}</>;\n}\n\n// Usage\n<Mouse\n  render={({ x, y }) => (\n    <div>\n      Mouse position: {x}, {y}\n    </div>\n  )}\n/>"
+          }
+        ]
+      },
+      {
+        "id": "48",
+        "number": 48,
+        "title": "Portals",
+        "description": "Render children into a DOM node outside parent hierarchy",
+        "theory": {
+          "what": "`createPortal(children, domNode)` renders React children into a different part of the DOM while preserving React context and event bubbling behavior (events still follow React tree).",
+          "why": "Modals, tooltips, and overlays often need to escape `overflow: hidden` or z-index stacking contexts from parents—portals attach to `document.body` or a dedicated root.",
+          "how": "Call `createPortal` inside render; manage focus and ARIA (`role=\"dialog\"`, `aria-modal`) for accessibility. Pair with focus trap libraries for modals.",
+          "keyPoints": [
+            "Portal content still participates in React reconciliation",
+            "CSS layout may need a dedicated layer (fixed positioning)",
+            "Unmount when closed to avoid orphaned DOM nodes"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why use a portal for a modal?",
+              "answer": "To render the modal markup at the end of the document (e.g. under `body`), avoiding clipping and z-index issues from parent containers while keeping React context available."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Portals",
+            "description": "Render children into a DOM node outside parent hierarchy",
+            "code": "import { createPortal } from 'react-dom';\n\nfunction Modal({ children, isOpen }: { children: ReactNode; isOpen: boolean }) {\n  if (!isOpen) return null;\n\n  return createPortal(\n    <div className=\"modal-overlay\">\n      <div className=\"modal-content\">{children}</div>\n    </div>,\n    document.body // Render outside app root\n  );\n}\n\n// Use cases: Modals, tooltips, dropdowns that need to escape parent overflow"
+          }
+        ]
+      },
+      {
+        "id": "49",
+        "number": 49,
+        "title": "Refs & forwardRef",
+        "description": "Forward refs to child components",
+        "theory": {
+          "what": "`useRef` holds a mutable box; attaching `ref` to a DOM element exposes the node. `forwardRef` lets function components receive a ref and pass it to a child DOM element or combine with `useImperativeHandle` for a curated API.",
+          "why": "Refs escape React’s declarative model for focus management, measuring layout, animations, and integrating imperative libraries (maps, video).",
+          "how": "Use callback refs when you need to measure on mount. `useImperativeHandle` exposes only chosen methods to parents—prefer declarative props when possible.",
+          "keyPoints": [
+            "Changing `ref.current` does not trigger re-renders",
+            "Strict mode double-invokes effects in dev—watch ref side effects",
+            "Avoid overusing refs for state that should be in React state"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "When is forwardRef required?",
+              "answer": "When a parent needs a ref to a DOM element inside a function component child, the child must use `forwardRef` (or class `createRef`) to attach that ref—normal function components do not accept refs."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "forwardRef",
+            "description": "Forward refs to child components",
+            "code": "import { forwardRef, useImperativeHandle } from 'react';\n\n// Forward ref to DOM element\nconst Input = forwardRef<HTMLInputElement, { label: string }>(\n  ({ label }, ref) => {\n    return (\n      <div>\n        <label>{label}</label>\n        <input ref={ref} />\n      </div>\n    );\n  }\n);\n\n// Expose methods via ref\nconst CustomInput = forwardRef<\n  { focus: () => void },\n  { label: string }\n>(({ label }, ref) => {\n  const inputRef = useRef<HTMLInputElement>(null);\n\n  useImperativeHandle(ref, () => ({\n    focus: () => inputRef.current?.focus(),\n  }));\n\n  return <input ref={inputRef} />;\n});\n\n// Usage\nfunction Form() {\n  const inputRef = useRef<HTMLInputElement>(null);\n  const customRef = useRef<{ focus: () => void }>(null);\n\n  return (\n    <div>\n      <Input ref={inputRef} label=\"Name\" />\n      <CustomInput ref={customRef} label=\"Email\" />\n      <button onClick={() => customRef.current?.focus()}>Focus</button>\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "50",
+        "number": 50,
+        "title": "Concurrent Rendering (React 18)",
+        "description": "Concurrent features and improvements",
+        "theory": {
+          "what": "React 18’s concurrent renderer can interrupt, resume, and abandon work to keep the UI responsive. Features include automatic batching, `startTransition`, `useTransition`, `useDeferredValue`, and Suspense improvements.",
+          "why": "Heavy updates (large lists, expensive filtering) should not block typing or animations. Concurrent features mark updates urgent vs transition to prioritize user input.",
+          "how": "Wrap non-urgent state updates in `startTransition(() => ...)`. `useDeferredValue` holds a lagged value for expensive derived rendering. Ensure your data libraries support concurrent mode.",
+          "keyPoints": [
+            "`useTransition` returns `isPending` for loading UI",
+            "Batching applies to more event sources in React 18 (promises, native)",
+            "Strict Mode double-rendering helps surface unsafe side effects"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What does `useTransition` do?",
+              "answer": "It lets you mark state updates as transitions—lower priority than urgent updates—so React can keep the UI responsive and show pending state via `isPending` while the transition completes."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "React 18 Features",
+            "description": "Concurrent features and improvements",
+            "code": "// Automatic batching (React 18)\n// Multiple state updates are batched automatically\nfunction App() {\n  const [count, setCount] = useState(0);\n  const [flag, setFlag] = useState(false);\n\n  function handleClick() {\n    setCount(c => c + 1); // Not batched in React 17\n    setFlag(f => !f);     // Not batched in React 17\n    // Both batched in React 18!\n  }\n\n  // useTransition: Mark updates as non-urgent\n  const [isPending, startTransition] = useTransition();\n\n  function handleChange(value: string) {\n    setInput(value); // Urgent update\n    startTransition(() => {\n      setSearchResults(search(value)); // Non-urgent\n    });\n  }\n\n  // useDeferredValue: Defer value updates\n  const deferredValue = useDeferredValue(value);\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tooling",
+    "title": "Tooling",
+    "icon": "🛠️",
+    "heroTitle": "🛠️ Tooling",
+    "heroSubtitle": "Vite, linting, bundlers, and TypeScript",
+    "heroGradient": "from-zinc-600 to-stone-700",
+    "concepts": [
+      {
+        "id": "51",
+        "number": 51,
+        "title": "Vite / CRA",
+        "description": "Vite (modern, fast) vs Create React App (traditional)",
+        "priority": "🔥",
+        "theory": {
+          "what": "Vite is a dev server and build tool that uses native ES modules during development for very fast cold start and HMR. Create React App (CRA) is a zero-config React template that historically used Webpack under the hood.",
+          "why": "Choosing a toolchain affects iteration speed, bundle strategy, and how you configure TypeScript, env vars, and production output. New projects often prefer Vite or frameworks (Next.js) over CRA, which is in maintenance mode.",
+          "how": "Scaffold with `npm create vite@latest` and pick a React template, or `npx create-react-app` for CRA. Vite uses Rollup (or esbuild) for production builds; CRA wraps Webpack. Both give you a dev server and build pipeline—migrate by aligning `index.html`, env prefixes, and public assets.",
+          "keyPoints": [
+            "Vite: fast ESM-based dev, Rollup production bundle",
+            "CRA: familiar but slower feedback loop; Webpack config is ejected or hidden",
+            "Consider Next.js if you need routing, SSR, or file-based app structure"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why might a team pick Vite over Create React App?",
+              "answer": "Vite typically offers much faster dev server startup and HMR via native ESM, simpler configuration for many SPAs, and a modern plugin ecosystem. CRA is less actively evolved and often feels slower during development."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Build Tools",
+            "description": "Vite (modern, fast) vs Create React App (traditional)",
+            "code": "// Vite (This project uses Vite!)\nnpm create vite@latest my-app -- --template react-ts\n\n// Features:\n// - Lightning fast HMR\n// - Optimized production builds\n// - Native ES modules\n// - Better TypeScript support\n\n// Create React App (CRA)\nnpx create-react-app my-app --template typescript\n\n// Features:\n// - Zero configuration\n// - Webpack under the hood\n// - More established ecosystem\n\n// Vite is recommended for new projects"
+          }
+        ]
+      },
+      {
+        "id": "52",
+        "number": 52,
+        "title": "ESLint & Prettier",
+        "description": "Linting and formatting",
+        "theory": {
+          "what": "ESLint statically analyzes JavaScript/TypeScript to catch bugs, style regressions, and React-specific issues (hooks rules). Prettier is an opinionated formatter that rewrites code for consistent layout—line length, quotes, semicolons.",
+          "why": "Linting prevents whole classes of bugs before runtime; formatting removes bike-shedding in code review. Together they keep large React codebases consistent and CI-friendly.",
+          "how": "Add ESLint with `eslint`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, and `@typescript-eslint` if using TS. Extend configs like `eslint-config-react-app` or flat configs (ESLint 9+). Run Prettier with `prettier` or ESLint integration; enable format-on-save in the editor.",
+          "keyPoints": [
+            "Separate concerns: ESLint = correctness + rules; Prettier = formatting",
+            "`react-hooks/exhaustive-deps` catches stale closures in effects",
+            "Run both in CI (`npm run lint`) to block merges on violations"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "ESLint vs Prettier—do they overlap?",
+              "answer": "Prettier only formats whitespace and style; ESLint enforces semantics and patterns. Use `eslint-config-prettier` to turn off ESLint rules that conflict with Prettier so they complement each other."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Code Quality Tools",
+            "description": "Linting and formatting",
+            "code": "// ESLint: Find and fix code problems\n// .eslintrc.js\nmodule.exports = {\n  extends: ['react-app', 'react-app/jest'],\n  rules: {\n    'no-console': 'warn',\n    'react-hooks/exhaustive-deps': 'warn',\n  },\n};\n\n// Prettier: Code formatter\n// .prettierrc\n{\n  \"semi\": true,\n  \"singleQuote\": true,\n  \"tabWidth\": 2\n}\n\n// VS Code settings\n{\n  \"editor.formatOnSave\": true,\n  \"editor.defaultFormatter\": \"esbenp.prettier-vscode\"\n}"
+          }
+        ]
+      },
+      {
+        "id": "53",
+        "number": 53,
+        "title": "Babel",
+        "description": "JavaScript compiler (transpiles modern JS to older versions)",
+        "theory": {
+          "what": "Babel is a compiler (transpiler) that transforms modern JavaScript, JSX, and TypeScript syntax into JavaScript that older browsers or runtimes can execute. It applies presets (e.g. `@babel/preset-react`) and plugins for proposals.",
+          "why": "JSX is not valid in browsers; Babel turns it into `React.createElement` calls. You also use Babel to target specific browser versions via `@babel/preset-env` or to enable experimental syntax.",
+          "how": "Configure `.babelrc` or `babel.config.js` with presets for React, env, and optionally TypeScript. Many bundlers integrate Babel; Vite often uses esbuild for transpilation in dev but can still use Babel plugins when needed.",
+          "keyPoints": [
+            "JSX transform: classic vs automatic (React 17+ new JSX runtime)",
+            "Babel is slower than esbuild for huge projects—toolchains choose per need",
+            "Polyfills are separate (e.g. `@babel/polyfill` / core-js) from syntax"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What does Babel do with JSX?",
+              "answer": "The `@babel/preset-react` preset compiles JSX into `React.createElement` calls (or the automatic JSX runtime import), so the browser receives plain JavaScript function calls instead of JSX syntax."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Babel",
+            "description": "JavaScript compiler (transpiles modern JS to older versions)",
+            "code": "// Babel config (.babelrc)\n{\n  \"presets\": [\n    \"@babel/preset-env\",      // Modern JavaScript\n    \"@babel/preset-react\",     // JSX\n    \"@babel/preset-typescript\" // TypeScript\n  ],\n  \"plugins\": [\n    \"@babel/plugin-proposal-class-properties\"\n  ]\n}\n\n// Vite uses esbuild (faster than Babel)\n// CRA uses Babel\n// Most build tools handle this automatically"
+          }
+        ]
+      },
+      {
+        "id": "54",
+        "number": 54,
+        "title": "Webpack",
+        "description": "Module bundler (used by CRA)",
+        "theory": {
+          "what": "Webpack is a module bundler: it builds a dependency graph from your entry points, applies loaders (TS, CSS, images), and emits optimized bundles (often split into chunks) for the browser.",
+          "why": "Browsers don’t natively resolve `import` from `node_modules` or arbitrary file types the way Node does. Bundlers unify assets, enable code splitting, tree-shaking, and long-term caching via hashed filenames.",
+          "how": "Define `entry`, `output`, `module.rules` for loaders, and `plugins` for HTML, env injection, etc. CRA hides this; ejecting or using a custom template exposes full config. Alternatives: Vite, esbuild, Parcel, Rspack.",
+          "keyPoints": [
+            "Loaders transform files; plugins orchestrate the build",
+            "Code splitting: dynamic `import()` and `SplitChunksPlugin`",
+            "Dev experience: CRA/Webpack can be slower than Vite for large apps"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the role of a loader in Webpack?",
+              "answer": "Loaders transform individual modules on import—e.g. `ts-loader` compiles TypeScript, `css-loader` resolves CSS imports. They run right-to-left in a chain as configured in `module.rules`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Webpack",
+            "description": "Module bundler (used by CRA)",
+            "code": "// webpack.config.js\nmodule.exports = {\n  entry: './src/index.tsx',\n  output: {\n    path: path.resolve(__dirname, 'dist'),\n    filename: 'bundle.js',\n  },\n  module: {\n    rules: [\n      {\n        test: /\\\\.tsx?$/,\n        use: 'ts-loader',\n      },\n      {\n        test: /\\\\.css$/,\n        use: ['style-loader', 'css-loader'],\n      },\n    ],\n  },\n};\n\n// Vite uses Rollup for production (faster)\n// Webpack is more configurable but slower"
+          }
+        ]
+      },
+      {
+        "id": "55",
+        "number": 55,
+        "title": "TypeScript with React",
+        "description": "This project uses TypeScript!",
+        "priority": "🔥",
+        "theory": {
+          "what": "TypeScript adds static types to JavaScript. With React, you type props, state, hooks, context, event handlers, and refs so components fail at compile time instead of with vague runtime errors.",
+          "why": "Large React apps benefit from autocomplete, safer refactors, and clearer contracts between components. Teams catch integration bugs earlier and document intent via types.",
+          "how": "Use `jsx: react-jsx` or `react` in `tsconfig.json`, enable `strict` for maximum safety. Define `interface`/`type` for props; use `React.FC` sparingly or plain function components with typed props. Use `@types/react` and `@types/react-dom`.",
+          "keyPoints": [
+            "Discriminated unions model props for polymorphic components",
+            "`children` should be typed explicitly (`ReactNode`, etc.)",
+            "Event types: `React.ChangeEvent<HTMLInputElement>` for inputs"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you type a React component’s props?",
+              "answer": "Define an interface or type (e.g. `type ButtonProps = { label: string; onClick: () => void }`) and annotate the component: `function Button(props: ButtonProps)` or destructure with `{ label, onClick }: ButtonProps`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "TypeScript Setup",
+            "description": "This project uses TypeScript!",
+            "code": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"module\": \"ESNext\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}\n\n// React + TypeScript patterns:\n// - Define prop interfaces\n// - Type event handlers\n// - Type hooks\n// - Type refs\n// - Use generic types for reusable components\n\n// This entire learning app is built with TypeScript!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "architecture",
+    "title": "Architecture",
+    "icon": "🏗️",
+    "heroTitle": "🏗️ Architecture",
+    "heroSubtitle": "Patterns, structure, and reusable design",
+    "heroGradient": "from-indigo-600 to-blue-700",
+    "concepts": [
+      {
+        "id": "56",
+        "number": 56,
+        "title": "Component Design Patterns",
+        "description": "Common component patterns",
+        "theory": {
+          "what": "Common React patterns include container/presentational (smart vs dumb), compound components, render props, and higher-order components. Each splits data/logic from UI or enables flexible composition.",
+          "why": "Patterns reduce duplication, clarify responsibilities, and make testing easier—containers can be integration-tested, presentational components snapshot-tested.",
+          "how": "Pick the smallest pattern that fits: hooks often replace containers; compound components for related subcomponents (Tabs, Menu); render props or children-as-function for inversion of control.",
+          "keyPoints": [
+            "Hooks reduced need for class-based containers",
+            "Avoid HOC chains that obscure prop types",
+            "Compound components share implicit state via context"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the container/presentational pattern?",
+              "answer": "Containers fetch data and manage state; presentational components receive props and render UI. It separates side effects from pure rendering, though hooks can colocate logic in custom hooks instead."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Design Patterns",
+            "description": "Common component patterns",
+            "code": "// 1. Container/Presentational Pattern\n// Container: Handles logic\nfunction UserContainer() {\n  const [user, setUser] = useState(null);\n  useEffect(() => {\n    fetchUser().then(setUser);\n  }, []);\n  return <UserPresentation user={user} />;\n}\n\n// Presentational: Handles UI\nfunction UserPresentation({ user }: { user: User | null }) {\n  return <div>{user?.name}</div>;\n}\n\n// 2. Compound Components\nfunction Tabs({ children }: { children: ReactNode }) {\n  const [activeTab, setActiveTab] = useState(0);\n  return <div>{children}</div>;\n}\nTabs.Tab = ({ label }: { label: string }) => <button>{label}</button>;\nTabs.Panel = ({ children }: { children: ReactNode }) => <div>{children}</div>;\n\n// 3. Render Props (covered earlier)\n// 4. HOC (covered earlier)"
+          }
+        ]
+      },
+      {
+        "id": "57",
+        "number": 57,
+        "title": "Separation of Concerns",
+        "description": "Organize code by responsibility",
+        "theory": {
+          "what": "Separation of concerns means UI, data fetching, routing, and domain logic live in distinct modules so each can change independently.",
+          "why": "React apps grow fast; mixing API calls, validation, and markup in one file makes refactors risky and tests heavy.",
+          "how": "Use folders for `components`, `hooks`, `services`/`api`, `features`, and `utils`. Co-locate tests and styles next to components when it helps. Extract custom hooks for reusable stateful logic.",
+          "keyPoints": [
+            "Feature folders scale better than type-only folders for large teams",
+            "Keep components thin—push I/O to hooks or service modules",
+            "Shared UI vs feature-specific components"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do custom hooks help separation of concerns?",
+              "answer": "They extract stateful logic (fetching, subscriptions, form state) out of components into reusable functions, leaving components focused on rendering and event wiring."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Separation of Concerns",
+            "description": "Organize code by responsibility",
+            "code": "// ✅ Good: Separate concerns\n// components/UserCard.tsx - UI component\nfunction UserCard({ user }: { user: User }) {\n  return <div>{user.name}</div>;\n}\n\n// hooks/useUser.ts - Business logic\nfunction useUser(userId: number) {\n  const [user, setUser] = useState<User | null>(null);\n  useEffect(() => {\n    fetchUser(userId).then(setUser);\n  }, [userId]);\n  return user;\n}\n\n// utils/api.ts - API calls\nexport async function fetchUser(id: number): Promise<User> {\n  const res = await fetch(\\`/api/users/\\${id}\\`);\n  return res.json();\n}\n\n// ❌ Bad: Everything in one component\nfunction UserCard({ userId }: { userId: number }) {\n  const [user, setUser] = useState(null);\n  useEffect(() => {\n    fetch(\\`/api/users/\\${userId}\\`).then(res => res.json()).then(setUser);\n  }, [userId]);\n  return <div>{user?.name}</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "58",
+        "number": 58,
+        "title": "Atomic Design",
+        "description": "Component hierarchy: Atoms → Molecules → Organisms",
+        "theory": {
+          "what": "Atomic Design organizes UI into atoms (buttons, inputs), molecules (search field), organisms (header), templates (layouts), and pages (real content). It’s a mental model for scalable design systems.",
+          "why": "Teams reuse small pieces consistently, document them in Storybook, and align with designers using the same vocabulary.",
+          "how": "Not every app needs strict five layers—often atoms/organisms/pages suffice. Co-locate tokens (colors, spacing) and document props. Avoid premature abstraction: extract atoms when duplication is real.",
+          "keyPoints": [
+            "Works well with component libraries and Storybook",
+            "Don’t over-split—too many tiny atoms increase indirection",
+            "Templates vs pages: data vs concrete instances"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is an organism in Atomic Design?",
+              "answer": "A relatively complex UI section built from molecules and atoms—e.g. a site header combining logo, nav links, and search—without being a full page."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Atomic Design",
+            "description": "Component hierarchy: Atoms → Molecules → Organisms",
+            "code": "// Atomic Design Structure:\n// atoms/ - Smallest components (Button, Input)\n// molecules/ - Simple combinations (SearchBar = Input + Button)\n// organisms/ - Complex components (Header, Sidebar)\n// templates/ - Page layouts\n// pages/ - Full pages\n\n// atoms/Button.tsx\nexport function Button({ children, onClick }: ButtonProps) {\n  return <button onClick={onClick}>{children}</button>;\n}\n\n// molecules/SearchBar.tsx\nimport { Button } from '../atoms/Button';\nimport { Input } from '../atoms/Input';\n\nexport function SearchBar() {\n  return (\n    <div>\n      <Input placeholder=\"Search...\" />\n      <Button>Search</Button>\n    </div>\n  );\n}\n\n// organisms/Header.tsx\nimport { SearchBar } from '../molecules/SearchBar';\nimport { Button } from '../atoms/Button';\n\nexport function Header() {\n  return (\n    <header>\n      <Logo />\n      <SearchBar />\n      <Button>Login</Button>\n    </header>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "59",
+        "number": 59,
+        "title": "Folder Structure",
+        "description": "Organize files logically",
+        "theory": {
+          "what": "Folder structure is how you group components, routes, hooks, and assets. Common styles: by type (`components/`, `hooks/`), by feature (`features/auth/`), or hybrid.",
+          "why": "Clear structure shortens onboarding, reduces import path chaos, and helps code ownership in teams.",
+          "how": "Start simple; split when a folder has too many files. Use index barrels sparingly (they can hurt tree-shaking). Keep route-related code near the router if using file-based routing (Next.js).",
+          "keyPoints": [
+            "Feature folders colocate everything for a domain",
+            "Barrel files: `export * from './Button'`—watch circular deps",
+            "Tests: `*.test.tsx` next to source or in `__tests__`"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Feature-based vs layer-based structure?",
+              "answer": "Layer-based groups by technical type (all components together). Feature-based groups by product area (auth, billing) with its own components, hooks, and API—better for large apps and team boundaries."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Project Structure",
+            "description": "Organize files logically",
+            "code": "// Recommended structure:\nsrc/\n├── components/        # Reusable UI components\n│   ├── Button/\n│   │   ├── Button.tsx\n│   │   ├── Button.test.tsx\n│   │   └── Button.module.css\n│   └── Card/\n├── pages/            # Page components\n│   ├── Home.tsx\n│   └── About.tsx\n├── hooks/            # Custom hooks\n│   ├── useAuth.ts\n│   └── useFetch.ts\n├── utils/            # Utility functions\n│   ├── api.ts\n│   └── helpers.ts\n├── types/            # TypeScript types\n│   └── index.ts\n├── contexts/         # Context providers\n│   └── AuthContext.tsx\n├── assets/           # Images, fonts\n└── App.tsx\n└── main.tsx\n\n// Alternative: Feature-based structure\nsrc/\n├── features/\n│   ├── auth/\n│   │   ├── components/\n│   │   ├── hooks/\n│   │   └── utils/\n│   └── dashboard/\n└── shared/\n    ├── components/\n    └── utils/"
+          }
+        ]
+      },
+      {
+        "id": "60",
+        "number": 60,
+        "title": "Reusable Components",
+        "description": "Build components that can be used in multiple places",
+        "theory": {
+          "what": "Reusable components expose a small, flexible API (props, variants, composition) so multiple screens can share behavior and styling without copy-paste.",
+          "why": "Duplication drifts over time; a shared Button, Modal, or DataTable enforces UX consistency and fixes bugs once.",
+          "how": "Design for composition (`children`, slots), sensible defaults, and controlled vs uncontrolled patterns where appropriate. Document props in Storybook. Avoid props that encode one-off business rules.",
+          "keyPoints": [
+            "Variant APIs: `variant=\"primary\"` vs many boolean props",
+            "Forward refs when wrapping DOM elements",
+            "Accessibility: reuse patterns for focus trap, ARIA on shared widgets"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "When should you not reuse a component?",
+              "answer": "When two use cases diverge in behavior or accessibility needs and the prop surface becomes a mess of conditionals—sometimes splitting into two simpler components is clearer than one mega-component."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Reusable Components",
+            "description": "Build components that can be used in multiple places",
+            "code": "// ✅ Good: Flexible, reusable component\ninterface ButtonProps {\n  variant?: 'primary' | 'secondary' | 'danger';\n  size?: 'sm' | 'md' | 'lg';\n  children: ReactNode;\n  onClick?: () => void;\n  disabled?: boolean;\n  loading?: boolean;\n}\n\nfunction Button({\n  variant = 'primary',\n  size = 'md',\n  children,\n  onClick,\n  disabled,\n  loading,\n}: ButtonProps) {\n  return (\n    <button\n      className={\\`btn btn-\\${variant} btn-\\${size}\\`}\n      onClick={onClick}\n      disabled={disabled || loading}\n    >\n      {loading ? <Spinner /> : children}\n    </button>\n  );\n}\n\n// Usage in multiple places\n<Button variant=\"primary\" onClick={handleSave}>Save</Button>\n<Button variant=\"danger\" size=\"sm\" onClick={handleDelete}>Delete</Button>\n<Button loading={isSubmitting}>Submit</Button>\n\n// Principles:\n// - Accept props for customization\n// - Provide sensible defaults\n// - Keep components focused\n// - Make them composable"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "practical",
+    "title": "Practical UI Patterns",
+    "icon": "🧩",
+    "heroTitle": "🧩 Practical UI Patterns",
+    "heroSubtitle": "Real-world component patterns for interviews",
+    "heroGradient": "from-fuchsia-500 to-purple-600",
+    "concepts": [
+      {
+        "id": "61",
+        "number": 61,
+        "title": "Card List Generation",
+        "theory": {
+          "what": "Rendering a list means mapping an array to React elements. Each item needs a stable `key`—usually an id from your data—so React can reconcile updates efficiently when items reorder, add, or remove.",
+          "why": "Lists appear in almost every UI (products, comments, rows). Interviewers check that you avoid index keys when order changes and that you handle empty and loading states.",
+          "how": "Use `items.map(item => <Row key={item.id} ... />)`. Derive keys from data, not array index, when the list can reorder. Keep list markup pure; fetch data in a parent or hook.",
+          "keyPoints": [
+            "Keys must be unique among siblings",
+            "Do not use random keys per render",
+            "Consider virtualization for very long lists"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why is using array index as `key` risky?",
+              "answer": "If items reorder, insert, or delete, React may reuse the wrong component state for a row because keys follow position, not identity—causing subtle UI bugs."
+            }
+          ]
+        },
+        "demo": "practical-61",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function CardList() {\r\n  const products = [\r\n    { id: 1, name: \"Laptop\", price: 1000 },\r\n    { id: 2, name: \"Phone\", price: 500 },\r\n    { id: 3, name: \"Tablet\", price: 700 },\r\n  ];\r\n\r\n  return (\r\n    <div className=\"grid grid-cols-3 gap-4\">\r\n      {products.map((p) => (\r\n        <div key={p.id} className=\"border p-4 rounded shadow bg-white\">\r\n          <h3 className=\"font-bold\">{p.name}</h3>\r\n          <p>$\\{p.price}</p>\r\n        </div>\r\n      ))}\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "62",
+        "number": 62,
+        "title": "Responsive Navbar",
+        "theory": {
+          "what": "A navbar often tracks the active section in component state and highlights the current tab or link. It is a small example of controlled UI: user clicks update state, and the view reflects that state.",
+          "why": "Navigation patterns are common in front-end interviews—clean separation between tab metadata and rendering matters.",
+          "how": "Store `active` in `useState`, render buttons in a loop, toggle classes for active vs inactive. For real apps, sync with the URL (React Router) for shareable state.",
+          "keyPoints": [
+            "Accessible nav uses `<nav>` and `aria-current`",
+            "Match design system for focus rings",
+            "Mobile: collapse into menu"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How would you sync the navbar with the URL?",
+              "answer": "Use the router’s location or params (e.g. React Router `useLocation`/`NavLink`) so active state derives from the path, not only local state."
+            }
+          ]
+        },
+        "demo": "practical-62",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function Navbar() {\r\n  const [active, setActive] = useState(\"home\");\r\n  const tabs = [\"home\", \"about\", \"products\"];\r\n\r\n  return (\r\n    <div className=\"flex gap-4 border-b p-2\">\r\n      {tabs.map((tab) => (\r\n        <button\r\n          key={tab}\r\n          onClick={() => setActive(tab)}\r\n          className={\r\n            active === tab\r\n              ? \"bg-blue-500 text-white px-3 py-1 rounded\"\r\n              : \"bg-gray-100 px-3 py-1 rounded\"\r\n          }\r\n        >\r\n          {tab.toUpperCase()}\r\n        </button>\r\n      ))}\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "63",
+        "number": 63,
+        "title": "Modal Component",
+        "theory": {
+          "what": "A modal overlays the page and traps focus for a short task. In React, you typically use local `open` state, conditional render, fixed positioning, and often a portal to `document.body`.",
+          "why": "Modals are standard for confirmations, forms, and dialogs; interviews test accessibility (focus trap, ESC to close) and layering.",
+          "how": "Toggle `{open && <div className=\"fixed inset-0\">...</div>}`. For production, use a dialog primitive or library; pair with `createPortal` and `role=\"dialog\"`.",
+          "keyPoints": [
+            "Backdrop click vs explicit close",
+            "Return focus to trigger on close",
+            "Consider `inert` on background for a11y"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why portal a modal?",
+              "answer": "To escape parent `overflow`/`z-index` issues and render at the document root while keeping React context and event bubbling behavior consistent."
+            }
+          ]
+        },
+        "demo": "practical-63",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function ModalDemo() {\r\n  const [open, setOpen] = useState(false);\r\n\r\n  return (\r\n    <div>\r\n      <button\r\n        onClick={() => setOpen(true)}\r\n        className=\"border px-3 py-1 rounded\"\r\n      >\r\n        Open Modal\r\n      </button>\r\n\r\n      {open && (\r\n        <div className=\"fixed inset-0 bg-black/50 flex items-center justify-center\">\r\n          <div className=\"bg-white p-6 rounded w-64\">\r\n            <h2 className=\"font-bold mb-2\">Modal</h2>\r\n            <p>This is a modal</p>\r\n            <button\r\n              onClick={() => setOpen(false)}\r\n              className=\"mt-3 border px-3 py-1 rounded\"\r\n            >\r\n              Close\r\n            </button>\r\n          </div>\r\n        </div>\r\n      )}\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "64",
+        "number": 64,
+        "title": "Tabs Component",
+        "theory": {
+          "what": "Tabs switch visible panels while sharing one container. State holds the active index or id; only the active panel’s content mounts or is shown.",
+          "why": "Demonstrates conditional rendering and keyboard support (arrow keys) in more advanced versions.",
+          "how": "Use `useState` for active index; map tab buttons and render one content area. For a11y, link tabs to tabpanels with `role=\"tablist\"` / `aria-selected`.",
+          "keyPoints": [
+            "Lazy-load heavy tab content if needed",
+            "Avoid remounting expensive trees on every switch if state must persist"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do tabs relate to URL state?",
+              "answer": "You can encode the active tab in query/hash params so refresh and sharing preserve context—similar to route segments in nested routes."
+            }
+          ]
+        },
+        "demo": "practical-64",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function Tabs() {\r\n  const [active, setActive] = useState(0);\r\n  const tabs = [\"Profile\", \"Settings\", \"Billing\"];\r\n\r\n  return (\r\n    <div>\r\n      <div className=\"flex gap-2\">\r\n        {tabs.map((t, i) => (\r\n          <button\r\n            key={i}\r\n            onClick={() => setActive(i)}\r\n            className={\r\n              active === i\r\n                ? \"bg-blue-500 text-white px-3 py-1 rounded\"\r\n                : \"bg-gray-100 px-3 py-1 rounded\"\r\n            }\r\n          >\r\n            {t}\r\n          </button>\r\n        ))}\r\n      </div>\r\n\r\n      <div className=\"border p-4 mt-2 rounded\">\r\n        Content of {tabs[active]}\r\n      </div>\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "65",
+        "number": 65,
+        "title": "Search & Filter",
+        "theory": {
+          "what": "Search filters a list by matching user text—usually case-insensitive—against item fields. The input is controlled: React state is the source of truth.",
+          "why": "Tests understanding of controlled components, derived state, and debouncing for network search.",
+          "how": "Store `query` in state; `filtered = items.filter(...)`. For API search, debounce keystrokes and cancel in-flight requests with `AbortController`.",
+          "keyPoints": [
+            "Debounce 200–400ms for server search",
+            "Highlight matches for UX",
+            "Empty state when no results"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Controlled vs uncontrolled input?",
+              "answer": "Controlled: value comes from React state (`value` + `onChange`). Uncontrolled: DOM holds value (`ref`/`defaultValue`). Controlled is easier for validation and one-way data flow."
+            }
+          ]
+        },
+        "demo": "practical-65",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function SearchFilter() {\r\n  const [query, setQuery] = useState(\"\");\r\n  const items = [\"Apple\", \"Banana\", \"Orange\", \"Mango\"];\r\n\r\n  const filtered = items.filter((i) =>\r\n    i.toLowerCase().includes(query.toLowerCase())\r\n  );\r\n\r\n  return (\r\n    <div>\r\n      <input\r\n        className=\"border p-2 rounded w-full\"\r\n        placeholder=\"Search...\"\r\n        onChange={(e) => setQuery(e.target.value)}\r\n      />\r\n\r\n      <ul className=\"mt-2 list-disc ml-5\">\r\n        {filtered.map((i) => (\r\n          <li key={i}>{i}</li>\r\n        ))}\r\n      </ul>\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "66",
+        "number": 66,
+        "title": "Pagination",
+        "theory": {
+          "what": "Pagination shows a slice of items and page controls. Client-side pagination computes `slice(start, end)` from page number and page size.",
+          "why": "Large datasets cannot render at once—pagination or virtual scrolling is required.",
+          "how": "Track `page` and `pageSize`; derive `start = (page-1)*size`. Disable Prev on page 1; disable Next on last page. Server pagination uses API `limit/offset` or cursors.",
+          "keyPoints": [
+            "URL-sync page for shareable links",
+            "Infinite scroll alternative for feeds",
+            "Accessibility: announce page changes"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Cursor vs offset pagination?",
+              "answer": "Offset/limit is simple but slow on deep pages and unstable if rows insert. Cursor-based uses an opaque token from the last item—better for large, live datasets."
+            }
+          ]
+        },
+        "demo": "practical-66",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function Pagination() {\r\n  const items = Array.from({ length: 30 }, (_, i) => i + 1);\r\n  const [page, setPage] = useState(1);\r\n  const pageSize = 5;\r\n\r\n  const start = (page - 1) * pageSize;\r\n  const visible = items.slice(start, start + pageSize);\r\n\r\n  return (\r\n    <div>\r\n      <ul className=\"list-disc ml-5\">\r\n        {visible.map((i) => (\r\n          <li key={i}>Item {i}</li>\r\n        ))}\r\n      </ul>\r\n\r\n      <div className=\"flex gap-3 items-center mt-3\">\r\n        <button onClick={() => setPage((p) => Math.max(p - 1, 1))}>\r\n          Prev\r\n        </button>\r\n        <span>Page {page}</span>\r\n        <button onClick={() => setPage((p) => p + 1)}>Next</button>\r\n      </div>\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "67",
+        "number": 67,
+        "title": "Form Validation",
+        "theory": {
+          "what": "Form validation ensures user input meets rules before submit—format, required fields, passwords. Errors are derived state from inputs.",
+          "why": "Almost every app has forms; interviews cover validation timing (on blur vs submit) and accessible error messages.",
+          "how": "Validate on submit for simple cases; on blur for better UX. Libraries: React Hook Form, Formik. Link errors with `aria-describedby` and `aria-invalid`.",
+          "keyPoints": [
+            "Don’t block typing with aggressive sync validation",
+            "Server-side validation is still mandatory",
+            "Show errors near fields"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Where should validation run?",
+              "answer": "Client-side for fast feedback and UX; always re-validate on the server for security and consistency because client code can be bypassed."
+            }
+          ]
+        },
+        "demo": "practical-67",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function FormValidation() {\r\n  const [email, setEmail] = useState(\"\");\r\n  const [error, setError] = useState(\"\");\r\n\r\n  const submit = () => {\r\n    if (!email.includes(\"@\")) {\r\n      setError(\"Invalid email\");\r\n    } else {\r\n      setError(\"\");\r\n      alert(\"Form submitted\");\r\n    }\r\n  };\r\n\r\n  return (\r\n    <div className=\"space-y-2\">\r\n      <input\r\n        className=\"border p-2 rounded w-full\"\r\n        placeholder=\"Email\"\r\n        onChange={(e) => setEmail(e.target.value)}\r\n      />\r\n\r\n      <button onClick={submit} className=\"border px-3 py-1 rounded\">\r\n        Submit\r\n      </button>\r\n\r\n      {error && <p className=\"text-red-500\">{error}</p>}\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "68",
+        "number": 68,
+        "title": "Dashboard Layout",
+        "theory": {
+          "what": "Dashboard layout splits chrome (sidebar) from main content using CSS Grid or Flexbox. Responsive layouts collapse sidebar into drawers on small screens.",
+          "why": "Tests layout skills and semantic structure (`aside`, `main`, landmarks for screen readers).",
+          "how": "Use `grid-cols-*`, `col-span-*`, or flex with `flex-1` for main. Keep scroll regions per panel if needed.",
+          "keyPoints": [
+            "Sticky header/sidebar patterns",
+            "Min width / overflow handling",
+            "Dark mode tokens if applicable"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Grid vs Flex for app shell?",
+              "answer": "Grid excels at two-dimensional areas (sidebar + main regions). Flex is great for one-dimensional toolbars and stacks—often combined."
+            }
+          ]
+        },
+        "demo": "practical-68",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function DashboardLayout() {\r\n  return (\r\n    <div className=\"grid grid-cols-4 h-40 border rounded overflow-hidden\">\r\n      <aside className=\"bg-gray-200 p-4\">Sidebar</aside>\r\n      <main className=\"col-span-3 p-4\">Main Content</main>\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "69",
+        "number": 69,
+        "title": "API Data Fetching UI",
+        "theory": {
+          "what": "Fetching remote data in React usually means `useEffect` + `fetch` or a data library (React Query). You store loading, error, and data in state and render accordingly.",
+          "why": "Data fetching is core to front-end work; interviewers look for cleanup, race-condition handling, and error UI.",
+          "how": "On mount, start request; set loading; on success set data; on failure set error. Cleanup: ignore stale responses or abort. Prefer libraries for cache and retries.",
+          "keyPoints": [
+            "Avoid waterfalls when possible",
+            "Handle empty and error states",
+            "Type API responses in TypeScript"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is a race condition in fetching?",
+              "answer": "If a fast response arrives after a slow one for an older request, you might show stale data. Fix with abort signals, request ids, or libraries that cancel superseded queries."
+            }
+          ]
+        },
+        "demo": "practical-69",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function ApiCards() {\r\n  const [users, setUsers] = useState([]);\r\n\r\n  useEffect(() => {\r\n    fetch(\"https://jsonplaceholder.typicode.com/users\")\r\n      .then((r) => r.json())\r\n      .then(setUsers);\r\n  }, []);\r\n\r\n  return (\r\n    <div className=\"grid grid-cols-3 gap-3\">\r\n      {users.map((u) => (\r\n        <div key={u.id} className=\"border p-3 rounded\">\r\n          <h3>{u.name}</h3>\r\n          <p>{u.email}</p>\r\n        </div>\r\n      ))}\r\n    </div>\r\n  );\r\n}"
+          }
+        ]
+      },
+      {
+        "id": "70",
+        "number": 70,
+        "title": "Reusable UI Components",
+        "theory": {
+          "what": "Reusable components accept props (`children`, `variant`, `onClick`) so the same building block works across screens. Keep APIs small and composable.",
+          "why": "Design systems and consistency depend on reusable primitives—common interview topic for component API design.",
+          "how": "Define a TypeScript props interface; use `children` for composition; avoid hard-coded copy inside the primitive.",
+          "keyPoints": [
+            "forwardRef if parents need DOM access",
+            "Style variants via `className` or `cva`",
+            "Document in Storybook"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "When extract a new component?",
+              "answer": "When the same JSX structure repeats with small variations, or when a piece has clear boundaries and a stable API—avoid premature abstraction."
+            }
+          ]
+        },
+        "demo": "practical-70",
+        "codeExamples": [
+          {
+            "title": "Source code",
+            "code": "function UIButton({ children, onClick }) {\r\n  return (\r\n    <button\r\n      className=\"bg-blue-500 text-white px-4 py-2 rounded\"\r\n      onClick={onClick}\r\n    >\r\n      {children}\r\n    </button>\r\n  );\r\n}"
+          }
+        ]
+      }
+    ]
+  }
+]

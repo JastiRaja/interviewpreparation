@@ -1,0 +1,1781 @@
+[
+  {
+    "id": "fundamentals",
+    "title": "Fundamentals",
+    "icon": "🔰",
+    "heroTitle": "🔰 Tailwind CSS Fundamentals",
+    "heroSubtitle": "Utility-first CSS, setup, and core concepts",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "1",
+        "number": 1,
+        "title": "Utility-First CSS",
+        "description": "Compare traditional CSS vs Tailwind utilities",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind CSS is a utility-first CSS framework. Instead of writing custom CSS, you compose designs using utility classes directly in your HTML. Each utility class applies a single, specific style.",
+          "why": "Utility-first CSS speeds up development, keeps designs consistent, makes it easier to maintain, and results in smaller CSS files through purging. You don't need to name things or switch between files.",
+          "how": "Tailwind provides utility classes for every CSS property. You apply these classes directly to HTML elements. The framework uses PostCSS to process these classes and generate the final CSS.",
+          "keyPoints": [
+            "Utility classes instead of custom CSS",
+            "Compose designs by combining utilities",
+            "No need to name CSS classes",
+            "Smaller CSS files through purging",
+            "Faster development workflow"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is utility-first CSS and how does Tailwind implement it?",
+              "answer": "Utility-first CSS means using small, single-purpose utility classes instead of writing custom CSS. Tailwind provides utility classes for every CSS property (like `flex`, `p-4`, `text-blue-500`). You compose designs by combining these utilities directly in HTML, eliminating the need to write custom CSS or name classes."
+            },
+            {
+              "question": "What are the benefits of utility-first CSS?",
+              "answer": "Benefits include faster development (no context switching), consistent designs (using predefined values), easier maintenance (styles are co-located with HTML), smaller CSS files (unused classes are purged), and better developer experience with autocomplete and IntelliSense."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Utility-First Approach",
+            "description": "Compare traditional CSS vs Tailwind utilities",
+            "code": "/* Traditional CSS */\n.card {\n  display: flex;\n  padding: 1rem;\n  background-color: white;\n  border-radius: 0.5rem;\n  box-shadow: 0 1px 3px rgba(0,0,0,0.1);\n}\n\n/* Tailwind Utility-First */\n<div class=\"flex p-4 bg-white rounded-lg shadow-md\">\n  <!-- Content -->\n</div>\n\n/* No custom CSS needed! */"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "number": 2,
+        "title": "Installation & Setup",
+        "description": "Complete setup process",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind CSS can be installed via npm and integrated into your build process. It requires PostCSS and a configuration file to work properly.",
+          "why": "Proper installation ensures Tailwind processes your utility classes correctly and integrates with your build tools for optimal performance.",
+          "how": "Install Tailwind via npm, create a config file, add Tailwind directives to your CSS, and configure your build process to use PostCSS.",
+          "keyPoints": [
+            "Install via npm: npm install -D tailwindcss",
+            "Initialize config: npx tailwindcss init",
+            "Add directives to CSS file",
+            "Configure PostCSS",
+            "Build process integration"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you install and set up Tailwind CSS?",
+              "answer": "Install via npm: `npm install -D tailwindcss`. Run `npx tailwindcss init` to create config. Add `@tailwind base; @tailwind components; @tailwind utilities;` to your CSS. Configure PostCSS to use Tailwind. Finally, build your CSS through your build process (Vite, Webpack, etc.)."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Installation Steps",
+            "description": "Complete setup process",
+            "code": "# Install Tailwind CSS\nnpm install -D tailwindcss postcss autoprefixer\n\n# Initialize Tailwind\nnpx tailwindcss init -p\n\n# This creates:\n# - tailwind.config.js\n# - postcss.config.js\n\n# Add to your CSS file (e.g., input.css)\n@tailwind base;\n@tailwind components;\n@tailwind utilities;\n\n# Build your CSS\n# Vite: Automatically processes CSS\n# Webpack: Use postcss-loader\n# Or: npx tailwindcss -i ./input.css -o ./output.css"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "number": 3,
+        "title": "Configuration",
+        "description": "Customizing Tailwind config",
+        "theory": {
+          "what": "The tailwind.config.js file allows you to customize Tailwind's default theme, add custom values, configure content paths for purging, and extend functionality.",
+          "why": "Configuration lets you customize colors, spacing, fonts, breakpoints, and other design tokens to match your brand and design system.",
+          "how": "Edit tailwind.config.js to modify the theme, add custom colors/spacing, configure content paths, and extend or override default values.",
+          "keyPoints": [
+            "Customize theme (colors, spacing, fonts)",
+            "Configure content paths for purging",
+            "Extend or override defaults",
+            "Add custom utilities",
+            "Configure plugins"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you configure Tailwind CSS?",
+              "answer": "Edit tailwind.config.js. Use `content` array to specify file paths for purging. Customize `theme` to add/modify colors, spacing, fonts, breakpoints. Use `extend` to add to defaults or override to replace them. Add plugins in the `plugins` array."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Configuration Example",
+            "description": "Customizing Tailwind config",
+            "code": "// tailwind.config.js\nmodule.exports = {\n  content: [\n    \"./index.html\",\n    \"./src/**/*.{js,ts,jsx,tsx}\",\n  ],\n  theme: {\n    extend: {\n      colors: {\n        brand: {\n          50: '#f0f9ff',\n          500: '#0ea5e9',\n          900: '#0c4a6e',\n        }\n      },\n      spacing: {\n        '128': '32rem',\n      },\n      fontFamily: {\n        sans: ['Inter', 'sans-serif'],\n      },\n    },\n  },\n  plugins: [],\n}"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "number": 4,
+        "title": "Class Naming",
+        "description": "Understanding Tailwind class structure",
+        "theory": {
+          "what": "Tailwind uses a consistent naming convention for utility classes. Classes follow patterns like `property-modifier-value` (e.g., `text-center`, `bg-blue-500`, `hover:text-white`).",
+          "why": "Consistent naming makes classes predictable and easy to remember. The naming convention maps directly to CSS properties and values.",
+          "how": "Learn the patterns: `{property}-{value}` for basic utilities, `{property}-{breakpoint}-{value}` for responsive, `{state}:{property}-{value}` for states like hover/focus.",
+          "keyPoints": [
+            "Pattern: property-value (text-center)",
+            "Responsive: sm:text-lg, md:flex",
+            "States: hover:bg-blue-500, focus:ring-2",
+            "Variants: dark:bg-gray-800",
+            "Arbitrary values: w-[500px]"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Tailwind's class naming work?",
+              "answer": "Tailwind uses `property-value` pattern (e.g., `text-center`, `bg-blue-500`). Add breakpoint prefix for responsive (`md:text-lg`). Add state prefix for interactions (`hover:bg-blue-500`). Use square brackets for arbitrary values (`w-[500px]`)."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Class Naming Patterns",
+            "description": "Understanding Tailwind class structure",
+            "code": "/* Basic: property-value */\n<div class=\"text-center bg-blue-500 p-4\">\n\n/* Responsive: breakpoint-property-value */\n<div class=\"text-sm md:text-lg lg:text-xl\">\n\n/* State: state-property-value */\n<button class=\"bg-blue-500 hover:bg-blue-600 focus:ring-2\">\n\n/* Dark mode: dark-property-value */\n<div class=\"bg-white dark:bg-gray-800\">\n\n/* Arbitrary values: property-[value] */\n<div class=\"w-[500px] top-[117px] bg-[#1da1f2]\">\n\n/* Multiple utilities */\n<div class=\"flex items-center justify-between p-4 bg-white rounded-lg shadow-md\">"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "number": 5,
+        "title": "Responsive Design",
+        "description": "Mobile-first responsive layout",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind uses mobile-first responsive design with breakpoint prefixes. You style for mobile by default, then add larger breakpoint prefixes for tablets and desktops.",
+          "why": "Mobile-first design ensures your site works on all devices. Most users are on mobile, so starting there ensures better performance and UX.",
+          "how": "Use breakpoint prefixes: `sm:` (640px+), `md:` (768px+), `lg:` (1024px+), `xl:` (1280px+), `2xl:` (1536px+). Base classes apply to mobile, prefixed classes apply at that breakpoint and up.",
+          "keyPoints": [
+            "Mobile-first approach",
+            "Breakpoints: sm, md, lg, xl, 2xl",
+            "Base classes for mobile",
+            "Prefixed classes for larger screens",
+            "Custom breakpoints in config"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Tailwind handle responsive design?",
+              "answer": "Tailwind uses mobile-first responsive design. Base classes apply to mobile. Add breakpoint prefixes (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`) for larger screens. Classes with prefixes apply at that breakpoint and up. Example: `text-sm md:text-lg` means small text on mobile, large on medium+ screens."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Responsive Design Example",
+            "description": "Mobile-first responsive layout",
+            "code": "<!-- Mobile-first: base styles for mobile -->\n<div class=\"\n  text-sm          <!-- Mobile: small text -->\n  md:text-base     <!-- Tablet+: base text -->\n  lg:text-lg       <!-- Desktop+: large text -->\n  \n  p-4              <!-- Mobile: padding -->\n  md:p-6           <!-- Tablet+: more padding -->\n  lg:p-8           <!-- Desktop+: even more -->\n  \n  grid-cols-1      <!-- Mobile: 1 column -->\n  md:grid-cols-2   <!-- Tablet+: 2 columns -->\n  lg:grid-cols-3   <!-- Desktop+: 3 columns -->\n\">\n\n<!-- Responsive container -->\n<div class=\"container mx-auto px-4 md:px-6 lg:px-8\">\n  <!-- Content -->\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "number": 6,
+        "title": "Dark Mode",
+        "description": "Setting up dark mode",
+        "theory": {
+          "what": "Tailwind supports dark mode styling using the `dark:` variant. You can enable it via class strategy (toggle a class) or media strategy (respects system preference).",
+          "why": "Dark mode reduces eye strain, saves battery on OLED screens, and is preferred by many users. Tailwind makes it easy to implement.",
+          "how": "Configure dark mode in tailwind.config.js (class or media). Use `dark:` prefix before utility classes. Toggle `dark` class on html/body for class strategy.",
+          "keyPoints": [
+            "Two strategies: class or media",
+            "Use dark: prefix for dark styles",
+            "Class strategy: toggle 'dark' class",
+            "Media strategy: respects system preference",
+            "Can combine with other variants"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you implement dark mode with Tailwind?",
+              "answer": "Configure `darkMode: 'class'` or `'media'` in config. Use `dark:` prefix before utilities (e.g., `dark:bg-gray-800`). For class strategy, toggle `dark` class on html element. For media strategy, it automatically respects system preference."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Dark Mode Implementation",
+            "description": "Setting up dark mode",
+            "code": "// tailwind.config.js\nmodule.exports = {\n  darkMode: 'class', // or 'media'\n  // ...\n}\n\n<!-- HTML with dark mode -->\n<div class=\"bg-white dark:bg-gray-800 text-gray-900 dark:text-white\">\n  <h1 class=\"text-2xl dark:text-3xl\">Title</h1>\n</div>\n\n<!-- Toggle dark mode (JavaScript) -->\n<button onclick=\"document.documentElement.classList.toggle('dark')\">\n  Toggle Dark Mode\n</button>\n\n<!-- Media strategy (automatic) -->\n<!-- Respects prefers-color-scheme CSS media query -->"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "number": 7,
+        "title": "Purging & Optimization",
+        "description": "Configuring purging/content paths",
+        "theory": {
+          "what": "Tailwind's purging (now called 'content') removes unused CSS classes from the final build, resulting in much smaller CSS files. Only classes found in your content files are included.",
+          "why": "Without purging, Tailwind would generate a huge CSS file with all possible utilities. Purging keeps only what you use, dramatically reducing file size.",
+          "how": "Configure `content` array in tailwind.config.js with paths to your HTML/JS/TS files. Tailwind scans these files and only includes classes that are actually used.",
+          "keyPoints": [
+            "Removes unused CSS",
+            "Configure content paths",
+            "Scans files for class names",
+            "Dramatically reduces file size",
+            "Works with JIT mode automatically"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Tailwind's purging work?",
+              "answer": "Configure `content` array in config with file paths. Tailwind scans these files for class names. Only classes found in your content are included in the final CSS. This removes unused utilities, keeping the CSS file small. With JIT mode, this happens automatically."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Content Configuration",
+            "description": "Configuring purging/content paths",
+            "code": "// tailwind.config.js\nmodule.exports = {\n  content: [\n    './index.html',\n    './src/**/*.{js,ts,jsx,tsx,vue}',\n    './public/**/*.html',\n  ],\n  // Only classes found in these files will be included\n}\n\n// Example: If you use 'bg-blue-500' in your React component,\n// it will be included. If not, it's removed from final CSS.\n\n// Before purging: ~3MB CSS file\n// After purging: ~10-50KB CSS file (depending on usage)"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "number": 8,
+        "title": "JIT Mode",
+        "description": "Using JIT mode capabilities",
+        "priority": "🔥",
+        "theory": {
+          "what": "Just-In-Time (JIT) mode generates CSS on-demand as you use classes, rather than generating all utilities upfront. It's enabled by default in Tailwind v3+.",
+          "why": "JIT mode provides faster build times, enables arbitrary values, allows all variants, and generates only what you need. It's more flexible and performant.",
+          "how": "JIT mode is enabled by default in Tailwind v3+. You can use arbitrary values like `w-[500px]` and any variant combination. No special configuration needed.",
+          "keyPoints": [
+            "Default in Tailwind v3+",
+            "Generates CSS on-demand",
+            "Enables arbitrary values",
+            "All variants available",
+            "Faster builds"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is JIT mode in Tailwind?",
+              "answer": "Just-In-Time mode generates CSS on-demand as you use classes, rather than pre-generating all utilities. It's default in v3+. Benefits: faster builds, arbitrary values (`w-[500px]`), all variant combinations work, and only generates what you use."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "JIT Mode Features",
+            "description": "Using JIT mode capabilities",
+            "code": "/* JIT enables arbitrary values */\n<div class=\"w-[500px] h-[300px] bg-[#1da1f2]\">\n  <!-- Custom values without config -->\n</div>\n\n/* All variants work together */\n<button class=\"\n  bg-blue-500 \n  hover:bg-blue-600 \n  focus:ring-2 \n  dark:bg-blue-700 \n  dark:hover:bg-blue-800\n  md:px-6\n  lg:px-8\n\">\n  Button\n</button>\n\n/* JIT generates these on-demand */\n/* No need to pre-generate all combinations */"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layout",
+    "title": "Layout",
+    "icon": "📐",
+    "heroTitle": "📐 Layout & Positioning",
+    "heroSubtitle": "Flexbox, grid, positioning, and display",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "9",
+        "number": 9,
+        "title": "Container & Box Model",
+        "description": "Using container and box model",
+        "priority": "🔥",
+        "theory": {
+          "what": "The `container` class centers content and sets max-widths at different breakpoints. Box model utilities control how elements size and space themselves.",
+          "why": "Container provides responsive max-widths for content. Box model utilities (box-border, box-content) control how padding and borders affect element sizing.",
+          "how": "Use `container` class for centered, max-width content. Use `box-border` (default) or `box-content` to change box-sizing behavior.",
+          "keyPoints": [
+            "container: responsive max-widths",
+            "box-border: border included in width",
+            "box-content: border excluded from width",
+            "Centers content automatically",
+            "Responsive breakpoints"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Tailwind's container work?",
+              "answer": "The `container` class centers content and sets responsive max-widths at breakpoints (sm: 640px, md: 768px, etc.). It uses `mx-auto` for centering. Use `box-border` or `box-content` to control box-sizing."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Container Usage",
+            "description": "Using container and box model",
+            "code": "<!-- Container with responsive max-widths -->\n<div class=\"container mx-auto px-4\">\n  <!-- Content centered with max-width -->\n</div>\n\n<!-- Box model control -->\n<div class=\"box-border w-64 p-4 border-4\">\n  <!-- Total width includes border and padding -->\n</div>\n\n<div class=\"box-content w-64 p-4 border-4\">\n  <!-- Width is content only, border/padding added -->\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "number": 10,
+        "title": "Flexbox",
+        "description": "Common flexbox patterns",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind provides comprehensive flexbox utilities for creating flexible layouts. Classes control flex direction, alignment, wrapping, and item properties.",
+          "why": "Flexbox is essential for modern layouts. Tailwind's utilities make it easy to create responsive, flexible designs without writing custom CSS.",
+          "how": "Use `flex` to create flex container. Control direction with `flex-row`, `flex-col`. Align with `items-*`, `justify-*`. Control wrapping with `flex-wrap`, `flex-nowrap`.",
+          "keyPoints": [
+            "flex: create flex container",
+            "Direction: flex-row, flex-col, flex-row-reverse",
+            "Alignment: items-*, justify-*",
+            "Wrapping: flex-wrap, flex-nowrap",
+            "Grow/shrink: flex-grow, flex-shrink"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use flexbox with Tailwind?",
+              "answer": "Use `flex` for container. `flex-row`/`flex-col` for direction. `items-center`/`items-start` for cross-axis alignment. `justify-between`/`justify-center` for main-axis. `flex-wrap` for wrapping. `flex-1` for grow, `flex-shrink-0` to prevent shrinking."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Flexbox Examples",
+            "description": "Common flexbox patterns",
+            "code": "<!-- Horizontal flex container -->\n<div class=\"flex items-center justify-between\">\n  <div>Left</div>\n  <div>Right</div>\n</div>\n\n<!-- Vertical flex container -->\n<div class=\"flex flex-col items-center gap-4\">\n  <div>Item 1</div>\n  <div>Item 2</div>\n</div>\n\n<!-- Responsive flex direction -->\n<div class=\"flex flex-col md:flex-row gap-4\">\n  <!-- Column on mobile, row on desktop -->\n</div>\n\n<!-- Flex grow and shrink -->\n<div class=\"flex\">\n  <div class=\"flex-1\">Grows to fill space</div>\n  <div class=\"flex-shrink-0 w-32\">Fixed width</div>\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "number": 11,
+        "title": "Grid",
+        "description": "Creating grid layouts",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind's grid utilities create CSS Grid layouts. You can define columns, rows, gaps, and item placement using utility classes.",
+          "why": "CSS Grid is powerful for two-dimensional layouts. Tailwind makes it easy to create complex grid layouts without writing custom CSS.",
+          "how": "Use `grid` for container. Define columns with `grid-cols-*`. Define rows with `grid-rows-*`. Control gaps with `gap-*`. Place items with `col-span-*`, `row-span-*`.",
+          "keyPoints": [
+            "grid: create grid container",
+            "Columns: grid-cols-1 through grid-cols-12",
+            "Rows: grid-rows-*",
+            "Gaps: gap-*, gap-x-*, gap-y-*",
+            "Placement: col-span-*, row-span-*"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you create grid layouts with Tailwind?",
+              "answer": "Use `grid` for container. `grid-cols-3` for 3 columns. `grid-rows-2` for 2 rows. `gap-4` for spacing. `col-span-2` to span 2 columns. `row-span-2` to span 2 rows. Use responsive prefixes for different breakpoints."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Grid Layout Examples",
+            "description": "Creating grid layouts",
+            "code": "<!-- Basic 3-column grid -->\n<div class=\"grid grid-cols-3 gap-4\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n</div>\n\n<!-- Responsive grid -->\n<div class=\"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4\">\n  <!-- 1 col mobile, 2 tablet, 3 desktop -->\n</div>\n\n<!-- Grid with spanning -->\n<div class=\"grid grid-cols-4 gap-4\">\n  <div class=\"col-span-2\">Spans 2 columns</div>\n  <div>1 column</div>\n  <div>1 column</div>\n</div>\n\n<!-- Auto-fit grid -->\n<div class=\"grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4\">\n  <!-- Automatically fits items -->\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "number": 12,
+        "title": "Positioning",
+        "description": "Using positioning utilities",
+        "theory": {
+          "what": "Tailwind provides utilities for CSS positioning: static, relative, absolute, fixed, and sticky. Also includes utilities for top, right, bottom, left, and z-index.",
+          "why": "Positioning is essential for layouts, overlays, modals, and sticky elements. Tailwind makes it easy to position elements precisely.",
+          "how": "Use `static`, `relative`, `absolute`, `fixed`, `sticky` for position. Use `top-*`, `right-*`, `bottom-*`, `left-*` for offsets. Use `z-*` for stacking order.",
+          "keyPoints": [
+            "Position: static, relative, absolute, fixed, sticky",
+            "Offsets: top-*, right-*, bottom-*, left-*",
+            "Z-index: z-0 through z-50",
+            "Sticky: position: sticky with offset",
+            "Absolute: positioned relative to nearest positioned parent"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you position elements with Tailwind?",
+              "answer": "Use `relative`, `absolute`, `fixed`, or `sticky` for position type. Use `top-4`, `right-0`, etc. for offsets. Use `z-10`, `z-20` for stacking. `absolute` positions relative to nearest `relative` parent. `sticky` sticks when scrolling."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Positioning Examples",
+            "description": "Using positioning utilities",
+            "code": "<!-- Relative positioning -->\n<div class=\"relative\">\n  <!-- Absolute child -->\n  <div class=\"absolute top-0 right-0 bg-red-500\">\n    Top right corner\n  </div>\n</div>\n\n<!-- Fixed header -->\n<header class=\"fixed top-0 left-0 right-0 z-50 bg-white\">\n  Sticky header\n</header>\n\n<!-- Sticky sidebar -->\n<aside class=\"sticky top-4 h-screen\">\n  Sticks when scrolling\n</aside>\n\n<!-- Centered absolute -->\n<div class=\"relative h-64\">\n  <div class=\"absolute inset-0 flex items-center justify-center\">\n    Centered content\n  </div>\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "13",
+        "number": 13,
+        "title": "Display",
+        "description": "Changing element display",
+        "theory": {
+          "what": "Display utilities control how elements are displayed: block, inline, flex, grid, hidden, etc. These map directly to CSS display property.",
+          "why": "Display property is fundamental to layout. Tailwind utilities make it easy to change element display behavior.",
+          "how": "Use `block`, `inline`, `inline-block`, `flex`, `grid`, `hidden`, `table`, etc. to control display type.",
+          "keyPoints": [
+            "block: block-level element",
+            "inline: inline element",
+            "flex: flex container",
+            "grid: grid container",
+            "hidden: display: none"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What display utilities does Tailwind provide?",
+              "answer": "Tailwind provides `block`, `inline`, `inline-block`, `flex`, `grid`, `table`, `hidden` (display: none), `inline-flex`, `inline-grid`. Use these to control how elements are displayed in the layout."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Display Utilities",
+            "description": "Changing element display",
+            "code": "<!-- Block element -->\n<div class=\"block\">Block</div>\n\n<!-- Inline element -->\n<span class=\"inline\">Inline</span>\n\n<!-- Flex container -->\n<div class=\"flex\">Flex</div>\n\n<!-- Grid container -->\n<div class=\"grid\">Grid</div>\n\n<!-- Hidden (display: none) -->\n<div class=\"hidden md:block\">\n  Hidden on mobile, block on desktop\n</div>\n\n<!-- Inline flex -->\n<div class=\"inline-flex items-center\">\n  Inline flex container\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "14",
+        "number": 14,
+        "title": "Z-Index & Stacking",
+        "description": "Stacking elements",
+        "theory": {
+          "what": "Z-index utilities control stacking order of positioned elements. Higher z-index values appear on top of lower values.",
+          "why": "Z-index is essential for overlays, modals, dropdowns, and ensuring elements appear in the correct order.",
+          "how": "Use `z-0` through `z-50` for standard values. Use arbitrary values like `z-[999]` for custom values.",
+          "keyPoints": [
+            "z-0 through z-50",
+            "Higher values on top",
+            "Only works on positioned elements",
+            "Arbitrary values: z-[999]",
+            "Common: z-10 (dropdowns), z-50 (modals)"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control z-index with Tailwind?",
+              "answer": "Use `z-0` through `z-50` for standard stacking. Higher numbers appear on top. Only works on positioned elements (relative, absolute, fixed, sticky). Use `z-[999]` for custom values. Common: `z-10` for dropdowns, `z-50` for modals."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Z-Index Usage",
+            "description": "Stacking elements",
+            "code": "<!-- Modal overlay -->\n<div class=\"fixed inset-0 z-40 bg-black bg-opacity-50\">\n  <!-- Modal -->\n  <div class=\"relative z-50 bg-white rounded-lg\">\n    Modal content\n  </div>\n</div>\n\n<!-- Dropdown -->\n<div class=\"relative\">\n  <button>Menu</button>\n  <div class=\"absolute z-10 bg-white shadow-lg\">\n    Dropdown content\n  </div>\n</div>\n\n<!-- Custom z-index -->\n<div class=\"relative z-[999]\">\n  Custom stacking order\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "15",
+        "number": 15,
+        "title": "Overflow",
+        "description": "Controlling overflow behavior",
+        "theory": {
+          "what": "Overflow utilities control how content that overflows its container is handled: visible, hidden, scroll, auto.",
+          "why": "Overflow control is essential for scrollable containers, hiding overflow, and managing content that exceeds container bounds.",
+          "how": "Use `overflow-auto`, `overflow-hidden`, `overflow-scroll`, `overflow-visible`. Use `overflow-x-*` and `overflow-y-*` for axis-specific control.",
+          "keyPoints": [
+            "overflow-auto: scroll when needed",
+            "overflow-hidden: clip content",
+            "overflow-scroll: always show scrollbar",
+            "overflow-visible: show overflow",
+            "Axis-specific: overflow-x-*, overflow-y-*"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you handle overflow with Tailwind?",
+              "answer": "Use `overflow-auto` (scroll when needed), `overflow-hidden` (clip), `overflow-scroll` (always scroll), `overflow-visible` (show overflow). Use `overflow-x-hidden` or `overflow-y-auto` for axis-specific control."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Overflow Examples",
+            "description": "Controlling overflow behavior",
+            "code": "<!-- Scrollable container -->\n<div class=\"overflow-auto h-64\">\n  Long content that scrolls\n</div>\n\n<!-- Hidden overflow -->\n<div class=\"overflow-hidden rounded-lg\">\n  Content clipped to container\n</div>\n\n<!-- Horizontal scroll only -->\n<div class=\"overflow-x-auto overflow-y-hidden\">\n  Horizontal scrolling content\n</div>\n\n<!-- Text truncation -->\n<div class=\"overflow-hidden text-ellipsis whitespace-nowrap\">\n  Long text that gets truncated\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "16",
+        "number": 16,
+        "title": "Object Fit & Position",
+        "description": "Fitting images in containers",
+        "theory": {
+          "what": "Object fit and position utilities control how images and videos fit within their containers, similar to CSS object-fit and object-position.",
+          "why": "These utilities are essential for responsive images and media that need to fit containers properly.",
+          "how": "Use `object-contain`, `object-cover`, `object-fill`, `object-none`, `object-scale-down` for fit. Use `object-*` for position.",
+          "keyPoints": [
+            "object-contain: fit inside, maintain aspect",
+            "object-cover: fill container, may crop",
+            "object-fill: stretch to fill",
+            "object-none: no resizing",
+            "object-position: control position"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control image/video fitting with Tailwind?",
+              "answer": "Use `object-contain` (fit inside, maintain aspect), `object-cover` (fill container, may crop), `object-fill` (stretch), `object-none` (no resize). Use `object-center`, `object-top`, etc. for positioning."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Object Fit Examples",
+            "description": "Fitting images in containers",
+            "code": "<!-- Cover: fill container, may crop -->\n<img class=\"object-cover w-full h-64\" src=\"image.jpg\">\n\n<!-- Contain: fit inside, no crop -->\n<img class=\"object-contain w-full h-64\" src=\"image.jpg\">\n\n<!-- Position control -->\n<img class=\"object-cover object-top w-full h-64\" src=\"image.jpg\">\n\n<!-- Responsive object fit -->\n<img class=\"object-contain md:object-cover w-full h-64\" src=\"image.jpg\">"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spacing",
+    "title": "Spacing & Sizing",
+    "icon": "📏",
+    "heroTitle": "📏 Spacing & Sizing",
+    "heroSubtitle": "Padding, margin, width, height, and gap",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "17",
+        "number": 17,
+        "title": "Padding & Margin",
+        "description": "Using padding and margin",
+        "priority": "🔥",
+        "theory": {
+          "what": "Padding and margin utilities control spacing inside (padding) and outside (margin) of elements. Tailwind uses a spacing scale (0, 0.5, 1, 1.5, 2, etc. in rem units).",
+          "why": "Consistent spacing creates better visual hierarchy and design consistency. Tailwind's scale ensures spacing is predictable and harmonious.",
+          "how": "Use `p-*` for padding, `m-*` for margin. Use `px-*`, `py-*` for axis-specific. Use `pt-*`, `pr-*`, `pb-*`, `pl-*` for directional. Negative margins: `-m-*`.",
+          "keyPoints": [
+            "p-4: padding all sides (1rem)",
+            "px-4: horizontal padding",
+            "py-4: vertical padding",
+            "m-4: margin all sides",
+            "Negative: -m-4, -mx-4"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Tailwind's spacing system work?",
+              "answer": "Tailwind uses a spacing scale (0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 in rem). `p-4` = 1rem padding. `px-4` = horizontal. `py-4` = vertical. `pt-4` = top only. Negative: `-m-4` for negative margin."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Spacing Examples",
+            "description": "Using padding and margin",
+            "code": "<!-- Padding all sides -->\n<div class=\"p-4\">Padding 1rem</div>\n\n<!-- Horizontal padding -->\n<div class=\"px-6\">Horizontal padding</div>\n\n<!-- Vertical margin -->\n<div class=\"my-8\">Vertical margin</div>\n\n<!-- Directional spacing -->\n<div class=\"pt-4 pr-6 pb-8 pl-2\">\n  Top, right, bottom, left\n</div>\n\n<!-- Negative margin -->\n<div class=\"-mt-4 -mx-6\">\n  Negative margin\n</div>\n\n<!-- Responsive spacing -->\n<div class=\"p-4 md:p-6 lg:p-8\">\n  Responsive padding\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "number": 18,
+        "title": "Width & Height",
+        "description": "Setting dimensions",
+        "priority": "🔥",
+        "theory": {
+          "what": "Width and height utilities control element dimensions. Tailwind provides fixed sizes, percentages, viewport units, and arbitrary values.",
+          "why": "Controlling dimensions is fundamental to layout. Tailwind makes it easy to set consistent sizes across your design.",
+          "how": "Use `w-*` for width, `h-*` for height. Use `w-full` (100%), `w-screen` (100vw), `w-auto`, `w-fit`. Use arbitrary values: `w-[500px]`.",
+          "keyPoints": [
+            "w-full: 100% width",
+            "w-screen: 100vw",
+            "w-auto: auto width",
+            "w-1/2: 50% width",
+            "Arbitrary: w-[500px]"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you set width and height with Tailwind?",
+              "answer": "Use `w-full` (100%), `w-screen` (100vw), `w-auto`, `w-1/2` (50%), `w-64` (16rem). Same for height: `h-full`, `h-screen`, `h-64`. Use `w-[500px]` for arbitrary values. `w-fit` for fit-content."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Width & Height Examples",
+            "description": "Setting dimensions",
+            "code": "<!-- Full width -->\n<div class=\"w-full\">100% width</div>\n\n<!-- Fixed width -->\n<div class=\"w-64 h-64\">16rem × 16rem</div>\n\n<!-- Percentage width -->\n<div class=\"w-1/2\">50% width</div>\n<div class=\"w-1/3\">33.33% width</div>\n<div class=\"w-2/3\">66.67% width</div>\n\n<!-- Viewport units -->\n<div class=\"w-screen h-screen\">Full viewport</div>\n\n<!-- Arbitrary values -->\n<div class=\"w-[500px] h-[300px]\">Custom size</div>\n\n<!-- Auto sizing -->\n<div class=\"w-auto h-auto\">Auto size</div>\n\n<!-- Min/Max -->\n<div class=\"min-w-0 max-w-md\">Min/max width</div>"
+          }
+        ]
+      },
+      {
+        "id": "19",
+        "number": 19,
+        "title": "Max/Min Dimensions",
+        "description": "Constraining element sizes",
+        "theory": {
+          "what": "Max and min dimension utilities constrain element sizes. Useful for responsive design and preventing overflow.",
+          "why": "Min/max dimensions ensure elements don't get too small or too large, maintaining readability and layout integrity.",
+          "how": "Use `max-w-*` for max-width, `min-w-*` for min-width. Same for height: `max-h-*`, `min-h-*`. Common: `max-w-screen-xl`, `min-h-screen`.",
+          "keyPoints": [
+            "max-w-*: maximum width",
+            "min-w-*: minimum width",
+            "max-h-*: maximum height",
+            "min-h-*: minimum height",
+            "Common: max-w-7xl, min-h-screen"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use min/max dimensions in Tailwind?",
+              "answer": "Use `max-w-7xl` (max-width), `min-w-0` (min-width), `max-h-64` (max-height), `min-h-screen` (min-height). Common: `max-w-screen-xl` for containers, `min-h-screen` for full-height layouts, `min-w-0` to allow shrinking in flex/grid."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Min/Max Dimensions",
+            "description": "Constraining element sizes",
+            "code": "<!-- Max width container -->\n<div class=\"max-w-7xl mx-auto\">\n  Centered with max width\n</div>\n\n<!-- Min height for full page -->\n<div class=\"min-h-screen\">\n  At least full viewport height\n</div>\n\n<!-- Constrained image -->\n<img class=\"max-w-full max-h-64\" src=\"image.jpg\">\n\n<!-- Flexible with constraints -->\n<div class=\"min-w-0 max-w-md\">\n  Can shrink but not exceed max\n</div>\n\n<!-- Responsive max width -->\n<div class=\"max-w-sm md:max-w-2xl lg:max-w-4xl\">\n  Responsive max width\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "20",
+        "number": 20,
+        "title": "Gap",
+        "description": "Spacing flex and grid items",
+        "theory": {
+          "what": "Gap utilities control spacing between flex and grid items. This is the modern way to add spacing in flexbox and grid layouts.",
+          "why": "Gap is cleaner than using margins on children. It provides consistent spacing between flex/grid items without affecting outer spacing.",
+          "how": "Use `gap-*` for all sides, `gap-x-*` for horizontal, `gap-y-*` for vertical. Works with `flex` and `grid` containers.",
+          "keyPoints": [
+            "gap-4: spacing between items",
+            "gap-x-4: horizontal gap",
+            "gap-y-4: vertical gap",
+            "Works with flex and grid",
+            "Cleaner than margins"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add gaps in flex/grid layouts?",
+              "answer": "Use `gap-4` for spacing between all items, `gap-x-4` for horizontal, `gap-y-4` for vertical. Works with `flex` and `grid` containers. Much cleaner than using margins on children."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Gap Usage",
+            "description": "Spacing flex and grid items",
+            "code": "<!-- Flex with gap -->\n<div class=\"flex gap-4\">\n  <div>Item 1</div>\n  <div>Item 2</div>\n  <div>Item 3</div>\n</div>\n\n<!-- Grid with gap -->\n<div class=\"grid grid-cols-3 gap-4\">\n  <div>1</div>\n  <div>2</div>\n  <div>3</div>\n</div>\n\n<!-- Different horizontal/vertical gaps -->\n<div class=\"grid grid-cols-3 gap-x-6 gap-y-4\">\n  <!-- 6rem horizontal, 4rem vertical -->\n</div>\n\n<!-- Responsive gap -->\n<div class=\"flex gap-2 md:gap-4 lg:gap-6\">\n  Responsive spacing\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "21",
+        "number": 21,
+        "title": "Aspect Ratio",
+        "description": "Maintaining proportions",
+        "theory": {
+          "what": "Aspect ratio utilities maintain consistent width-to-height ratios for elements, especially useful for images and videos.",
+          "why": "Aspect ratio ensures content maintains its proportions across different screen sizes, preventing layout shifts.",
+          "how": "Use `aspect-square`, `aspect-video` (16:9), `aspect-auto`, or arbitrary: `aspect-[4/3]`.",
+          "keyPoints": [
+            "aspect-square: 1:1 ratio",
+            "aspect-video: 16:9 ratio",
+            "aspect-auto: no constraint",
+            "Arbitrary: aspect-[4/3]",
+            "Works with width/height"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you maintain aspect ratios with Tailwind?",
+              "answer": "Use `aspect-square` (1:1), `aspect-video` (16:9), `aspect-auto` (no constraint), or `aspect-[4/3]` for custom ratios. Set width and aspect ratio maintains height proportionally."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Aspect Ratio Examples",
+            "description": "Maintaining proportions",
+            "code": "<!-- Square image -->\n<img class=\"w-full aspect-square object-cover\" src=\"image.jpg\">\n\n<!-- 16:9 video container -->\n<div class=\"aspect-video\">\n  <iframe src=\"video\"></iframe>\n</div>\n\n<!-- Custom aspect ratio -->\n<div class=\"aspect-[4/3] bg-gray-200\">\n  4:3 aspect ratio\n</div>\n\n<!-- Responsive aspect -->\n<div class=\"aspect-square md:aspect-video\">\n  Square on mobile, 16:9 on desktop\n</div>"
+          }
+        ]
+      },
+      {
+        "id": "22",
+        "number": 22,
+        "title": "Sizing Utilities",
+        "description": "Flexible sizing options",
+        "theory": {
+          "what": "Additional sizing utilities include fit-content, min-content, max-content, and viewport-based sizing for flexible layouts.",
+          "why": "These utilities provide more control over element sizing, especially for responsive and flexible designs.",
+          "how": "Use `w-fit`, `w-min`, `w-max`, `h-fit`, `h-min`, `h-max` for content-based sizing. Use viewport units: `w-screen`, `h-screen`.",
+          "keyPoints": [
+            "w-fit: fit-content width",
+            "w-min: min-content width",
+            "w-max: max-content width",
+            "Viewport: w-screen, h-screen",
+            "Flexible sizing options"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What sizing utilities does Tailwind provide?",
+              "answer": "Tailwind provides `w-fit`/`h-fit` (fit-content), `w-min`/`h-min` (min-content), `w-max`/`h-max` (max-content), `w-screen`/`h-screen` (viewport units), plus fixed sizes, percentages, and arbitrary values."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Sizing Utilities",
+            "description": "Flexible sizing options",
+            "code": "<!-- Fit content -->\n<button class=\"w-fit px-4 py-2\">\n  Button fits content\n</button>\n\n<!-- Min content -->\n<div class=\"w-min\">\n  Minimum content width\n</div>\n\n<!-- Max content -->\n<div class=\"w-max\">\n  Maximum content width\n</div>\n\n<!-- Viewport sizing -->\n<div class=\"w-screen h-screen\">\n  Full viewport\n</div>\n\n<!-- Combination -->\n<div class=\"w-full max-w-fit min-w-0\">\n  Flexible with constraints\n</div>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "typography",
+    "title": "Typography",
+    "icon": "📝",
+    "heroTitle": "📝 Typography",
+    "heroSubtitle": "Fonts, weight, alignment, and text utilities",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "23",
+        "number": 23,
+        "title": "Font Family & Size",
+        "description": "Typography basics",
+        "priority": "🔥",
+        "theory": {
+          "what": "Font family and size utilities control typography. Tailwind provides font families (sans, serif, mono) and a type scale for font sizes.",
+          "why": "Typography is fundamental to design. Consistent font sizes and families create better readability and visual hierarchy.",
+          "how": "Use `font-sans`, `font-serif`, `font-mono` for families. Use `text-xs` through `text-9xl` for sizes. Customize in config.",
+          "keyPoints": [
+            "font-sans: sans-serif (default)",
+            "font-serif: serif fonts",
+            "font-mono: monospace",
+            "text-sm through text-9xl",
+            "Custom fonts in config"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control fonts and text size with Tailwind?",
+              "answer": "Use `font-sans` (default), `font-serif`, `font-mono` for families. Use `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl` through `text-9xl` for sizes. Customize fonts in tailwind.config.js theme.extend.fontFamily."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Font Family & Size",
+            "description": "Typography basics",
+            "code": "<!-- Font families -->\n<p class=\"font-sans\">Sans-serif (default)</p>\n<p class=\"font-serif\">Serif font</p>\n<p class=\"font-mono\">Monospace font</p>\n\n<!-- Font sizes -->\n<p class=\"text-xs\">Extra small</p>\n<p class=\"text-sm\">Small</p>\n<p class=\"text-base\">Base (16px)</p>\n<p class=\"text-lg\">Large</p>\n<p class=\"text-xl\">Extra large</p>\n<p class=\"text-2xl\">2xl</p>\n<p class=\"text-4xl\">4xl</p>\n<p class=\"text-6xl\">6xl</p>\n<p class=\"text-9xl\">9xl</p>\n\n<!-- Responsive text size -->\n<h1 class=\"text-2xl md:text-4xl lg:text-6xl\">\n  Responsive heading\n</h1>\n\n<!-- Custom font in config -->\n<p class=\"font-custom\">Custom font family</p>"
+          }
+        ]
+      },
+      {
+        "id": "24",
+        "number": 24,
+        "title": "Font Weight & Style",
+        "description": "Text appearance",
+        "theory": {
+          "what": "Font weight and style utilities control text appearance: bold, italic, underline, etc.",
+          "why": "Font weight and style create visual hierarchy and emphasis in typography.",
+          "how": "Use `font-thin` through `font-black` for weight. Use `italic`, `not-italic` for style. Use `underline`, `line-through` for decoration.",
+          "keyPoints": [
+            "font-thin (100) through font-black (900)",
+            "font-normal (400), font-bold (700)",
+            "italic, not-italic",
+            "underline, line-through",
+            "no-underline"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control font weight and style?",
+              "answer": "Use `font-thin` (100), `font-light` (300), `font-normal` (400), `font-medium` (500), `font-semibold` (600), `font-bold` (700), `font-extrabold` (800), `font-black` (900). Use `italic` for italic, `underline` for underline, `line-through` for strikethrough."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Font Weight & Style",
+            "description": "Text appearance",
+            "code": "<!-- Font weights -->\n<p class=\"font-thin\">Thin (100)</p>\n<p class=\"font-light\">Light (300)</p>\n<p class=\"font-normal\">Normal (400)</p>\n<p class=\"font-medium\">Medium (500)</p>\n<p class=\"font-semibold\">Semibold (600)</p>\n<p class=\"font-bold\">Bold (700)</p>\n<p class=\"font-extrabold\">Extrabold (800)</p>\n<p class=\"font-black\">Black (900)</p>\n\n<!-- Font styles -->\n<p class=\"italic\">Italic text</p>\n<p class=\"not-italic\">Not italic</p>\n\n<!-- Text decoration -->\n<p class=\"underline\">Underlined</p>\n<p class=\"line-through\">Strikethrough</p>\n<p class=\"no-underline\">No underline</p>\n\n<!-- Combinations -->\n<h1 class=\"text-4xl font-bold italic\">\n  Bold italic heading\n</h1>"
+          }
+        ]
+      },
+      {
+        "id": "25",
+        "number": 25,
+        "title": "Text Alignment",
+        "description": "Aligning text",
+        "theory": {
+          "what": "Text alignment utilities control horizontal text alignment: left, center, right, justify.",
+          "why": "Text alignment affects readability and visual hierarchy. Different alignments serve different purposes.",
+          "how": "Use `text-left`, `text-center`, `text-right`, `text-justify` for alignment.",
+          "keyPoints": [
+            "text-left: left align (default)",
+            "text-center: center align",
+            "text-right: right align",
+            "text-justify: justify text",
+            "Responsive: md:text-center"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you align text with Tailwind?",
+              "answer": "Use `text-left` (default), `text-center`, `text-right`, `text-justify` for alignment. Use responsive prefixes: `text-left md:text-center` for different alignments at different breakpoints."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Text Alignment",
+            "description": "Aligning text",
+            "code": "<!-- Left align (default) -->\n<p class=\"text-left\">Left aligned</p>\n\n<!-- Center align -->\n<h1 class=\"text-center\">Centered heading</h1>\n\n<!-- Right align -->\n<p class=\"text-right\">Right aligned</p>\n\n<!-- Justify -->\n<p class=\"text-justify\">\n  Justified text spreads across full width\n</p>\n\n<!-- Responsive alignment -->\n<p class=\"text-left md:text-center lg:text-right\">\n  Responsive alignment\n</p>"
+          }
+        ]
+      },
+      {
+        "id": "26",
+        "number": 26,
+        "title": "Text Decoration",
+        "description": "Text effects",
+        "theory": {
+          "what": "Text decoration utilities add visual effects to text: underline, overline, line-through, and their colors.",
+          "why": "Text decoration provides emphasis and visual cues. Underline colors can match or contrast with text.",
+          "how": "Use `underline`, `overline`, `line-through`, `no-underline`. Use `decoration-*` for style and `underline-offset-*` for offset.",
+          "keyPoints": [
+            "underline, overline, line-through",
+            "no-underline: remove decoration",
+            "decoration-solid, decoration-dashed",
+            "decoration-blue-500: color",
+            "underline-offset-2: offset"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add text decorations?",
+              "answer": "Use `underline`, `overline`, `line-through` for decoration types. Use `decoration-solid`/`dashed`/`dotted`/`double`/`wavy` for style. Use `decoration-blue-500` for color. Use `underline-offset-2` for offset from text."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Text Decoration",
+            "description": "Text effects",
+            "code": "<!-- Underline -->\n<p class=\"underline\">Underlined text</p>\n\n<!-- Colored underline -->\n<p class=\"underline decoration-blue-500\">\n  Blue underline\n</p>\n\n<!-- Dashed underline -->\n<p class=\"underline decoration-dashed\">\n  Dashed underline\n</p>\n\n<!-- Offset underline -->\n<p class=\"underline underline-offset-4\">\n  Offset underline\n</p>\n\n<!-- Overline -->\n<p class=\"overline\">Overlined text</p>\n\n<!-- Line through -->\n<p class=\"line-through\">Strikethrough</p>\n\n<!-- Remove decoration -->\n<a class=\"no-underline\" href=\"#\">No underline link</a>"
+          }
+        ]
+      },
+      {
+        "id": "27",
+        "number": 27,
+        "title": "Line Height & Letter Spacing",
+        "description": "Text spacing",
+        "theory": {
+          "what": "Line height and letter spacing utilities control text spacing for better readability.",
+          "why": "Proper line height and letter spacing improve readability and visual appeal of text.",
+          "how": "Use `leading-*` for line height (leading-tight, leading-normal, leading-relaxed). Use `tracking-*` for letter spacing (tracking-tighter, tracking-normal, tracking-wider).",
+          "keyPoints": [
+            "leading-tight: tight line height",
+            "leading-normal: normal (1.5)",
+            "leading-relaxed: relaxed (1.625)",
+            "tracking-tighter: tighter letters",
+            "tracking-wider: wider letters"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control line height and letter spacing?",
+              "answer": "Use `leading-tight` (1.25), `leading-normal` (1.5), `leading-relaxed` (1.625), `leading-loose` (2) for line height. Use `tracking-tighter`, `tracking-tight`, `tracking-normal`, `tracking-wide`, `tracking-wider` for letter spacing."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Line Height & Letter Spacing",
+            "description": "Text spacing",
+            "code": "<!-- Line heights -->\n<p class=\"leading-tight\">Tight line height</p>\n<p class=\"leading-normal\">Normal line height</p>\n<p class=\"leading-relaxed\">Relaxed line height</p>\n<p class=\"leading-loose\">Loose line height</p>\n\n<!-- Letter spacing -->\n<p class=\"tracking-tighter\">Tighter letters</p>\n<p class=\"tracking-tight\">Tight letters</p>\n<p class=\"tracking-normal\">Normal spacing</p>\n<p class=\"tracking-wide\">Wide letters</p>\n<p class=\"tracking-wider\">Wider letters</p>\n\n<!-- Combinations -->\n<h1 class=\"text-4xl leading-tight tracking-tight\">\n  Tight heading\n</h1>\n\n<p class=\"text-lg leading-relaxed tracking-wide\">\n  Relaxed paragraph\n</p>"
+          }
+        ]
+      },
+      {
+        "id": "28",
+        "number": 28,
+        "title": "Text Overflow",
+        "description": "Handling long text",
+        "theory": {
+          "what": "Text overflow utilities handle text that exceeds its container: truncate, ellipsis, clip.",
+          "why": "Text overflow control prevents layout breaks and provides clean text truncation with ellipsis.",
+          "how": "Use `truncate` (ellipsis), `text-ellipsis`, `text-clip` for overflow handling. Requires `overflow-hidden` and `whitespace-nowrap`.",
+          "keyPoints": [
+            "truncate: ellipsis on overflow",
+            "text-ellipsis: show ellipsis",
+            "text-clip: clip text",
+            "Requires overflow-hidden",
+            "Requires whitespace-nowrap"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you handle text overflow?",
+              "answer": "Use `truncate` (shorthand for `overflow-hidden text-ellipsis whitespace-nowrap`) to show ellipsis. Use `text-ellipsis` with `overflow-hidden whitespace-nowrap` manually. Use `text-clip` to clip without ellipsis."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Text Overflow",
+            "description": "Handling long text",
+            "code": "<!-- Truncate with ellipsis -->\n<p class=\"truncate w-64\">\n  Long text that gets truncated with ellipsis\n</p>\n\n<!-- Manual ellipsis -->\n<p class=\"overflow-hidden text-ellipsis whitespace-nowrap w-64\">\n  Manual ellipsis setup\n</p>\n\n<!-- Clip text -->\n<p class=\"overflow-hidden text-clip whitespace-nowrap w-64\">\n  Text gets clipped\n</p>\n\n<!-- Multi-line truncate (requires line-clamp plugin) -->\n<p class=\"line-clamp-3\">\n  Long text that truncates after 3 lines\n</p>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "colors",
+    "title": "Colors & Backgrounds",
+    "icon": "🎨",
+    "heroTitle": "🎨 Colors & Backgrounds",
+    "heroSubtitle": "Color system, backgrounds, gradients, and opacity",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "29",
+        "number": 29,
+        "title": "Color System",
+        "description": "Using Tailwind colors",
+        "priority": "🔥",
+        "theory": {
+          "what": "Tailwind includes a comprehensive color palette with shades from 50 (lightest) to 950 (darkest). Colors are organized by name and shade number.",
+          "why": "Consistent color system ensures design harmony and makes it easy to create cohesive color schemes.",
+          "how": "Use color names (blue, red, green, etc.) with shade numbers (50, 100, 200...900, 950). Access via utilities: `bg-blue-500`, `text-gray-700`.",
+          "keyPoints": [
+            "Color names: blue, red, green, gray, etc.",
+            "Shades: 50 (lightest) to 950 (darkest)",
+            "500 is typically the base color",
+            "Custom colors in config",
+            "Access via bg-*, text-*, border-*"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Tailwind's color system work?",
+              "answer": "Tailwind provides color palettes (blue, red, green, gray, etc.) with shades from 50 (lightest) to 950 (darkest). 500 is typically the base color. Use `bg-blue-500`, `text-gray-700`, `border-red-300` to access colors. Customize in tailwind.config.js."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Color System",
+            "description": "Using Tailwind colors",
+            "code": "<!-- Background colors -->\n  <div class=\"bg-blue-500\">Base blue</div>\n  <div class=\"bg-blue-100\">Light blue</div>\n  <div class=\"bg-blue-900\">Dark blue</div>\n  \n  <!-- Text colors -->\n  <p class=\"text-gray-700\">Dark gray text</p>\n  <p class=\"text-red-500\">Red text</p>\n  \n  <!-- Border colors -->\n  <div class=\"border-2 border-green-500\">Green border</div>\n  \n  <!-- Available colors -->\n  <!-- blue, red, green, yellow, purple, pink, indigo, gray, slate, zinc, neutral, stone, amber, orange, teal, cyan, sky, violet, fuchsia, rose, lime, emerald -->\n  \n  <!-- Custom colors in config -->\n  <div class=\"bg-brand-500\">Custom brand color</div>"
+          }
+        ]
+      },
+      {
+        "id": "30",
+        "number": 30,
+        "title": "Background Colors",
+        "description": "Setting backgrounds",
+        "priority": "🔥",
+        "theory": {
+          "what": "Background color utilities apply colors to element backgrounds. Supports solid colors, gradients, and images.",
+          "why": "Background colors are fundamental to design. They create visual hierarchy and define sections.",
+          "how": "Use `bg-{color}-{shade}` for solid colors. Use `bg-gradient-to-*` for gradients. Use `bg-{image}` for background images.",
+          "keyPoints": [
+            "bg-{color}-{shade}: solid colors",
+            "bg-gradient-to-*: gradients",
+            "bg-transparent: transparent",
+            "bg-current: current color",
+            "Responsive: md:bg-blue-500"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you set background colors?",
+              "answer": "Use `bg-blue-500` for solid colors, `bg-gradient-to-r from-blue-500 to-purple-500` for gradients, `bg-transparent` for transparent, `bg-current` for current text color. Use responsive prefixes: `md:bg-blue-500`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Background Colors",
+            "description": "Setting backgrounds",
+            "code": "<!-- Solid background -->\n  <div class=\"bg-blue-500\">Blue background</div>\n  \n  <!-- Gradient backgrounds -->\n  <div class=\"bg-gradient-to-r from-blue-500 to-purple-500\">\n    Horizontal gradient\n  </div>\n  \n  <div class=\"bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500\">\n    Diagonal gradient\n  </div>\n  \n  <!-- Transparent -->\n  <div class=\"bg-transparent\">Transparent</div>\n  \n  <!-- Current color -->\n  <div class=\"text-blue-500 bg-current\">Background matches text</div>\n  \n  <!-- Responsive -->\n  <div class=\"bg-white md:bg-gray-100\">\n    White on mobile, gray on desktop\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "31",
+        "number": 31,
+        "title": "Text Colors",
+        "description": "Coloring text",
+        "theory": {
+          "what": "Text color utilities apply colors to text content. Uses the same color system as backgrounds.",
+          "why": "Text colors create contrast, hierarchy, and visual interest in typography.",
+          "how": "Use `text-{color}-{shade}` for text colors. Use `text-current` for current color, `text-transparent` for transparent.",
+          "keyPoints": [
+            "text-{color}-{shade}: text colors",
+            "text-current: inherit color",
+            "text-transparent: transparent text",
+            "Hover: hover:text-blue-500",
+            "Responsive: md:text-gray-700"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you set text colors?",
+              "answer": "Use `text-blue-500`, `text-gray-700`, etc. for colors. Use `text-current` to inherit color, `text-transparent` for transparent. Combine with states: `hover:text-blue-500`, `dark:text-white`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Text Colors",
+            "description": "Coloring text",
+            "code": "<!-- Basic text colors -->\n  <p class=\"text-blue-500\">Blue text</p>\n  <p class=\"text-gray-700\">Gray text</p>\n  <p class=\"text-red-600\">Red text</p>\n  \n  <!-- Current color -->\n  <div class=\"text-blue-500\">\n    <span class=\"text-current\">Inherits blue</span>\n  </div>\n  \n  <!-- Transparent text -->\n  <p class=\"text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500\">\n    Gradient text\n  </p>\n  \n  <!-- Hover states -->\n  <button class=\"text-gray-700 hover:text-blue-500\">\n    Hover to change color\n  </button>\n  \n  <!-- Responsive -->\n  <p class=\"text-sm md:text-base lg:text-lg text-gray-600 md:text-gray-800\">\n    Responsive text size and color\n  </p>"
+          }
+        ]
+      },
+      {
+        "id": "32",
+        "number": 32,
+        "title": "Border Colors",
+        "description": "Coloring borders",
+        "theory": {
+          "what": "Border color utilities apply colors to element borders. Works with border width utilities.",
+          "why": "Border colors define edges and create visual separation between elements.",
+          "how": "Use `border-{color}-{shade}` for border colors. Combine with `border`, `border-2`, etc. for width.",
+          "keyPoints": [
+            "border-{color}-{shade}: border colors",
+            "Combine with border width",
+            "border-transparent: transparent border",
+            "Hover: hover:border-blue-500",
+            "Individual sides: border-t-blue-500"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you color borders?",
+              "answer": "Use `border-blue-500` with `border` or `border-2` for width. Use `border-transparent` for transparent. Use `border-t-blue-500` for individual sides. Combine with states: `hover:border-blue-500`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Border Colors",
+            "description": "Coloring borders",
+            "code": "<!-- Basic border color -->\n  <div class=\"border-2 border-blue-500\">Blue border</div>\n  \n  <!-- Transparent border -->\n  <button class=\"border-2 border-transparent hover:border-blue-500\">\n    Transparent to blue on hover\n  </button>\n  \n  <!-- Individual sides -->\n  <div class=\"border-t-4 border-blue-500\">\n    Top border only\n  </div>\n  \n  <!-- Responsive border color -->\n  <div class=\"border-2 border-gray-300 md:border-blue-500\">\n    Responsive border\n  </div>\n  \n  <!-- Rounded with colored border -->\n  <div class=\"border-2 border-green-500 rounded-lg p-4\">\n    Rounded colored border\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "33",
+        "number": 33,
+        "title": "Gradients",
+        "description": "Creating gradients",
+        "priority": "🔥",
+        "theory": {
+          "what": "Gradient utilities create smooth color transitions. Tailwind supports linear gradients with direction and color stops.",
+          "why": "Gradients add visual interest and modern design aesthetics. They're great for backgrounds, text, and borders.",
+          "how": "Use `bg-gradient-to-{direction}` for direction. Use `from-{color}`, `via-{color}`, `to-{color}` for color stops.",
+          "keyPoints": [
+            "bg-gradient-to-r: right (horizontal)",
+            "bg-gradient-to-b: bottom (vertical)",
+            "bg-gradient-to-br: bottom-right (diagonal)",
+            "from-*, via-*, to-*: color stops",
+            "bg-clip-text: gradient text"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you create gradients with Tailwind?",
+              "answer": "Use `bg-gradient-to-r` (right), `bg-gradient-to-b` (bottom), `bg-gradient-to-br` (diagonal) for direction. Use `from-blue-500`, `via-purple-500`, `to-pink-500` for color stops. Use `bg-clip-text` with `text-transparent` for gradient text."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Gradients",
+            "description": "Creating gradients",
+            "code": "<!-- Horizontal gradient -->\n  <div class=\"bg-gradient-to-r from-blue-500 to-purple-500\">\n    Left to right\n  </div>\n  \n  <!-- Vertical gradient -->\n  <div class=\"bg-gradient-to-b from-blue-400 to-purple-600\">\n    Top to bottom\n  </div>\n  \n  <!-- Diagonal gradient -->\n  <div class=\"bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500\">\n    Diagonal with middle color\n  </div>\n  \n  <!-- Gradient text -->\n  <h1 class=\"text-4xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent\">\n    Gradient Text\n  </h1>\n  \n  <!-- Multiple stops -->\n  <div class=\"bg-gradient-to-r from-red-500 via-yellow-500 to-green-500\">\n    Rainbow gradient\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "34",
+        "number": 34,
+        "title": "Opacity",
+        "description": "Controlling transparency",
+        "theory": {
+          "what": "Opacity utilities control element transparency. Can be applied to backgrounds, text, borders, and other properties.",
+          "why": "Opacity creates layering effects, overlays, and visual depth. Useful for modals, hover effects, and disabled states.",
+          "how": "Use `opacity-*` for general opacity (0-100). Use `bg-{color}/{opacity}` for background opacity. Use `text-{color}/{opacity}` for text opacity.",
+          "keyPoints": [
+            "opacity-0 through opacity-100",
+            "bg-blue-500/50: 50% opacity background",
+            "text-gray-700/75: 75% opacity text",
+            "border-blue-500/30: 30% opacity border",
+            "hover:opacity-75: hover opacity"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control opacity?",
+              "answer": "Use `opacity-50` for 50% opacity. Use `bg-blue-500/50` for background with opacity. Use `text-gray-700/75` for text opacity. Use `border-blue-500/30` for border opacity. Combine with states: `hover:opacity-75`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Opacity",
+            "description": "Controlling transparency",
+            "code": "<!-- General opacity -->\n  <div class=\"opacity-50\">50% opacity</div>\n  <div class=\"opacity-0\">Invisible</div>\n  <div class=\"opacity-100\">Fully opaque</div>\n  \n  <!-- Background opacity -->\n  <div class=\"bg-blue-500/50\">50% blue background</div>\n  <div class=\"bg-red-500/25\">25% red background</div>\n  \n  <!-- Text opacity -->\n  <p class=\"text-gray-700/75\">75% opacity text</p>\n  \n  <!-- Border opacity -->\n  <div class=\"border-2 border-blue-500/30\">30% border opacity</div>\n  \n  <!-- Hover opacity -->\n  <button class=\"opacity-75 hover:opacity-100\">\n    Hover to full opacity\n  </button>\n  \n  <!-- Overlay -->\n  <div class=\"relative\">\n    <div class=\"absolute inset-0 bg-black/50\">\n      Semi-transparent overlay\n    </div>\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "35",
+        "number": 35,
+        "title": "Custom Colors",
+        "description": "Adding custom colors",
+        "theory": {
+          "what": "You can add custom colors to Tailwind's theme in the configuration file. These become available as utilities.",
+          "why": "Custom colors allow you to match brand colors, use design system colors, and extend Tailwind's palette.",
+          "how": "Add colors to `theme.extend.colors` in tailwind.config.js. Use any color format (hex, rgb, hsl). Access via utilities: `bg-brand-500`.",
+          "keyPoints": [
+            "Add to theme.extend.colors",
+            "Use hex, rgb, or hsl",
+            "Access via bg-*, text-*, border-*",
+            "Can override default colors",
+            "Supports opacity modifiers"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add custom colors?",
+              "answer": "In tailwind.config.js, add to `theme.extend.colors`: `brand: { 500: '#0ea5e9' }` or `brand: '#0ea5e9'`. Access via `bg-brand-500` or `bg-brand`. Supports opacity: `bg-brand/50`. Can override defaults by using `theme.colors` instead of `extend`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Custom Colors",
+            "description": "Adding custom colors",
+            "code": "// tailwind.config.js\n  module.exports = {\n    theme: {\n      extend: {\n        colors: {\n          brand: {\n            50: '#f0f9ff',\n            100: '#e0f2fe',\n            500: '#0ea5e9',\n            900: '#0c4a6e',\n          },\n          // Or simple format\n          primary: '#0ea5e9',\n          secondary: '#8b5cf6',\n        }\n      }\n    }\n  }\n  \n  <!-- Usage -->\n  <div class=\"bg-brand-500\">Brand color</div>\n  <div class=\"text-primary\">Primary text</div>\n  <div class=\"border-2 border-secondary\">Secondary border</div>\n  \n  <!-- With opacity -->\n  <div class=\"bg-brand-500/50\">50% brand opacity</div>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "borders",
+    "title": "Borders & Effects",
+    "icon": "🖼️",
+    "heroTitle": "🖼️ Borders & Effects",
+    "heroSubtitle": "Borders, shadows, opacity, and visual effects",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "36",
+        "number": 36,
+        "title": "Border Width & Style",
+        "description": "Styling borders",
+        "priority": "🔥",
+        "theory": {
+          "what": "Border width and style utilities control border appearance. Width ranges from 0 to 8, styles include solid, dashed, dotted.",
+          "why": "Borders define edges, create separation, and add visual structure to elements.",
+          "how": "Use `border`, `border-2`, `border-4`, `border-8` for width. Use `border-solid`, `border-dashed`, `border-dotted`, `border-double` for style. Use `border-0` to remove.",
+          "keyPoints": [
+            "border: 1px width",
+            "border-2, border-4, border-8: thicker",
+            "border-0: no border",
+            "border-solid, border-dashed, border-dotted",
+            "Individual sides: border-t-2"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control border width and style?",
+              "answer": "Use `border` (1px), `border-2`, `border-4`, `border-8` for width. Use `border-solid` (default), `border-dashed`, `border-dotted`, `border-double` for style. Use `border-0` to remove. Use `border-t-2` for individual sides."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Border Width & Style",
+            "description": "Styling borders",
+            "code": "<!-- Border width -->\n  <div class=\"border\">1px border</div>\n  <div class=\"border-2\">2px border</div>\n  <div class=\"border-4\">4px border</div>\n  <div class=\"border-8\">8px border</div>\n  \n  <!-- Border style -->\n  <div class=\"border-2 border-solid\">Solid</div>\n  <div class=\"border-2 border-dashed\">Dashed</div>\n  <div class=\"border-2 border-dotted\">Dotted</div>\n  <div class=\"border-2 border-double\">Double</div>\n  \n  <!-- Individual sides -->\n  <div class=\"border-t-2 border-b-4\">\n    Top 2px, bottom 4px\n  </div>\n  \n  <!-- Remove border -->\n  <div class=\"border-0\">No border</div>"
+          }
+        ]
+      },
+      {
+        "id": "37",
+        "number": 37,
+        "title": "Border Radius",
+        "description": "Rounding corners",
+        "priority": "🔥",
+        "theory": {
+          "what": "Border radius utilities round element corners. Provides various radius sizes from none to full (circle).",
+          "why": "Rounded corners create modern, friendly designs. They soften edges and improve visual appeal.",
+          "how": "Use `rounded`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, `rounded-full` for radius. Use `rounded-{side}` for individual corners.",
+          "keyPoints": [
+            "rounded: 0.25rem (4px)",
+            "rounded-lg: 0.5rem (8px)",
+            "rounded-full: 50% (circle)",
+            "rounded-none: no radius",
+            "Individual: rounded-t-lg, rounded-br-xl"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you round corners?",
+              "answer": "Use `rounded` (4px), `rounded-sm` (2px), `rounded-md` (6px), `rounded-lg` (8px), `rounded-xl` (12px), `rounded-2xl` (16px), `rounded-3xl` (24px), `rounded-full` (50% circle). Use `rounded-t-lg` for top, `rounded-br-xl` for bottom-right, etc."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Border Radius",
+            "description": "Rounding corners",
+            "code": "<!-- Basic radius -->\n  <div class=\"rounded\">Small radius</div>\n  <div class=\"rounded-lg\">Large radius</div>\n  <div class=\"rounded-full\">Circle</div>\n  \n  <!-- Sizes -->\n  <div class=\"rounded-sm\">2px</div>\n  <div class=\"rounded-md\">6px</div>\n  <div class=\"rounded-xl\">12px</div>\n  <div class=\"rounded-2xl\">16px</div>\n  <div class=\"rounded-3xl\">24px</div>\n  \n  <!-- Individual corners -->\n  <div class=\"rounded-t-lg\">Top rounded</div>\n  <div class=\"rounded-br-xl\">Bottom-right rounded</div>\n  <div class=\"rounded-tl-2xl rounded-br-2xl\">\n    Top-left and bottom-right\n  </div>\n  \n  <!-- Circular elements -->\n  <img class=\"rounded-full w-32 h-32\" src=\"avatar.jpg\">\n  <button class=\"rounded-full px-6 py-3\">Pill button</button>"
+          }
+        ]
+      },
+      {
+        "id": "38",
+        "number": 38,
+        "title": "Shadows",
+        "description": "Adding depth",
+        "priority": "🔥",
+        "theory": {
+          "what": "Shadow utilities add depth and elevation to elements. Tailwind provides multiple shadow sizes from sm to 2xl.",
+          "why": "Shadows create visual hierarchy, depth, and help elements stand out. They're essential for cards, buttons, and modals.",
+          "how": "Use `shadow-sm`, `shadow`, `shadow-md`, `shadow-lg`, `shadow-xl`, `shadow-2xl` for size. Use `shadow-{color}` for colored shadows. Use `shadow-none` to remove.",
+          "keyPoints": [
+            "shadow-sm: small shadow",
+            "shadow: default shadow",
+            "shadow-lg: large shadow",
+            "shadow-2xl: extra large",
+            "shadow-{color}: colored shadows"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add shadows?",
+              "answer": "Use `shadow-sm` (small), `shadow` (default), `shadow-md` (medium), `shadow-lg` (large), `shadow-xl` (extra large), `shadow-2xl` (2xl). Use `shadow-blue-500` for colored shadows. Use `shadow-none` to remove."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Shadows",
+            "description": "Adding depth",
+            "code": "<!-- Shadow sizes -->\n  <div class=\"shadow-sm\">Small shadow</div>\n  <div class=\"shadow\">Default shadow</div>\n  <div class=\"shadow-md\">Medium shadow</div>\n  <div class=\"shadow-lg\">Large shadow</div>\n  <div class=\"shadow-xl\">Extra large</div>\n  <div class=\"shadow-2xl\">2xl shadow</div>\n  \n  <!-- Colored shadows -->\n  <div class=\"shadow-lg shadow-blue-500/50\">\n    Blue shadow\n  </div>\n  \n  <!-- Hover shadow -->\n  <button class=\"shadow-md hover:shadow-lg\">\n    Shadow grows on hover\n  </button>\n  \n  <!-- Inner shadow -->\n  <div class=\"shadow-inner\">Inner shadow</div>\n  \n  <!-- No shadow -->\n  <div class=\"shadow-none\">No shadow</div>"
+          }
+        ]
+      },
+      {
+        "id": "39",
+        "number": 39,
+        "title": "Opacity",
+        "description": "Transparency effects",
+        "theory": {
+          "what": "Opacity utilities control element transparency. Can be applied globally or to specific properties.",
+          "why": "Opacity creates layering, overlays, and visual effects. Useful for modals, disabled states, and transitions.",
+          "how": "Use `opacity-0` through `opacity-100` for general opacity. Use property-specific opacity: `bg-{color}/50`, `text-{color}/75`.",
+          "keyPoints": [
+            "opacity-0: invisible",
+            "opacity-50: 50% transparent",
+            "opacity-100: fully opaque",
+            "bg-blue-500/50: background opacity",
+            "hover:opacity-75: hover opacity"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you control opacity?",
+              "answer": "Use `opacity-0` (invisible) through `opacity-100` (opaque) for general opacity. Use `bg-blue-500/50` for background opacity, `text-gray-700/75` for text opacity. Combine with states: `hover:opacity-75`, `disabled:opacity-50`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Opacity",
+            "description": "Transparency effects",
+            "code": "<!-- General opacity -->\n  <div class=\"opacity-50\">50% transparent</div>\n  <div class=\"opacity-0\">Invisible</div>\n  \n  <!-- Property-specific -->\n  <div class=\"bg-blue-500/50\">50% blue background</div>\n  <p class=\"text-gray-700/75\">75% text opacity</p>\n  \n  <!-- Hover effects -->\n  <button class=\"opacity-75 hover:opacity-100\">\n    Hover to full opacity\n  </button>\n  \n  <!-- Disabled state -->\n  <button class=\"opacity-50 cursor-not-allowed\" disabled>\n    Disabled button\n  </button>\n  \n  <!-- Overlay -->\n  <div class=\"relative\">\n    <div class=\"absolute inset-0 bg-black/50\">\n      50% black overlay\n    </div>\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "40",
+        "number": 40,
+        "title": "Backdrop Blur",
+        "description": "Frosted glass effects",
+        "theory": {
+          "what": "Backdrop blur utilities create frosted glass effects by blurring content behind an element.",
+          "why": "Backdrop blur creates modern, elegant overlays and glassmorphism effects. Great for modals and navigation bars.",
+          "how": "Use `backdrop-blur-sm`, `backdrop-blur`, `backdrop-blur-md`, `backdrop-blur-lg`, `backdrop-blur-xl`, `backdrop-blur-2xl`, `backdrop-blur-3xl` for blur intensity.",
+          "keyPoints": [
+            "backdrop-blur-sm: small blur",
+            "backdrop-blur: default blur",
+            "backdrop-blur-lg: large blur",
+            "backdrop-blur-3xl: maximum blur",
+            "Combine with bg-white/50 for glass effect"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you create backdrop blur effects?",
+              "answer": "Use `backdrop-blur-sm`, `backdrop-blur`, `backdrop-blur-md`, `backdrop-blur-lg`, `backdrop-blur-xl`, `backdrop-blur-2xl`, `backdrop-blur-3xl` for blur intensity. Combine with semi-transparent backgrounds like `bg-white/50` for glassmorphism."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Backdrop Blur",
+            "description": "Frosted glass effects",
+            "code": "<!-- Basic backdrop blur -->\n  <div class=\"backdrop-blur-sm\">Small blur</div>\n  <div class=\"backdrop-blur-lg\">Large blur</div>\n  \n  <!-- Glassmorphism effect -->\n  <div class=\"backdrop-blur-lg bg-white/50 border border-white/20\">\n    Frosted glass card\n  </div>\n  \n  <!-- Modal overlay -->\n  <div class=\"fixed inset-0 backdrop-blur-md bg-black/30\">\n    Blurred overlay\n  </div>\n  \n  <!-- Navigation bar -->\n  <nav class=\"backdrop-blur-xl bg-white/80 border-b\">\n    Glass navigation\n  </nav>\n  \n  <!-- Card with blur -->\n  <div class=\"backdrop-blur-2xl bg-blue-500/20 rounded-lg p-6\">\n    Blurred background card\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "41",
+        "number": 41,
+        "title": "Ring",
+        "description": "Focus rings",
+        "theory": {
+          "what": "Ring utilities create focus rings around elements, commonly used for accessibility and focus states.",
+          "why": "Focus rings are essential for accessibility. They indicate keyboard focus and improve usability.",
+          "how": "Use `ring`, `ring-2`, `ring-4` for width. Use `ring-{color}` for color. Use `ring-offset-*` for offset. Use `focus:ring-2` for focus states.",
+          "keyPoints": [
+            "ring: 1px ring",
+            "ring-2, ring-4: thicker rings",
+            "ring-blue-500: colored ring",
+            "ring-offset-2: offset from element",
+            "focus:ring-2: focus state"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you create focus rings?",
+              "answer": "Use `ring` (1px), `ring-2`, `ring-4` for width. Use `ring-blue-500` for color. Use `ring-offset-2` for offset. Apply with `focus:ring-2` for focus states. Use `ring-inset` for inner ring."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Ring Utilities",
+            "description": "Focus rings",
+            "code": "<!-- Basic ring -->\n  <button class=\"ring-2 ring-blue-500\">\n    Ring button\n  </button>\n  \n  <!-- Focus ring -->\n  <button class=\"focus:ring-2 focus:ring-blue-500 focus:ring-offset-2\">\n    Focus ring on focus\n  </button>\n  \n  <!-- Colored ring -->\n  <div class=\"ring-4 ring-red-500\">\n    Red ring\n  </div>\n  \n  <!-- Ring with offset -->\n  <div class=\"ring-2 ring-blue-500 ring-offset-2\">\n    Ring with offset\n  </div>\n  \n  <!-- Inset ring -->\n  <div class=\"ring-2 ring-inset ring-gray-300\">\n    Inner ring\n  </div>\n  \n  <!-- Input with focus ring -->\n  <input class=\"focus:ring-2 focus:ring-blue-500 focus:ring-offset-2\" type=\"text\">"
+          }
+        ]
+      },
+      {
+        "id": "42",
+        "number": 42,
+        "title": "Outline",
+        "description": "Element outlines",
+        "theory": {
+          "what": "Outline utilities control element outlines. Outlines are similar to borders but don't affect layout.",
+          "why": "Outlines are useful for focus states and don't cause layout shifts like borders do.",
+          "how": "Use `outline`, `outline-2`, `outline-4` for width. Use `outline-{color}` for color. Use `outline-none` to remove. Use `outline-offset-*` for offset.",
+          "keyPoints": [
+            "outline: 2px outline",
+            "outline-2, outline-4: width",
+            "outline-blue-500: color",
+            "outline-none: remove outline",
+            "outline-offset-2: offset"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use outlines?",
+              "answer": "Use `outline` (2px), `outline-2`, `outline-4` for width. Use `outline-blue-500` for color. Use `outline-none` to remove default browser outline. Use `outline-offset-2` for offset. Outlines don't affect layout like borders."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Outline",
+            "description": "Element outlines",
+            "code": "<!-- Basic outline -->\n  <div class=\"outline outline-blue-500\">\n    Blue outline\n  </div>\n  \n  <!-- Outline width -->\n  <div class=\"outline-2 outline-red-500\">2px outline</div>\n  <div class=\"outline-4 outline-green-500\">4px outline</div>\n  \n  <!-- Remove outline -->\n  <button class=\"outline-none focus:outline-2 focus:outline-blue-500\">\n    No default, focus outline\n  </button>\n  \n  <!-- Outline offset -->\n  <div class=\"outline outline-blue-500 outline-offset-2\">\n    Outlined with offset\n  </div>\n  \n  <!-- Focus outline -->\n  <input class=\"outline-none focus:outline-2 focus:outline-blue-500\" type=\"text\">"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interactivity",
+    "title": "Interactivity",
+    "icon": "⚡",
+    "heroTitle": "⚡ Interactivity",
+    "heroSubtitle": "Hover, focus, transitions, and animations",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "43",
+        "number": 43,
+        "title": "Hover & Focus",
+        "description": "Interactive states",
+        "priority": "🔥",
+        "theory": {
+          "what": "Hover and focus variants apply styles when elements are hovered or focused. Essential for interactive elements.",
+          "why": "Hover and focus states provide user feedback and improve accessibility. They indicate interactivity.",
+          "how": "Use `hover:*` prefix for hover states. Use `focus:*` prefix for focus states. Combine multiple utilities: `hover:bg-blue-500 focus:ring-2`.",
+          "keyPoints": [
+            "hover:bg-blue-500: hover background",
+            "hover:text-white: hover text color",
+            "focus:ring-2: focus ring",
+            "focus:outline-none: remove default",
+            "Can combine: hover:bg-blue-500 focus:ring-2"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you style hover and focus states?",
+              "answer": "Use `hover:` prefix: `hover:bg-blue-500`, `hover:text-white`, `hover:scale-105`. Use `focus:` prefix: `focus:ring-2`, `focus:outline-none`, `focus:bg-blue-500`. Can combine: `hover:bg-blue-500 focus:ring-2 focus:ring-blue-500`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Hover & Focus",
+            "description": "Interactive states",
+            "code": "<!-- Hover states -->\n  <button class=\"bg-blue-500 hover:bg-blue-600 hover:text-white\">\n    Hover button\n  </button>\n  \n  <!-- Focus states -->\n  <input class=\"focus:ring-2 focus:ring-blue-500 focus:outline-none\" type=\"text\">\n  \n  <!-- Combined -->\n  <button class=\"\n    bg-blue-500 \n    hover:bg-blue-600 \n    focus:ring-2 \n    focus:ring-blue-500 \n    focus:outline-none\n  \">\n    Interactive button\n  </button>\n  \n  <!-- Hover scale -->\n  <div class=\"hover:scale-105 transition-transform\">\n    Scales on hover\n  </div>\n  \n  <!-- Focus visible (keyboard only) -->\n  <button class=\"focus-visible:ring-2 focus-visible:ring-blue-500\">\n    Ring only on keyboard focus\n  </button>"
+          }
+        ]
+      },
+      {
+        "id": "44",
+        "number": 44,
+        "title": "Active & Disabled",
+        "description": "Button states",
+        "theory": {
+          "what": "Active and disabled variants apply styles when elements are clicked or disabled. Important for button states.",
+          "why": "Active states provide click feedback. Disabled states indicate non-interactive elements.",
+          "how": "Use `active:*` prefix for active (clicked) state. Use `disabled:*` prefix for disabled state. Use `disabled:opacity-50` for disabled appearance.",
+          "keyPoints": [
+            "active:scale-95: click feedback",
+            "active:bg-blue-700: active background",
+            "disabled:opacity-50: disabled appearance",
+            "disabled:cursor-not-allowed: disabled cursor",
+            "Can combine states"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you style active and disabled states?",
+              "answer": "Use `active:` prefix: `active:scale-95`, `active:bg-blue-700` for click feedback. Use `disabled:` prefix: `disabled:opacity-50`, `disabled:cursor-not-allowed` for disabled appearance. Combine: `active:scale-95 disabled:opacity-50`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Active & Disabled",
+            "description": "Button states",
+            "code": "<!-- Active state -->\n  <button class=\"bg-blue-500 active:bg-blue-700 active:scale-95\">\n    Click feedback\n  </button>\n  \n  <!-- Disabled state -->\n  <button class=\"bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed\" disabled>\n    Disabled button\n  </button>\n  \n  <!-- Combined states -->\n  <button class=\"\n    bg-blue-500 \n    hover:bg-blue-600 \n    active:bg-blue-700 \n    active:scale-95\n    disabled:opacity-50 \n    disabled:cursor-not-allowed\n    transition-all\n  \">\n    Full state button\n  </button>\n  \n  <!-- Input disabled -->\n  <input class=\"disabled:opacity-50 disabled:cursor-not-allowed\" disabled type=\"text\">"
+          }
+        ]
+      },
+      {
+        "id": "45",
+        "number": 45,
+        "title": "Transitions",
+        "description": "Smooth animations",
+        "priority": "🔥",
+        "theory": {
+          "what": "Transition utilities create smooth animations between state changes. Control duration, timing, and properties.",
+          "why": "Transitions make UI feel smooth and polished. They provide visual feedback for state changes.",
+          "how": "Use `transition` for basic transition. Use `transition-{property}` for specific properties. Use `duration-*` for duration. Use `ease-*` for timing.",
+          "keyPoints": [
+            "transition: basic transition",
+            "transition-all: all properties",
+            "duration-150, duration-300, duration-500",
+            "ease-in, ease-out, ease-in-out",
+            "delay-75, delay-100: delays"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add transitions?",
+              "answer": "Use `transition` for basic, `transition-all` for all properties, `transition-colors` for colors only. Use `duration-150` (fast), `duration-300` (default), `duration-500` (slow). Use `ease-in`, `ease-out`, `ease-in-out` for timing. Use `delay-75`, `delay-100` for delays."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Transitions",
+            "description": "Smooth animations",
+            "code": "<!-- Basic transition -->\n  <button class=\"bg-blue-500 hover:bg-blue-600 transition\">\n    Smooth color change\n  </button>\n  \n  <!-- Transition all -->\n  <div class=\"transition-all hover:scale-105 hover:bg-blue-500\">\n    All properties transition\n  </div>\n  \n  <!-- Duration -->\n  <button class=\"transition duration-300 hover:bg-blue-500\">\n    300ms transition\n  </button>\n  \n  <button class=\"transition duration-500 hover:bg-blue-500\">\n    500ms (slower)\n  </button>\n  \n  <!-- Timing function -->\n  <div class=\"transition ease-in hover:scale-105\">Ease in</div>\n  <div class=\"transition ease-out hover:scale-105\">Ease out</div>\n  <div class=\"transition ease-in-out hover:scale-105\">Ease in-out</div>\n  \n  <!-- Delay -->\n  <div class=\"transition delay-100 hover:bg-blue-500\">\n    Delayed transition\n  </div>\n  \n  <!-- Specific property -->\n  <div class=\"transition-colors duration-300 hover:bg-blue-500\">\n    Only colors transition\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "46",
+        "number": 46,
+        "title": "Transforms",
+        "description": "Transform effects",
+        "priority": "🔥",
+        "theory": {
+          "what": "Transform utilities apply CSS transforms: scale, rotate, translate, skew. Great for hover effects and animations.",
+          "why": "Transforms create engaging interactions. They're performant and don't cause layout reflow.",
+          "how": "Use `scale-*`, `rotate-*`, `translate-*`, `skew-*` for transforms. Use `transform` class. Use `origin-*` for transform origin.",
+          "keyPoints": [
+            "scale-50 through scale-150",
+            "rotate-45, rotate-90, rotate-180",
+            "translate-x-4, translate-y-4",
+            "skew-x-12, skew-y-12",
+            "origin-center, origin-top-left"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use transforms?",
+              "answer": "Use `scale-105` (1.05x), `scale-50` (0.5x), `scale-150` (1.5x) for scaling. Use `rotate-45`, `rotate-90`, `rotate-180` for rotation. Use `translate-x-4`, `translate-y-4` for movement. Use `skew-x-12` for skewing. Add `transform` class. Use `origin-center` for transform origin."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Transforms",
+            "description": "Transform effects",
+            "code": "<!-- Scale -->\n  <div class=\"hover:scale-105 transition-transform\">\n    Scales on hover\n  </div>\n  <div class=\"scale-50\">Half size</div>\n  <div class=\"scale-150\">1.5x size</div>\n  \n  <!-- Rotate -->\n  <div class=\"rotate-45\">45° rotation</div>\n  <div class=\"hover:rotate-90 transition-transform\">Rotates on hover</div>\n  \n  <!-- Translate (move) -->\n  <div class=\"translate-x-4\">Moved right</div>\n  <div class=\"translate-y-4\">Moved down</div>\n  <div class=\"hover:translate-y-2 transition-transform\">\n    Moves on hover\n  </div>\n  \n  <!-- Skew -->\n  <div class=\"skew-x-12\">Skewed horizontally</div>\n  <div class=\"skew-y-12\">Skewed vertically</div>\n  \n  <!-- Transform origin -->\n  <div class=\"origin-top-left rotate-45\">\n    Rotates from top-left\n  </div>\n  \n  <!-- Combined -->\n  <div class=\"hover:scale-110 hover:rotate-3 transition-transform\">\n    Scale and rotate\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "47",
+        "number": 47,
+        "title": "Animations",
+        "description": "Keyframe animations",
+        "theory": {
+          "what": "Animation utilities apply keyframe animations. Tailwind includes spin, ping, pulse, bounce. Custom animations can be added.",
+          "why": "Animations add life to UI. They draw attention and provide feedback for actions.",
+          "how": "Use `animate-spin` for rotation, `animate-ping` for ping effect, `animate-pulse` for pulsing, `animate-bounce` for bouncing. Add custom in config.",
+          "keyPoints": [
+            "animate-spin: continuous rotation",
+            "animate-ping: ping effect",
+            "animate-pulse: opacity pulse",
+            "animate-bounce: bounce animation",
+            "Custom animations in config"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add animations?",
+              "answer": "Use `animate-spin` for loading spinners, `animate-ping` for notification dots, `animate-pulse` for loading states, `animate-bounce` for bouncing. Add custom animations in tailwind.config.js `theme.extend.keyframes` and `animation`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Animations",
+            "description": "Keyframe animations",
+            "code": "<!-- Spin (loading) -->\n  <div class=\"animate-spin\">Loading...</div>\n  <svg class=\"animate-spin h-5 w-5\" viewBox=\"0 0 24 24\">\n    <!-- Spinner icon -->\n  </svg>\n  \n  <!-- Ping (notification) -->\n  <div class=\"relative\">\n    <div class=\"animate-ping absolute top-0 right-0 h-3 w-3 bg-red-500 rounded-full\"></div>\n    <div class=\"h-3 w-3 bg-red-500 rounded-full\"></div>\n  </div>\n  \n  <!-- Pulse (loading) -->\n  <div class=\"animate-pulse bg-gray-200 h-4 w-48\"></div>\n  \n  <!-- Bounce -->\n  <div class=\"animate-bounce\">Bouncing</div>\n  \n  <!-- Custom animation (in config) -->\n  <div class=\"animate-fade-in\">Custom fade</div>\n  \n  // tailwind.config.js\n  module.exports = {\n    theme: {\n      extend: {\n        keyframes: {\n          'fade-in': {\n            '0%': { opacity: '0' },\n            '100%': { opacity: '1' },\n          }\n        },\n        animation: {\n          'fade-in': 'fade-in 0.5s ease-in',\n        }\n      }\n    }\n  }"
+          }
+        ]
+      },
+      {
+        "id": "48",
+        "number": 48,
+        "title": "Cursors",
+        "description": "Mouse cursor styles",
+        "theory": {
+          "what": "Cursor utilities change the mouse cursor appearance. Indicates interactivity and element behavior.",
+          "why": "Cursor changes provide visual feedback about element interactivity and available actions.",
+          "how": "Use `cursor-pointer` for clickable, `cursor-not-allowed` for disabled, `cursor-wait` for loading, `cursor-text` for text, `cursor-move` for draggable.",
+          "keyPoints": [
+            "cursor-pointer: hand cursor",
+            "cursor-not-allowed: disabled",
+            "cursor-wait: loading",
+            "cursor-text: text selection",
+            "cursor-move: draggable"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you change cursors?",
+              "answer": "Use `cursor-pointer` for clickable elements, `cursor-not-allowed` for disabled, `cursor-wait` for loading states, `cursor-text` for text inputs, `cursor-move` for draggable, `cursor-default` for default, `cursor-help` for help."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Cursors",
+            "description": "Mouse cursor styles",
+            "code": "<!-- Pointer (clickable) -->\n  <button class=\"cursor-pointer\">Clickable</button>\n  <a href=\"#\" class=\"cursor-pointer\">Link</a>\n  \n  <!-- Not allowed (disabled) -->\n  <button class=\"cursor-not-allowed opacity-50\" disabled>\n    Disabled\n  </button>\n  \n  <!-- Wait (loading) -->\n  <div class=\"cursor-wait\">Loading...</div>\n  \n  <!-- Text (input) -->\n  <input class=\"cursor-text\" type=\"text\">\n  \n  <!-- Move (draggable) -->\n  <div class=\"cursor-move\">Draggable</div>\n  \n  <!-- Help -->\n  <span class=\"cursor-help\" title=\"Help text\">?</span>\n  \n  <!-- Default -->\n  <div class=\"cursor-default\">Default cursor</div>\n  \n  <!-- Grab -->\n  <div class=\"cursor-grab active:cursor-grabbing\">\n    Grab cursor\n  </div>"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advanced",
+    "title": "Advanced",
+    "icon": "🚀",
+    "heroTitle": "🚀 Advanced",
+    "heroSubtitle": "Arbitrary values, plugins, and best practices",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "49",
+        "number": 49,
+        "title": "Arbitrary Values",
+        "description": "Using custom values",
+        "priority": "🔥",
+        "theory": {
+          "what": "Arbitrary values allow you to use any CSS value without configuring it first. Use square brackets: `w-[500px]`.",
+          "why": "Arbitrary values provide flexibility when you need values not in Tailwind's default scale. No config needed.",
+          "how": "Use square brackets with any CSS value: `w-[500px]`, `bg-[#1da1f2]`, `text-[14px]`, `top-[117px]`. Works with JIT mode.",
+          "keyPoints": [
+            "w-[500px]: arbitrary width",
+            "bg-[#1da1f2]: arbitrary color",
+            "text-[14px]: arbitrary font size",
+            "top-[117px]: arbitrary position",
+            "Works with all utilities"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use arbitrary values?",
+              "answer": "Use square brackets with any CSS value: `w-[500px]` for width, `bg-[#1da1f2]` for color, `text-[14px]` for font size, `top-[117px]` for position. Works with all utilities and variants. Requires JIT mode (default in v3+)."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Arbitrary Values",
+            "description": "Using custom values",
+            "code": "<!-- Arbitrary width -->\n  <div class=\"w-[500px]\">500px width</div>\n  <div class=\"w-[calc(100%-2rem)]\">Calc width</div>\n  \n  <!-- Arbitrary color -->\n  <div class=\"bg-[#1da1f2]\">Twitter blue</div>\n  <div class=\"text-[rgb(255,0,0)]\">Red text</div>\n  \n  <!-- Arbitrary spacing -->\n  <div class=\"p-[17px]\">17px padding</div>\n  <div class=\"m-[calc(2rem+10px)]\">Calc margin</div>\n  \n  <!-- Arbitrary font size -->\n  <p class=\"text-[14px]\">14px text</p>\n  <p class=\"text-[clamp(1rem,2vw,2rem)]\">Clamp size</p>\n  \n  <!-- Arbitrary position -->\n  <div class=\"top-[117px] left-[50%]\">Custom position</div>\n  \n  <!-- With variants -->\n  <div class=\"hover:bg-[#custom-color]\">Hover arbitrary</div>\n  <div class=\"md:w-[600px]\">Responsive arbitrary</div>\n  \n  <!-- Complex values -->\n  <div class=\"grid-cols-[repeat(auto-fit,minmax(200px,1fr))]\">\n    Complex grid\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "50",
+        "number": 50,
+        "title": "Custom Plugins",
+        "description": "Extending Tailwind",
+        "theory": {
+          "what": "Tailwind plugins extend functionality by adding new utilities, components, or variants. Can be official or custom.",
+          "why": "Plugins add functionality not in core Tailwind. They enable reusable patterns and extend the framework.",
+          "how": "Install plugins via npm. Add to `plugins` array in config. Create custom plugins using plugin() function.",
+          "keyPoints": [
+            "Install: npm install @tailwindcss/forms",
+            "Add to plugins array",
+            "Official plugins: forms, typography, aspect-ratio",
+            "Custom plugins: plugin() function",
+            "Extend utilities and variants"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use Tailwind plugins?",
+              "answer": "Install via npm: `npm install @tailwindcss/forms`. Add to `plugins: []` in config. Official plugins include forms, typography, aspect-ratio, line-clamp. Create custom plugins using `plugin(function({ addUtilities }) { ... })` to add new utilities."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Custom Plugins",
+            "description": "Extending Tailwind",
+            "code": "// Install plugin\n  npm install @tailwindcss/forms\n  \n  // tailwind.config.js\n  module.exports = {\n    plugins: [\n      require('@tailwindcss/forms'),\n      require('@tailwindcss/typography'),\n      require('@tailwindcss/aspect-ratio'),\n    ],\n  }\n  \n  // Custom plugin example\n  const plugin = require('tailwindcss/plugin')\n  \n  module.exports = {\n    plugins: [\n      plugin(function({ addUtilities }) {\n        addUtilities({\n          '.scrollbar-hide': {\n            '-ms-overflow-style': 'none',\n            'scrollbar-width': 'none',\n            '&::-webkit-scrollbar': {\n              display: 'none',\n            },\n          },\n        })\n      }),\n    ],\n  }\n  \n  // Usage\n  <div class=\"scrollbar-hide overflow-auto\">\n    Hidden scrollbar\n  </div>"
+          }
+        ]
+      },
+      {
+        "id": "51",
+        "number": 51,
+        "title": "Component Extraction",
+        "description": "Reusable components",
+        "theory": {
+          "what": "Component extraction creates reusable component classes using @apply directive. Combines multiple utilities into one class.",
+          "why": "Component extraction reduces repetition and creates reusable patterns. Useful for frequently used combinations.",
+          "how": "Use @apply in CSS file to combine utilities. Create component classes. Use in HTML like regular classes.",
+          "keyPoints": [
+            "@apply: combine utilities",
+            "Create in CSS file",
+            "Reusable component classes",
+            "Can use in @layer components",
+            "Use like regular classes"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you extract components?",
+              "answer": "Use @apply in CSS: .btn { @apply px-4 py-2 bg-blue-500 text-white rounded; }. Use in HTML: <button class=\"btn\">. Can use in @layer components for better organization. Useful for frequently repeated patterns."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Component Extraction",
+            "description": "Reusable components",
+            "code": "/* styles.css */\n  @layer components {\n    .btn {\n      @apply px-4 py-2 rounded font-semibold transition-colors;\n    }\n    \n    .btn-primary {\n      @apply bg-blue-500 text-white hover:bg-blue-600;\n    }\n    \n    .btn-secondary {\n      @apply bg-gray-200 text-gray-800 hover:bg-gray-300;\n    }\n    \n    .card {\n      @apply bg-white rounded-lg shadow-md p-6;\n    }\n    \n    .input {\n      @apply border border-gray-300 rounded px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none;\n    }\n  }\n  \n  <!-- Usage -->\n  <button class=\"btn btn-primary\">Primary</button>\n  <button class=\"btn btn-secondary\">Secondary</button>\n  \n  <div class=\"card\">\n    Card content\n  </div>\n  \n  <input class=\"input\" type=\"text\">"
+          }
+        ]
+      },
+      {
+        "id": "52",
+        "number": 52,
+        "title": "Directives",
+        "description": "Organizing CSS",
+        "theory": {
+          "what": "Tailwind directives (@tailwind, @apply, @layer) control how CSS is generated and organized.",
+          "why": "Directives organize CSS, control generation, and enable component extraction. Essential for proper setup.",
+          "how": "Use @tailwind base/components/utilities in CSS. Use @apply in components. Use @layer for organization.",
+          "keyPoints": [
+            "@tailwind base: base styles",
+            "@tailwind components: component layer",
+            "@tailwind utilities: utility layer",
+            "@apply: apply utilities",
+            "@layer: organize CSS"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Tailwind directives?",
+              "answer": "Directives control CSS generation: `@tailwind base` (base styles), `@tailwind components` (component layer), `@tailwind utilities` (utility classes). `@apply` applies utilities in custom CSS. `@layer` organizes CSS into layers for proper cascade order."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Directives",
+            "description": "Organizing CSS",
+            "code": "/* styles.css */\n  @tailwind base;\n  @tailwind components;\n  @tailwind utilities;\n  \n  /* Usage */\n  <div class=\"bg-blue-500 text-white p-4 rounded-lg\">\n    Tailwind directive example"
+          }
+        ]
+      },
+      {
+        "id": "53",
+        "number": 53,
+        "title": "Performance Tips",
+        "description": "Keeping Tailwind fast and small",
+        "priority": "🔥",
+        "theory": {
+          "what": "Performance optimization in Tailwind focuses on keeping CSS small, builds fast, and UI responsive.",
+          "why": "Large CSS files slow down websites. Good Tailwind usage ensures tiny CSS bundles and fast rendering.",
+          "how": "Use content scanning, avoid dynamic class strings, use JIT properly, avoid huge safelists, prefer utility composition.",
+          "keyPoints": [
+            "Always configure content paths",
+            "Avoid dynamic class name generation",
+            "Use JIT mode (default in v3+)",
+            "Do not overuse @apply",
+            "Avoid massive safelists"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you optimize Tailwind performance?",
+              "answer": "Configure content paths properly, avoid dynamic class strings, rely on JIT mode, don't use large safelists, keep utilities in HTML, and avoid generating unnecessary CSS via @apply or plugins."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "tailwind.config content + JIT",
+            "code": "// tailwind.config.ts\nexport default {\n  content: [\n    \"./index.html\",\n    \"./src/**/*.{js,ts,jsx,tsx}\",\n  ],\n  theme: { extend: {} },\n  plugins: [],\n};\n\n// ✅ Static classes: className=\"md:flex gap-4\"\n// ❌ Avoid: className={`text-${color}-500`}  // breaks purge"
+          }
+        ]
+      },
+      {
+        "id": "54",
+        "number": 54,
+        "title": "Best Practices",
+        "description": "How to write clean Tailwind code",
+        "priority": "🔥",
+        "theory": {
+          "what": "Best practices define how to structure Tailwind projects for scalability, maintainability, and team usage.",
+          "why": "Without conventions, Tailwind projects can become messy and inconsistent.",
+          "how": "Follow composition-first, extract only real components, use design tokens, avoid premature abstraction.",
+          "keyPoints": [
+            "Compose in HTML first",
+            "Extract only repeated patterns",
+            "Use config for design tokens",
+            "Avoid premature @apply",
+            "Keep class order logical"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Tailwind best practices?",
+              "answer": "Compose utilities in HTML first, extract only truly reusable components, use config for colors/spacing/fonts, avoid overusing @apply, keep class order logical, and rely on JIT and content scanning."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Best Practices",
+            "description": "How to write clean Tailwind code",
+            "code": "// ✅ Good: compose directly\n<button class=\"px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600\">\n\n// ✅ Extract only when reused\n.btn {\n  @apply px-4 py-2 rounded font-semibold;\n}\n\n// ❌ Bad: everything abstracted too early\n.card-wrapper-primary-container-style { ... }\n\n// ✅ Use config for tokens\ntheme: {\n  extend: {\n    colors: {\n      brand: \"#0ea5e9\"\n    }\n  }\n}\n\n// ✅ Logical class grouping\n<div class=\"\n  flex items-center justify-between\n  p-4\n  bg-white rounded-lg shadow-md\n\">"
+          }
+        ]
+      }
+    ]
+  }
+]

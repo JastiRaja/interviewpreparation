@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const authTrack: FullStackTrack = {
   layoutTitle: "Authentication & authorization",
   layoutSubtitle: "Identity, JWT, refresh rotation, OAuth2/OIDC, RBAC/ABAC, and API security",
   accent: "violet",
   defaultSectionId: "identity",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "identity",
       title: "Identity & tokens",
@@ -358,5 +359,5 @@ export function verifyWebhookSignature(
         },
       ],
     },
-  ],
+  ], "auth"),
 };

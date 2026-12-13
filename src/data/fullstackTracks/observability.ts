@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const observabilityTrack: FullStackTrack = {
   layoutTitle: "Observability & SRE",
   layoutSubtitle: "OpenTelemetry tracing, Prometheus metrics, structured logging, and SLOs",
   accent: "emerald",
   defaultSectionId: "pillars",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "pillars",
       title: "Telemetry & tracing",
@@ -223,5 +224,5 @@ Availability Level | Allowed Downtime / Month | Allowed Downtime / Year
         },
       ],
     },
-  ],
+  ], "observability"),
 };

@@ -1,0 +1,2211 @@
+[
+  {
+    "id": "fundamentals",
+    "title": "Type System",
+    "icon": "🔰",
+    "heroTitle": "🔰 Type System Fundamentals",
+    "heroSubtitle": "Core TypeScript type system concepts",
+    "heroGradient": "from-blue-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "1",
+        "number": 1,
+        "title": "Static Typing",
+        "description": "TypeScript checks types at compile-time",
+        "priority": "🔥",
+        "theory": {
+          "what": "Static typing means types are checked at compile-time, before your code runs. TypeScript analyzes your code and catches type errors during development, not at runtime.",
+          "why": "Static typing catches errors early, provides better IDE support with autocomplete and refactoring, serves as documentation, and improves code quality. It prevents many runtime errors that would occur in JavaScript.",
+          "how": "TypeScript's compiler (tsc) analyzes your code and type annotations. It builds a type graph and checks for type mismatches. If types don't match, compilation fails with clear error messages.",
+          "keyPoints": [
+            "Types checked at compile-time, not runtime",
+            "Catches errors before code runs",
+            "Provides better IDE support",
+            "TypeScript compiles to JavaScript (types are erased)",
+            "Static typing is optional - you can use any when needed"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is static typing and how does it differ from dynamic typing?",
+              "answer": "Static typing checks types at compile-time before code runs. Dynamic typing (JavaScript) checks types at runtime. TypeScript provides static typing - it analyzes your code during compilation and catches type errors early, while JavaScript only discovers type issues when the code executes."
+            },
+            {
+              "question": "Why use static typing?",
+              "answer": "Static typing catches errors early, provides better IDE support (autocomplete, refactoring), serves as documentation, improves code quality, and prevents many runtime errors. It makes code more maintainable and easier to work with in large codebases."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Static Typing Example",
+            "description": "TypeScript checks types at compile-time",
+            "code": "// TypeScript catches this error at compile-time\nfunction add(a: number, b: number): number {\n  return a + b;\n}\n\nadd(5, 10); // ✅ OK\nadd(\"5\", 10); // ❌ Error: Argument of type 'string' is not assignable to parameter of type 'number'\n\n// In JavaScript, this would only fail at runtime\nfunction addJS(a, b) {\n  return a + b;\n}\naddJS(\"5\", 10); // Returns \"510\" (string concatenation) - runtime bug!"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "number": 2,
+        "title": "Type Annotations",
+        "description": "Explicitly specify types",
+        "priority": "🔥",
+        "theory": {
+          "what": "Type annotations explicitly specify the type of a variable, parameter, or return value. They tell TypeScript what type a value should be.",
+          "why": "Type annotations make your code explicit and self-documenting. They help TypeScript catch errors and provide better IDE support. While TypeScript can infer types, annotations are useful for clarity and when inference isn't possible.",
+          "how": "Type annotations use the colon syntax: `variable: Type`. You can annotate variables, function parameters, return types, and object properties.",
+          "keyPoints": [
+            "Syntax: variable: Type",
+            "Makes code explicit and self-documenting",
+            "Helps catch errors early",
+            "Not always needed - TypeScript can infer types",
+            "Required for function parameters and return types in strict mode"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are type annotations?",
+              "answer": "Type annotations explicitly specify the type of a variable, parameter, or return value using the colon syntax (variable: Type). They make code explicit, help TypeScript catch errors, and provide better IDE support. While TypeScript can often infer types, annotations are useful for clarity."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Annotations",
+            "description": "Explicitly specify types",
+            "code": "// Variable annotations\nlet name: string = \"John\";\nlet age: number = 30;\nlet isActive: boolean = true;\n\n// Function parameter and return annotations\nfunction greet(name: string): string {\n  return \\`Hello, \\${name}!\\`;\n}\n\n// Array annotations\nlet numbers: number[] = [1, 2, 3];\nlet names: Array<string> = [\"John\", \"Jane\"];\n\n// Object annotations\nlet person: { name: string; age: number } = {\n  name: \"John\",\n  age: 30\n};\n\n// Type annotations are optional when TypeScript can infer\nlet inferred = \"Hello\"; // Type: string (inferred)"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "number": 3,
+        "title": "Type Inference",
+        "description": "TypeScript automatically infers types",
+        "priority": "🔥",
+        "theory": {
+          "what": "Type inference is TypeScript's ability to automatically determine the type of a variable based on its value or usage, without explicit type annotations.",
+          "why": "Type inference reduces boilerplate code while maintaining type safety. It makes TypeScript feel less verbose while still catching type errors. It's especially useful for complex types that would be tedious to write manually.",
+          "how": "TypeScript uses contextual information to infer types. It looks at the value assigned, how the variable is used, and the context (like function return types). Inference happens during type checking.",
+          "keyPoints": [
+            "TypeScript automatically infers types when possible",
+            "Reduces boilerplate code",
+            "Still maintains type safety",
+            "Inference works for variables, function returns, and more",
+            "You can still add explicit annotations for clarity"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is type inference?",
+              "answer": "Type inference is TypeScript's ability to automatically determine the type of a variable based on its value or usage, without explicit type annotations. It reduces boilerplate while maintaining type safety. TypeScript infers types from assigned values, function returns, and usage context."
+            },
+            {
+              "question": "When should you use explicit type annotations vs inference?",
+              "answer": "Use explicit annotations for function parameters and return types (required in strict mode), public APIs, complex types, or when you want to be explicit. Use inference for simple variables, local variables, or when the type is obvious from context."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Inference",
+            "description": "TypeScript automatically infers types",
+            "code": "// TypeScript infers the type from the value\nlet message = \"Hello\"; // Type: string (inferred)\nlet count = 42; // Type: number (inferred)\nlet isDone = true; // Type: boolean (inferred)\n\n// Inference from function returns\nfunction getMessage() {\n  return \"Hello\"; // Return type inferred as string\n}\n\n// Inference from array literals\nlet numbers = [1, 2, 3]; // Type: number[] (inferred)\n\n// Inference from object literals\nlet user = {\n  name: \"John\",\n  age: 30\n}; // Type: { name: string; age: number } (inferred)\n\n// Inference from usage context\nfunction processNumber(num: number) {\n  return num * 2;\n}\nlet value = 10; // Type: number (inferred)\nprocessNumber(value); // TypeScript knows value is number"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "number": 4,
+        "title": "Type Compatibility (Structural Typing)",
+        "description": "Types are compatible if structures match",
+        "theory": {
+          "what": "TypeScript uses structural typing (duck typing) - if two types have the same structure, they're compatible, even if they have different names. This is different from nominal typing where types must have the same name.",
+          "why": "Structural typing is more flexible and aligns with JavaScript's dynamic nature. It allows objects to be used interchangeably if they have compatible shapes, making TypeScript more practical for JavaScript interop.",
+          "how": "TypeScript checks if the structure (properties and methods) of types match. If type A has all properties of type B (and possibly more), A is assignable to B. This is called structural subtyping.",
+          "keyPoints": [
+            "TypeScript uses structural typing, not nominal typing",
+            "If structures match, types are compatible",
+            "More flexible than nominal typing",
+            "Allows JavaScript-like flexibility with type safety",
+            "Enables duck typing: 'if it walks like a duck, it's a duck'"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is structural typing?",
+              "answer": "Structural typing (duck typing) means types are compatible if they have the same structure, regardless of their names. If type A has all properties of type B, A is assignable to B. This is different from nominal typing where types must have the same name to be compatible."
+            },
+            {
+              "question": "How does TypeScript's type compatibility work?",
+              "answer": "TypeScript uses structural subtyping. If an object has all the required properties of a type (and possibly more), it's compatible with that type. This makes TypeScript flexible and practical for JavaScript interop, as it doesn't require exact type names to match."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Structural Typing",
+            "description": "Types are compatible if structures match",
+            "code": "// Two different type names, but compatible structures\ninterface Point {\n  x: number;\n  y: number;\n}\n\ninterface Coordinate {\n  x: number;\n  y: number;\n}\n\n// These are compatible because structures match\nlet point: Point = { x: 1, y: 2 };\nlet coord: Coordinate = point; // ✅ OK - structures match\n\n// Extra properties are allowed\ninterface Point3D {\n  x: number;\n  y: number;\n  z: number;\n}\n\nlet point3d: Point3D = { x: 1, y: 2, z: 3 };\nlet point2d: Point = point3d; // ✅ OK - Point3D has all Point properties\n\n// Missing properties cause errors\nlet incomplete: Point = { x: 1 }; // ❌ Error: Property 'y' is missing"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "number": 5,
+        "title": "Any vs Unknown",
+        "description": "Understanding the difference",
+        "priority": "🔥",
+        "theory": {
+          "what": "`any` disables type checking completely - you can do anything with it. `unknown` is type-safe - you must check the type before using it. `unknown` is the type-safe top type.",
+          "why": "`any` defeats the purpose of TypeScript and should be avoided. `unknown` provides type safety while still allowing flexibility. Use `unknown` when you don't know the type but want type safety.",
+          "how": "With `any`, TypeScript skips all type checking. With `unknown`, TypeScript requires you to narrow the type (using type guards) before you can use it. This prevents runtime errors.",
+          "keyPoints": [
+            "any: disables all type checking (avoid!)",
+            "unknown: type-safe top type (prefer!)",
+            "unknown requires type narrowing before use",
+            "Use unknown for values from external sources",
+            "any should only be used as a last resort"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between any and unknown?",
+              "answer": "`any` disables all type checking - you can do anything with it, which defeats TypeScript's purpose. `unknown` is type-safe - you must check/narrow the type before using it. `unknown` is the type-safe top type and should be preferred over `any`."
+            },
+            {
+              "question": "When should you use unknown?",
+              "answer": "Use `unknown` when you receive data from external sources (APIs, user input, JSON.parse) and don't know the type. It forces you to validate and narrow the type before use, preventing runtime errors. It's much safer than `any`."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Any vs Unknown",
+            "description": "Understanding the difference",
+            "code": "// any: disables type checking (DANGEROUS!)\nlet value: any = \"hello\";\nvalue.foo.bar.baz; // ✅ No error (but will crash at runtime!)\nvalue(); // ✅ No error (but will crash!)\nvalue = 42; // ✅ No error\n\n// unknown: type-safe top type\nlet value2: unknown = \"hello\";\nvalue2.foo; // ❌ Error: Object is of type 'unknown'\nvalue2(); // ❌ Error: Cannot invoke an object\n\n// Must narrow the type first\nif (typeof value2 === \"string\") {\n  console.log(value2.toUpperCase()); // ✅ OK - narrowed to string\n}\n\n// Use unknown for external data\nfunction parseJSON(json: string): unknown {\n  return JSON.parse(json);\n}\n\nlet data = parseJSON('{\"name\": \"John\"}');\n// data.name; // ❌ Error - must check type first\nif (typeof data === \"object\" && data !== null && \"name\" in data) {\n  console.log(data.name); // ✅ OK after type guard\n}"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "number": 6,
+        "title": "Void vs Never",
+        "description": "Understanding return types",
+        "theory": {
+          "what": "`void` represents the absence of a value (functions that don't return anything). `never` represents values that never occur (functions that never return, or impossible types).",
+          "why": "`void` is for functions that complete but return nothing. `never` is for functions that never complete (throw errors, infinite loops) or for impossible type combinations. They help express different kinds of 'no return' scenarios.",
+          "how": "`void` is the return type of functions that don't return a value. `never` is used for functions that never return (always throw) or for type narrowing that results in impossible types.",
+          "keyPoints": [
+            "void: function returns nothing (completes normally)",
+            "never: function never returns (throws, infinite loop)",
+            "never: also used for impossible type combinations",
+            "never is the bottom type (nothing is assignable to never)",
+            "void is assignable to any, never is not"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between void and never?",
+              "answer": "`void` represents functions that complete but return nothing. `never` represents functions that never return (always throw errors, infinite loops) or impossible type combinations. `never` is the bottom type - nothing is assignable to it."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Void vs Never",
+            "description": "Understanding return types",
+            "code": "// void: function returns nothing\nfunction logMessage(message: string): void {\n  console.log(message);\n  // No return statement\n}\n\n// never: function never returns\nfunction throwError(message: string): never {\n  throw new Error(message);\n  // Code after this is unreachable\n}\n\nfunction infiniteLoop(): never {\n  while (true) {\n    // Never exits\n  }\n}\n\n// never for impossible types\ntype Impossible = string & number; // Type: never (impossible)\n\nfunction assertNever(value: never): never {\n  throw new Error(\"Unexpected value: \" + value);\n}\n\n// Exhaustive checking\ntype Status = \"pending\" | \"approved\" | \"rejected\";\nfunction handleStatus(status: Status) {\n  switch (status) {\n    case \"pending\": return \"Wait\";\n    case \"approved\": return \"OK\";\n    case \"rejected\": return \"No\";\n    default:\n      assertNever(status); // Ensures all cases handled\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "number": 7,
+        "title": "Literal Types",
+        "description": "Exact value types",
+        "theory": {
+          "what": "Literal types are types that represent exact values, not just types. They're created from string, number, or boolean literals.",
+          "why": "Literal types allow you to specify exact values, enabling precise type checking. They're useful for creating discriminated unions, configuration objects, and ensuring only specific values are allowed.",
+          "how": "TypeScript infers literal types from const declarations. You can also explicitly create literal types. They're often combined with union types to create specific value sets.",
+          "keyPoints": [
+            "Literal types represent exact values",
+            "Created from string, number, or boolean literals",
+            "const declarations create literal types",
+            "Often combined with union types",
+            "Useful for discriminated unions and configuration"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are literal types?",
+              "answer": "Literal types represent exact values, not just types. For example, the literal type 'hello' can only be the string 'hello', not any string. They're created from const declarations or explicitly, and are often combined with union types to create specific value sets."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Literal Types",
+            "description": "Exact value types",
+            "code": "// String literal types\nlet direction: \"up\" | \"down\" | \"left\" | \"right\" = \"up\";\n// direction = \"diagonal\"; // ❌ Error: not assignable\n\n// Number literal types\nlet diceRoll: 1 | 2 | 3 | 4 | 5 | 6 = 4;\n\n// Boolean literal types\nlet isTrue: true = true; // Can only be true\n\n// const creates literal types\nconst name = \"John\"; // Type: \"John\" (not string)\nconst age = 30; // Type: 30 (not number)\n\n// Combining with union types\ntype Status = \"pending\" | \"approved\" | \"rejected\";\nlet currentStatus: Status = \"pending\";\n\n// Literal types in objects\ninterface Config {\n  theme: \"light\" | \"dark\";\n  language: \"en\" | \"es\" | \"fr\";\n}\n\nlet config: Config = {\n  theme: \"dark\",\n  language: \"en\"\n};"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "number": 8,
+        "title": "Type Compatibility",
+        "description": "When types are compatible",
+        "theory": {
+          "what": "Type compatibility determines when one type can be used in place of another. TypeScript uses structural typing - types are compatible if their structures match.",
+          "why": "Understanding type compatibility is crucial for working with TypeScript. It explains why some assignments work and others don't, and helps you design better type systems.",
+          "how": "TypeScript checks if the source type has all required properties of the target type. If it does (and possibly has more), it's assignable. Function types are compatible if parameters are contravariant and return types are covariant.",
+          "keyPoints": [
+            "Structural typing: structures must match",
+            "Source type must have all target type properties",
+            "Extra properties are allowed (width subtyping)",
+            "Function parameters are contravariant",
+            "Return types are covariant"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does TypeScript determine type compatibility?",
+              "answer": "TypeScript uses structural typing. A type A is assignable to type B if A has all the required properties of B (and possibly more). For functions, parameters are checked contravariantly (more specific is assignable to less specific) and return types covariantly (less specific is assignable to more specific)."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Compatibility",
+            "description": "When types are compatible",
+            "code": "// Structural compatibility\ninterface Animal {\n  name: string;\n}\n\ninterface Dog extends Animal {\n  breed: string;\n}\n\nlet animal: Animal = { name: \"Generic\" };\nlet dog: Dog = { name: \"Buddy\", breed: \"Labrador\" };\n\nanimal = dog; // ✅ OK - Dog has all Animal properties\n// dog = animal; // ❌ Error - Animal missing 'breed'\n\n// Function compatibility\ntype Handler = (x: number) => void;\nlet handler1: Handler = (x: number) => { };\nlet handler2: Handler = (x: number | string) => { }; // ✅ OK - more specific param\nlet handler3: Handler = (x: string) => { }; // ❌ Error - incompatible param type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "custom",
+    "title": "Custom Types",
+    "icon": "🧱",
+    "heroTitle": "🧱 Custom Type Definitions",
+    "heroSubtitle": "Creating your own types",
+    "heroGradient": "from-green-500 to-teal-500",
+    "concepts": [
+      {
+        "id": "9",
+        "number": 9,
+        "title": "Type Aliases",
+        "description": "Create custom type names",
+        "priority": "🔥",
+        "theory": {
+          "what": "Type aliases create a new name for a type. They're similar to interfaces but can represent any type, not just object shapes.",
+          "why": "Type aliases make code more readable by giving meaningful names to complex types. They're reusable and help avoid repetition. They can represent unions, intersections, primitives, and more.",
+          "how": "Use the `type` keyword followed by a name and the type definition. Type aliases are computed once and can't be extended or merged like interfaces.",
+          "keyPoints": [
+            "Created with `type` keyword",
+            "Can represent any type (not just objects)",
+            "Useful for unions, intersections, primitives",
+            "Cannot be extended or merged",
+            "Computed once at declaration time"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are type aliases?",
+              "answer": "Type aliases create a new name for a type using the `type` keyword. They can represent any type (unions, intersections, primitives, objects) and make code more readable. Unlike interfaces, they can't be extended or merged."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Aliases",
+            "description": "Create custom type names",
+            "code": "// Simple type alias\ntype ID = number | string;\ntype Status = \"pending\" | \"approved\" | \"rejected\";\n\n// Object type alias\ntype User = {\n  id: ID;\n  name: string;\n  status: Status;\n};\n\n// Function type alias\ntype Handler = (event: MouseEvent) => void;\n\n// Complex type alias\ntype Result<T> = {\n  success: boolean;\n  data?: T;\n  error?: string;\n};\n\n// Usage\nlet userId: ID = \"123\";\nlet user: User = { id: 1, name: \"John\", status: \"pending\" };\nlet result: Result<User> = { success: true, data: user };"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "number": 10,
+        "title": "Interfaces",
+        "description": "Define object shapes",
+        "priority": "🔥",
+        "theory": {
+          "what": "Interfaces define the shape of objects. They describe what properties an object should have and their types.",
+          "why": "Interfaces provide a way to define contracts for objects. They're essential for type-checking object shapes, especially in React for props. They can be extended and merged, making them flexible.",
+          "how": "Use the `interface` keyword followed by a name and object shape. Interfaces can extend other interfaces, be implemented by classes, and can be merged (declaration merging).",
+          "keyPoints": [
+            "Created with `interface` keyword",
+            "Define object shapes",
+            "Can be extended and merged",
+            "Can be implemented by classes",
+            "Open-ended (can be augmented)"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are interfaces?",
+              "answer": "Interfaces define the shape of objects in TypeScript. They describe what properties an object should have and their types. Interfaces can be extended, merged (declaration merging), and implemented by classes. They're essential for type-checking object structures."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Interfaces",
+            "description": "Define object shapes",
+            "code": "// Basic interface\ninterface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\n// Extending interfaces\ninterface Admin extends User {\n  permissions: string[];\n}\n\n// Implementing in class\nclass UserService implements User {\n  id: number;\n  name: string;\n  email: string;\n  constructor(id: number, name: string, email: string) {\n    this.id = id;\n    this.name = name;\n    this.email = email;\n  }\n}\n\n// Declaration merging\ninterface Config {\n  apiUrl: string;\n}\ninterface Config {\n  timeout: number;\n}\n// Result: { apiUrl: string; timeout: number }"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "number": 11,
+        "title": "Interface vs Type",
+        "description": "When to use which",
+        "priority": "🔥",
+        "theory": {
+          "what": "Interfaces and type aliases are similar but have key differences. Interfaces are for object shapes and can be extended/merged. Type aliases can represent any type and are computed once.",
+          "why": "Understanding when to use interfaces vs types is important. Interfaces are better for object shapes that might be extended. Types are better for unions, intersections, and computed types.",
+          "how": "Use interfaces for object shapes that might be extended or merged. Use types for unions, intersections, primitives, or when you need computed types. In practice, they're often interchangeable for object shapes.",
+          "keyPoints": [
+            "Interfaces: object shapes, can extend/merge",
+            "Types: any type, computed once, can't extend",
+            "Interfaces: better for public APIs",
+            "Types: better for unions/intersections",
+            "For object shapes, often interchangeable"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between interface and type?",
+              "answer": "Interfaces are for object shapes and can be extended/merged (declaration merging). Types can represent any type (unions, intersections, primitives) and are computed once. For object shapes, they're often interchangeable, but interfaces are better when you need extension or merging."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Interface vs Type",
+            "description": "When to use which",
+            "code": "// Interface - for object shapes\ninterface User {\n  name: string;\n}\ninterface Admin extends User {\n  role: string;\n}\n\n// Type - for unions, intersections, etc.\ntype ID = string | number;\ntype Status = \"pending\" | \"approved\";\n\n// Interface can be merged\ninterface Config {\n  apiUrl: string;\n}\ninterface Config {\n  timeout: number;\n} // Merged into one\n\n// Type cannot be merged\ntype Config2 = { apiUrl: string };\n// type Config2 = { timeout: number }; // ❌ Error: Duplicate identifier\n\n// Type for computed types\ntype Keys = keyof User; // \"name\"\ntype UserName = User[\"name\"]; // string\n\n// Interface for extending\ninterface ExtendedUser extends User {\n  age: number;\n}"
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "number": 12,
+        "title": "Readonly Properties",
+        "description": "Immutable properties",
+        "theory": {
+          "what": "Readonly properties cannot be modified after the object is created. They provide immutability for specific properties.",
+          "why": "Readonly properties prevent accidental mutations, making code safer. They're useful for configuration objects, constants, and ensuring data integrity.",
+          "how": "Use the `readonly` modifier before a property name. Readonly properties can be set during object creation but cannot be reassigned afterward.",
+          "keyPoints": [
+            "Use `readonly` modifier",
+            "Can be set during creation",
+            "Cannot be reassigned after creation",
+            "Provides immutability",
+            "Useful for config objects"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are readonly properties?",
+              "answer": "Readonly properties cannot be modified after the object is created. They can be set during initialization but cannot be reassigned. They provide immutability and prevent accidental mutations, making code safer."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Readonly Properties",
+            "description": "Immutable properties",
+            "code": "interface Config {\n  readonly apiUrl: string;\n  readonly timeout: number;\n  retries: number; // Not readonly\n}\n\nconst config: Config = {\n  apiUrl: \"https://api.example.com\",\n  timeout: 5000,\n  retries: 3\n};\n\n// config.apiUrl = \"new-url\"; // ❌ Error: Cannot assign to 'apiUrl'\nconfig.retries = 5; // ✅ OK\n\n// Readonly modifier\ntype Point = {\n  readonly x: number;\n  readonly y: number;\n};\n\nlet point: Point = { x: 1, y: 2 };\n// point.x = 3; // ❌ Error: Cannot assign to 'x'"
+          }
+        ]
+      },
+      {
+        "id": "13",
+        "number": 13,
+        "title": "Optional Properties (?)",
+        "description": "Properties that may not exist",
+        "priority": "🔥",
+        "theory": {
+          "what": "Optional properties may or may not exist on an object. They're marked with a `?` after the property name.",
+          "why": "Optional properties make interfaces flexible, allowing objects to omit certain properties. They're essential for partial data, optional configuration, and gradual typing.",
+          "how": "Add a `?` after the property name. Optional properties have type `T | undefined`. You can check for their existence before using them.",
+          "keyPoints": [
+            "Mark with `?` after property name",
+            "Type is `T | undefined`",
+            "Can be omitted when creating objects",
+            "Must check existence before use",
+            "Essential for flexible APIs"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are optional properties?",
+              "answer": "Optional properties may or may not exist on an object, marked with `?` after the property name. Their type is `T | undefined`. They make interfaces flexible, allowing objects to omit certain properties. You should check for their existence before using them."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Optional Properties",
+            "description": "Properties that may not exist",
+            "code": "interface User {\n  id: number;\n  name: string;\n  email?: string; // Optional\n  age?: number;   // Optional\n}\n\n// All valid:\nconst user1: User = { id: 1, name: \"John\" };\nconst user2: User = { id: 2, name: \"Jane\", email: \"jane@example.com\" };\nconst user3: User = { id: 3, name: \"Bob\", email: \"bob@example.com\", age: 30 };\n\n// Using optional properties\nfunction getUserEmail(user: User): string {\n  // Must check if email exists\n  if (user.email) {\n    return user.email;\n  }\n  return \"No email\";\n}\n\n// Optional chaining\nconst email = user.email?.toUpperCase(); // Safe access"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "composition",
+    "title": "Type Composition",
+    "icon": "🧠",
+    "heroTitle": "🧠 Advanced Type Composition",
+    "heroSubtitle": "Combining types in powerful ways",
+    "heroGradient": "from-purple-500 to-pink-500",
+    "concepts": [
+      {
+        "id": "14",
+        "number": 14,
+        "title": "Union Types (|)",
+        "description": "Values that can be multiple types",
+        "priority": "🔥",
+        "theory": {
+          "what": "Union types represent a value that can be one of several types. They're created using the pipe operator (|).",
+          "why": "Union types provide flexibility by allowing values to be one of multiple types. They're essential for handling different data shapes, optional values, and creating type-safe APIs.",
+          "how": "Use the `|` operator between types. A union type `A | B` means the value can be type A or type B. TypeScript will only allow operations that work on all types in the union.",
+          "keyPoints": [
+            "Created with `|` operator",
+            "Value can be any of the unioned types",
+            "TypeScript narrows based on usage",
+            "Common for optional values and variants",
+            "Must handle all cases in union"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are union types?",
+              "answer": "Union types represent a value that can be one of several types, created with the `|` operator. For example, `string | number` means the value can be a string or a number. TypeScript will only allow operations that work on all types in the union."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Union Types",
+            "description": "Values that can be multiple types",
+            "code": "// Basic union\ntype ID = string | number;\nlet userId: ID = \"123\";\nuserId = 456; // Also valid\n\n// Union with literals\ntype Status = \"pending\" | \"approved\" | \"rejected\";\nlet status: Status = \"pending\";\n\n// Union with different object shapes\ntype Result = \n  | { success: true; data: string }\n  | { success: false; error: string };\n\nfunction handleResult(result: Result) {\n  if (result.success) {\n    console.log(result.data); // TypeScript knows data exists\n  } else {\n    console.log(result.error); // TypeScript knows error exists\n  }\n}\n\n// Union with null/undefined\ntype MaybeString = string | null | undefined;"
+          }
+        ]
+      },
+      {
+        "id": "15",
+        "number": 15,
+        "title": "Intersection Types (&)",
+        "description": "Combining multiple types",
+        "priority": "🔥",
+        "theory": {
+          "what": "Intersection types combine multiple types into one. A value of an intersection type must satisfy all the types in the intersection.",
+          "why": "Intersection types allow you to combine types, creating new types that have all properties from the combined types. They're useful for mixins, extending types, and combining interfaces.",
+          "how": "Use the `&` operator between types. An intersection type `A & B` means the value must be both type A and type B (have all properties from both).",
+          "keyPoints": [
+            "Created with `&` operator",
+            "Value must satisfy ALL types",
+            "Combines properties from all types",
+            "Useful for mixins and extending",
+            "Opposite of union types"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are intersection types?",
+              "answer": "Intersection types combine multiple types using the `&` operator. A value of type `A & B` must satisfy both A and B (have all properties from both). They're useful for combining types, mixins, and extending functionality."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Intersection Types",
+            "description": "Combining multiple types",
+            "code": "// Basic intersection\ninterface Person {\n  name: string;\n}\ninterface Employee {\n  employeeId: number;\n}\ntype EmployeePerson = Person & Employee;\n\nlet emp: EmployeePerson = {\n  name: \"John\",\n  employeeId: 123\n};\n\n// Intersection with unions\ntype A = { a: string } | { a: number };\ntype B = { b: boolean };\ntype C = A & B; // { a: string | number; b: boolean }\n\n// Mixin pattern\ntype Timestamped = { createdAt: Date };\ntype Named = { name: string };\ntype TimestampedNamed = Timestamped & Named;\n\nlet item: TimestampedNamed = {\n  name: \"Item\",\n  createdAt: new Date()\n};"
+          }
+        ]
+      },
+      {
+        "id": "16",
+        "number": 16,
+        "title": "Discriminated Unions",
+        "description": "Type-safe unions with discriminants",
+        "priority": "🔥",
+        "theory": {
+          "what": "Discriminated unions are union types with a common property (discriminant) that TypeScript can use to narrow the type. They enable exhaustive type checking.",
+          "why": "Discriminated unions provide type-safe handling of different data shapes. The discriminant property allows TypeScript to narrow types automatically, enabling exhaustive checking and preventing bugs.",
+          "how": "Create a union where each member has a common literal property (the discriminant). TypeScript uses this property to narrow the type in switch statements or if conditions.",
+          "keyPoints": [
+            "Union with common literal property",
+            "Discriminant enables type narrowing",
+            "Enables exhaustive checking",
+            "Prevents handling wrong cases",
+            "Common pattern for state machines"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are discriminated unions?",
+              "answer": "Discriminated unions are union types where each member has a common literal property (discriminant). TypeScript uses this property to narrow types automatically. They enable exhaustive type checking and are commonly used for state machines and different data shapes."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Discriminated Unions",
+            "description": "Type-safe unions with discriminants",
+            "code": "// Discriminated union\ntype Result<T> =\n  | { type: \"success\"; data: T }\n  | { type: \"error\"; message: string };\n\nfunction handleResult<T>(result: Result<T>) {\n  switch (result.type) {\n    case \"success\":\n      console.log(result.data); // TypeScript knows data exists\n      break;\n    case \"error\":\n      console.log(result.message); // TypeScript knows message exists\n      break;\n  }\n}\n\n// State machine example\ntype State =\n  | { status: \"idle\" }\n  | { status: \"loading\" }\n  | { status: \"success\"; data: string }\n  | { status: \"error\"; error: Error };\n\nfunction handleState(state: State) {\n  switch (state.status) {\n    case \"idle\":\n      return \"Ready\";\n    case \"loading\":\n      return \"Loading...\";\n    case \"success\":\n      return state.data; // TypeScript knows data exists\n    case \"error\":\n      return state.error.message; // TypeScript knows error exists\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "17",
+        "number": 17,
+        "title": "Index Signatures",
+        "description": "Dynamic property access",
+        "theory": {
+          "what": "Index signatures allow you to define types for properties that aren't explicitly named. They enable dynamic property access with type safety.",
+          "why": "Index signatures are useful for objects with dynamic keys, dictionaries, maps, and when you don't know all property names at compile time. They provide type safety for dynamic access.",
+          "how": "Use `[key: KeyType]: ValueType` syntax. The key type is usually `string` or `number`. You can combine index signatures with explicit properties.",
+          "keyPoints": [
+            "Syntax: [key: KeyType]: ValueType",
+            "Allows dynamic property access",
+            "Key type usually string or number",
+            "Can combine with explicit properties",
+            "Useful for dictionaries and maps"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are index signatures?",
+              "answer": "Index signatures allow you to define types for properties that aren't explicitly named, using `[key: KeyType]: ValueType` syntax. They enable dynamic property access with type safety, useful for dictionaries, maps, and objects with unknown property names."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Index Signatures",
+            "description": "Dynamic property access",
+            "code": "// String index signature\ninterface StringDictionary {\n  [key: string]: string;\n}\n\nlet dict: StringDictionary = {\n  name: \"John\",\n  city: \"NYC\"\n};\ndict[\"age\"] = \"30\"; // ✅ OK\n\n// Number index signature\ninterface NumberArray {\n  [index: number]: string;\n}\n\nlet arr: NumberArray = [\"a\", \"b\", \"c\"];\narr[0]; // ✅ OK\n\n// Combined with explicit properties\ninterface User {\n  name: string; // Explicit\n  [key: string]: string | number; // Index signature\n}\n\nlet user: User = {\n  name: \"John\",\n  age: 30, // Dynamic property\n  city: \"NYC\"\n};"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "number": 18,
+        "title": "Mapped Types",
+        "description": "Transforming types systematically",
+        "theory": {
+          "what": "Mapped types create new types by transforming properties of existing types. They iterate over properties and apply transformations.",
+          "why": "Mapped types enable powerful type transformations without manual repetition. They're used to create utility types, make properties optional/readonly, and transform types systematically.",
+          "how": "Use `{ [K in keyof T]: Transformation }` syntax. TypeScript iterates over each property key and applies the transformation. Common patterns include making properties optional, readonly, or nullable.",
+          "keyPoints": [
+            "Syntax: { [K in keyof T]: Transformation }",
+            "Iterates over property keys",
+            "Applies transformation to each property",
+            "Used in utility types (Partial, Readonly, etc.)",
+            "Enables powerful type transformations"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are mapped types?",
+              "answer": "Mapped types create new types by transforming properties of existing types. They use `{ [K in keyof T]: Transformation }` syntax to iterate over properties and apply transformations. They're used in utility types like Partial and Readonly."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Mapped Types",
+            "description": "Transforming types systematically",
+            "code": "// Make all properties optional\ntype Optional<T> = {\n  [K in keyof T]?: T[K];\n};\n\ninterface User {\n  name: string;\n  age: number;\n}\ntype OptionalUser = Optional<User>; // { name?: string; age?: number }\n\n// Make all properties readonly\ntype Readonly<T> = {\n  readonly [K in keyof T]: T[K];\n};\n\n// Make all properties nullable\ntype Nullable<T> = {\n  [K in keyof T]: T[K] | null;\n};\n\n// Custom transformation\ntype Stringify<T> = {\n  [K in keyof T]: string;\n};\n\ninterface Config {\n  port: number;\n  host: string;\n}\ntype StringConfig = Stringify<Config>; // { port: string; host: string }"
+          }
+        ]
+      },
+      {
+        "id": "19",
+        "number": 19,
+        "title": "Template Literal Types",
+        "description": "String manipulation at type level",
+        "theory": {
+          "what": "Template literal types are types built from string literal types using template literal syntax. They enable string manipulation at the type level.",
+          "why": "Template literal types enable powerful string type manipulation, useful for creating type-safe APIs, route types, CSS property types, and string-based type transformations.",
+          "how": "Use template literal syntax with type parameters. TypeScript can concatenate, transform, and manipulate string literal types, creating new literal types from existing ones.",
+          "keyPoints": [
+            "Built from string literal types",
+            "Use template literal syntax",
+            "Enable string manipulation at type level",
+            "Useful for type-safe APIs and routes",
+            "Can combine with unions and conditionals"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are template literal types?",
+              "answer": "Template literal types are types built from string literal types using template literal syntax. They enable string manipulation at the type level, useful for creating type-safe APIs, route types, and string-based transformations."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Template Literal Types",
+            "description": "String manipulation at type level",
+            "code": "// Basic template literal type\ntype Greeting = \\`Hello, \\${string}!\\`;\nlet greeting: Greeting = \"Hello, World!\";\n\n// With union types\ntype EventName = \"click\" | \"scroll\" | \"mousemove\";\ntype HandlerName = \\`on\\${Capitalize<EventName>}\\`;\n// Result: \"onClick\" | \"onScroll\" | \"onMouseMove\"\n\n// Route types\ntype Route = \"/\" | \"/about\" | \"/contact\";\ntype ApiRoute = \\`/api\\${Route}\\`;\n// Result: \"/api/\" | \"/api/about\" | \"/api/contact\"\n\n// CSS property types\ntype CSSValue = \"px\" | \"em\" | \"rem\";\ntype Width = \\`\\${number}\\${CSSValue}\\`;\nlet width: Width = \"100px\"; // ✅ OK\n// let width2: Width = \"100\"; // ❌ Error"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "generics",
+    "title": "Generics",
+    "icon": "🏗️",
+    "heroTitle": "🏗️ Generic Programming",
+    "heroSubtitle": "Reusable type-safe code",
+    "heroGradient": "from-yellow-500 to-orange-500",
+    "concepts": [
+      {
+        "id": "20",
+        "number": 20,
+        "title": "Generics",
+        "description": "Reusable type-safe code",
+        "priority": "🔥",
+        "theory": {
+          "what": "Generics allow you to create reusable components that work with multiple types. They provide type variables that can be used to create type-safe, reusable code.",
+          "why": "Generics enable code reuse while maintaining type safety. Instead of using `any` or creating multiple versions of the same function, generics let you write one implementation that works with many types.",
+          "how": "Use angle brackets `<T>` to declare type parameters. The type parameter can be used like a type throughout the function or class. When you call it, you specify the actual type.",
+          "keyPoints": [
+            "Declared with angle brackets <T>",
+            "Type parameters act as placeholders",
+            "Maintains type safety",
+            "Enables code reuse",
+            "Common names: T, U, V or descriptive names"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are generics?",
+              "answer": "Generics allow you to create reusable components that work with multiple types. They use type parameters (like `<T>`) as placeholders that get replaced with actual types when used. They enable code reuse while maintaining type safety."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Generics",
+            "description": "Reusable type-safe code",
+            "code": "// Generic function\nfunction identity<T>(arg: T): T {\n  return arg;\n}\n\nlet output1 = identity<string>(\"hello\");\nlet output2 = identity<number>(42);\nlet output3 = identity(\"hello\"); // Type inferred\n\n// Generic interface\ninterface Box<T> {\n  value: T;\n}\n\nlet numberBox: Box<number> = { value: 42 };\nlet stringBox: Box<string> = { value: \"hello\" };\n\n// Generic class\nclass Container<T> {\n  private items: T[] = [];\n  \n  add(item: T) {\n    this.items.push(item);\n  }\n  \n  get(index: number): T {\n    return this.items[index];\n  }\n}\n\nlet numberContainer = new Container<number>();\nnumberContainer.add(1);\nnumberContainer.add(2);"
+          }
+        ]
+      },
+      {
+        "id": "21",
+        "number": 21,
+        "title": "Generic Constraints",
+        "description": "Limiting generic types",
+        "priority": "🔥",
+        "theory": {
+          "what": "Generic constraints limit the types that can be used with a generic. They ensure the type parameter has certain properties or extends certain types.",
+          "why": "Constraints allow you to use properties or methods of the type parameter safely. Without constraints, you can only use properties common to all types. Constraints enable more specific operations.",
+          "how": "Use `extends` keyword to constrain type parameters. `T extends U` means T must be assignable to U. You can then safely use properties from U on values of type T.",
+          "keyPoints": [
+            "Use `extends` keyword",
+            "Limits possible type arguments",
+            "Enables safe property access",
+            "Can constrain to interfaces, types, or unions",
+            "Multiple constraints with intersection"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are generic constraints?",
+              "answer": "Generic constraints limit the types that can be used with a generic using the `extends` keyword. `T extends U` means T must be assignable to U, allowing you to safely use properties from U on values of type T."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Generic Constraints",
+            "description": "Limiting generic types",
+            "code": "// Constraint to interface\ninterface HasLength {\n  length: number;\n}\n\nfunction logLength<T extends HasLength>(arg: T): T {\n  console.log(arg.length); // ✅ OK - T has length\n  return arg;\n}\n\nlogLength(\"hello\"); // ✅ OK - string has length\nlogLength([1, 2, 3]); // ✅ OK - array has length\n// logLength(42); // ❌ Error - number has no length\n\n// Constraint with keyof\nfunction getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nlet user = { name: \"John\", age: 30 };\ngetProperty(user, \"name\"); // ✅ OK\n// getProperty(user, \"email\"); // ❌ Error - not a key\n\n// Multiple constraints\nfunction combine<T extends string, U extends number>(a: T, b: U): string {\n  return a + b.toString();\n}"
+          }
+        ]
+      },
+      {
+        "id": "22",
+        "number": 22,
+        "title": "Default Generic Types",
+        "description": "Default type arguments",
+        "theory": {
+          "what": "Default generic types allow you to specify a default type for a generic parameter. If no type is provided, the default is used.",
+          "why": "Default types make generics more convenient to use. They reduce boilerplate when the default type is commonly used, while still allowing customization when needed.",
+          "how": "Use `=` to assign a default type: `<T = DefaultType>`. When you use the generic without specifying a type argument, the default is used.",
+          "keyPoints": [
+            "Syntax: <T = DefaultType>",
+            "Reduces boilerplate",
+            "Still allows customization",
+            "Useful for optional generics",
+            "Common in utility types"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are default generic types?",
+              "answer": "Default generic types allow you to specify a default type for a generic parameter using `=` syntax. If no type argument is provided, the default is used, reducing boilerplate while still allowing customization."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Default Generic Types",
+            "description": "Default type arguments",
+            "code": "// Default type parameter\ninterface Container<T = string> {\n  value: T;\n}\n\nlet container1: Container = { value: \"hello\" }; // Uses default (string)\nlet container2: Container<number> = { value: 42 }; // Override default\n\n// Multiple defaults\nfunction createArray<T = string, U = number>(\n  item: T,\n  count: U\n): T[] {\n  return Array(Number(count)).fill(item);\n}\n\nlet arr1 = createArray(\"hello\", 3); // T=string, U=number (defaults)\nlet arr2 = createArray<number, number>(42, 5); // Explicit types"
+          }
+        ]
+      },
+      {
+        "id": "23",
+        "number": 23,
+        "title": "Generic Utility Patterns",
+        "description": "Advanced generic patterns",
+        "theory": {
+          "what": "Common patterns for using generics effectively, including conditional types, mapped types with generics, and recursive types.",
+          "why": "Understanding these patterns enables you to create powerful, reusable type utilities. They're the foundation of many TypeScript utility types and advanced type manipulations.",
+          "how": "Combine generics with conditional types, mapped types, and recursive patterns. Use type inference and constraints to create flexible, type-safe utilities.",
+          "keyPoints": [
+            "Combine with conditional types",
+            "Use with mapped types",
+            "Recursive generic types",
+            "Type inference in generics",
+            "Common in utility type libraries"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are common generic patterns?",
+              "answer": "Common patterns include combining generics with conditional types for type transformations, using mapped types with generics for property manipulation, and recursive generic types for complex data structures. These patterns enable powerful type utilities."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Generic Utility Patterns",
+            "description": "Advanced generic patterns",
+            "code": "// Conditional generic type\ntype NonNullable<T> = T extends null | undefined ? never : T;\n\n// Generic mapped type\ntype Partial<T> = {\n  [K in keyof T]?: T[K];\n};\n\n// Recursive generic\ntype DeepReadonly<T> = {\n  readonly [K in keyof T]: T[K] extends object ? DeepReadonly<T[K]> : T[K];\n};\n\n// Generic with inference\nfunction inferReturn<T extends () => any>(): ReturnType<T> {\n  // ...\n}\n\n// Generic utility\ntype Pick<T, K extends keyof T> = {\n  [P in K]: T[P];\n};"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "utilities",
+    "title": "Utility Types",
+    "icon": "🧰",
+    "heroTitle": "🧰 Built-in Utility Types",
+    "heroSubtitle": "TypeScript's powerful utility types",
+    "heroGradient": "from-cyan-500 to-blue-500",
+    "concepts": [
+      {
+        "id": "24",
+        "number": 24,
+        "title": "Partial",
+        "description": "Make all properties optional",
+        "priority": "🔥",
+        "theory": {
+          "what": "Partial<T> makes all properties of T optional. It's useful for update operations where you only need to change some properties.",
+          "why": "Partial enables type-safe partial updates. Instead of making properties optional manually, Partial does it systematically for all properties.",
+          "how": "Partial is a mapped type that adds `?` to all properties: `{ [K in keyof T]?: T[K] }`.",
+          "keyPoints": [
+            "Makes all properties optional",
+            "Useful for update operations",
+            "Built-in utility type",
+            "Type-safe partial objects",
+            "Common in CRUD operations"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Partial<T>?",
+              "answer": "Partial<T> is a utility type that makes all properties of T optional. It's useful for update operations where you only need to change some properties. It's implemented as a mapped type that adds `?` to all properties."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Partial",
+            "description": "Make all properties optional",
+            "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\n// Partial makes all properties optional\ntype PartialUser = Partial<User>;\n// Result: { id?: number; name?: string; email?: string }\n\nfunction updateUser(id: number, updates: Partial<User>) {\n  // Can update any subset of properties\n  // ...\n}\n\nupdateUser(1, { name: \"John\" }); // ✅ OK\nupdateUser(1, { email: \"john@example.com\" }); // ✅ OK\nupdateUser(1, { name: \"John\", email: \"john@example.com\" }); // ✅ OK"
+          }
+        ]
+      },
+      {
+        "id": "25",
+        "number": 25,
+        "title": "Required",
+        "description": "Make all properties required",
+        "theory": {
+          "what": "Required<T> makes all properties of T required (removes optional modifiers). Opposite of Partial.",
+          "why": "Required ensures all properties must be provided, useful when you need complete objects or want to enforce all properties.",
+          "how": "Required removes `?` from all properties: `{ [K in keyof T]-?: T[K] }`.",
+          "keyPoints": [
+            "Makes all properties required",
+            "Removes optional modifiers",
+            "Opposite of Partial",
+            "Useful for complete objects",
+            "Uses `-?` to remove optional"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Required<T>?",
+              "answer": "Required<T> is a utility type that makes all properties of T required by removing optional modifiers. It's the opposite of Partial and ensures all properties must be provided."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Required",
+            "description": "Make all properties required",
+            "code": "interface Config {\n  apiUrl?: string;\n  timeout?: number;\n}\n\n// Required makes all properties required\ntype RequiredConfig = Required<Config>;\n// Result: { apiUrl: string; timeout: number }\n\nfunction initialize(config: RequiredConfig) {\n  // All properties guaranteed to exist\n  console.log(config.apiUrl);\n  console.log(config.timeout);\n}"
+          }
+        ]
+      },
+      {
+        "id": "26",
+        "number": 26,
+        "title": "Readonly",
+        "description": "Make all properties readonly",
+        "theory": {
+          "what": "Readonly<T> makes all properties of T readonly. Prevents mutation of object properties.",
+          "why": "Readonly provides immutability at the type level. It prevents accidental mutations and makes code safer, especially for configuration objects.",
+          "how": "Readonly adds `readonly` modifier to all properties: `{ readonly [K in keyof T]: T[K] }`.",
+          "keyPoints": [
+            "Makes all properties readonly",
+            "Prevents mutation",
+            "Provides immutability",
+            "Shallow readonly (not deep)",
+            "Useful for config objects"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Readonly<T>?",
+              "answer": "Readonly<T> is a utility type that makes all properties of T readonly, preventing mutation. It provides immutability at the type level, though it's shallow (nested objects aren't readonly)."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Readonly",
+            "description": "Make all properties readonly",
+            "code": "interface User {\n  name: string;\n  age: number;\n}\n\n// Readonly makes all properties readonly\ntype ReadonlyUser = Readonly<User>;\n// Result: { readonly name: string; readonly age: number }\n\nlet user: ReadonlyUser = { name: \"John\", age: 30 };\n// user.name = \"Jane\"; // ❌ Error: Cannot assign to 'name'"
+          }
+        ]
+      },
+      {
+        "id": "27",
+        "number": 27,
+        "title": "Pick",
+        "description": "Select specific properties",
+        "priority": "🔥",
+        "theory": {
+          "what": "Pick<T, K> creates a type with only selected properties from T. K must be a subset of keys of T.",
+          "why": "Pick enables you to create new types from existing ones by selecting specific properties. It's useful for creating focused types and API responses.",
+          "how": "Pick uses a mapped type over the selected keys: `{ [P in K]: T[P] }` where K extends keyof T.",
+          "keyPoints": [
+            "Selects specific properties",
+            "K must be subset of keyof T",
+            "Creates focused types",
+            "Useful for API responses",
+            "Common utility type"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Pick<T, K>?",
+              "answer": "Pick<T, K> is a utility type that creates a new type with only the selected properties from T. K must be a subset of keys of T. It's useful for creating focused types from larger interfaces."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Pick",
+            "description": "Select specific properties",
+            "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  password: string;\n}\n\n// Pick only name and email\ntype PublicUser = Pick<User, \"name\" | \"email\">;\n// Result: { name: string; email: string }\n\nfunction getPublicProfile(user: User): PublicUser {\n  return {\n    name: user.name,\n    email: user.email\n    // password excluded\n  };\n}"
+          }
+        ]
+      },
+      {
+        "id": "28",
+        "number": 28,
+        "title": "Omit",
+        "description": "Remove specific properties",
+        "priority": "🔥",
+        "theory": {
+          "what": "Omit<T, K> creates a type by removing specified properties from T. Opposite of Pick.",
+          "why": "Omit is useful for creating types that exclude certain properties, like removing sensitive data or creating update types.",
+          "how": "Omit uses Pick with Exclude: `Pick<T, Exclude<keyof T, K>>`.",
+          "keyPoints": [
+            "Removes specified properties",
+            "Opposite of Pick",
+            "Useful for excluding properties",
+            "Common for update types",
+            "Removes sensitive data"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Omit<T, K>?",
+              "answer": "Omit<T, K> is a utility type that creates a new type by removing specified properties from T. It's the opposite of Pick and is useful for excluding properties, like removing sensitive data or creating update types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Omit",
+            "description": "Remove specific properties",
+            "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  password: string;\n}\n\n// Omit password\ntype UserWithoutPassword = Omit<User, \"password\">;\n// Result: { id: number; name: string; email: string }\n\n// Omit multiple properties\ntype CreateUser = Omit<User, \"id\" | \"password\">;\n// Result: { name: string; email: string }"
+          }
+        ]
+      },
+      {
+        "id": "29",
+        "number": 29,
+        "title": "Record",
+        "description": "Create object types",
+        "theory": {
+          "what": "Record<K, T> creates an object type with keys of type K and values of type T. Useful for dictionaries and maps.",
+          "why": "Record provides a clean way to type objects with known key and value types. It's more explicit than index signatures for objects with specific key/value types.",
+          "how": "Record is defined as `{ [P in K]: T }` where K must be a string, number, or symbol union.",
+          "keyPoints": [
+            "Creates object type with specific keys/values",
+            "K is key type, T is value type",
+            "More explicit than index signatures",
+            "Useful for dictionaries",
+            "Common for configuration objects"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Record<K, T>?",
+              "answer": "Record<K, T> is a utility type that creates an object type with keys of type K and values of type T. It's useful for dictionaries, maps, and objects with known key/value types. It's more explicit than index signatures."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Record",
+            "description": "Create object types",
+            "code": "// Record with string keys\ntype UserRoles = Record<string, boolean>;\nlet roles: UserRoles = {\n  admin: true,\n  user: false\n};\n\n// Record with specific keys\ntype Status = \"pending\" | \"approved\" | \"rejected\";\ntype StatusConfig = Record<Status, string>;\nlet config: StatusConfig = {\n  pending: \"Wait\",\n  approved: \"OK\",\n  rejected: \"No\"\n};\n\n// Record for API responses\ntype ApiResponse = Record<string, any>;"
+          }
+        ]
+      },
+      {
+        "id": "30",
+        "number": 30,
+        "title": "Exclude / Extract",
+        "description": "Filter union types",
+        "theory": {
+          "what": "Exclude<T, U> removes types from T that are assignable to U. Extract<T, U> keeps only types from T that are assignable to U.",
+          "why": "These utilities enable filtering union types. Exclude removes unwanted types, Extract keeps desired types. Useful for type manipulation.",
+          "how": "Exclude uses conditional types: `T extends U ? never : T`. Extract: `T extends U ? T : never`.",
+          "keyPoints": [
+            "Exclude: removes types from union",
+            "Extract: keeps types from union",
+            "Useful for union filtering",
+            "Based on conditional types",
+            "Common in type utilities"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Exclude and Extract?",
+              "answer": "Exclude<T, U> removes types from T that are assignable to U. Extract<T, U> keeps only types from T that are assignable to U. They're useful for filtering union types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Exclude / Extract",
+            "description": "Filter union types",
+            "code": "type AllStatus = \"pending\" | \"approved\" | \"rejected\" | \"cancelled\";\n\n// Exclude removes types\ntype ActiveStatus = Exclude<AllStatus, \"cancelled\">;\n// Result: \"pending\" | \"approved\" | \"rejected\"\n\n// Extract keeps only matching types\ntype PositiveStatus = Extract<AllStatus, \"approved\" | \"pending\">;\n// Result: \"approved\" | \"pending\"\n\n// Remove null/undefined\ntype NonNullable<T> = Exclude<T, null | undefined>;"
+          }
+        ]
+      },
+      {
+        "id": "31",
+        "number": 31,
+        "title": "NonNullable",
+        "description": "Remove null and undefined",
+        "theory": {
+          "what": "NonNullable<T> removes null and undefined from type T. Creates a type that cannot be null or undefined.",
+          "why": "NonNullable is useful for ensuring values are defined, especially after type narrowing or when working with optional values.",
+          "how": "NonNullable is defined as `Exclude<T, null | undefined>`.",
+          "keyPoints": [
+            "Removes null and undefined",
+            "Ensures value is defined",
+            "Useful after type narrowing",
+            "Common utility type",
+            "Based on Exclude"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is NonNullable<T>?",
+              "answer": "NonNullable<T> is a utility type that removes null and undefined from type T, ensuring the value is defined. It's useful after type narrowing or when working with optional values."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "NonNullable",
+            "description": "Remove null and undefined",
+            "code": "type MaybeString = string | null | undefined;\n\n// NonNullable removes null and undefined\ntype DefiniteString = NonNullable<MaybeString>;\n// Result: string\n\nfunction process(value: MaybeString) {\n  if (value !== null && value !== undefined) {\n    // After narrowing, value is NonNullable<MaybeString>\n    let definite: DefiniteString = value; // ✅ OK\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "32",
+        "number": 32,
+        "title": "ReturnType / Parameters",
+        "description": "Extract function types",
+        "priority": "🔥",
+        "theory": {
+          "what": "ReturnType<T> extracts the return type of a function type. Parameters<T> extracts parameter types as a tuple.",
+          "why": "These utilities enable extracting types from functions, useful for type inference, creating related types, and working with function types.",
+          "how": "ReturnType uses conditional types with `infer`. Parameters extracts the parameter tuple type.",
+          "keyPoints": [
+            "ReturnType: extracts return type",
+            "Parameters: extracts parameter types",
+            "Useful for type inference",
+            "Based on conditional types and infer",
+            "Common in type utilities"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are ReturnType and Parameters?",
+              "answer": "ReturnType<T> extracts the return type of a function type T. Parameters<T> extracts the parameter types as a tuple. They're useful for type inference and creating related types from functions."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "ReturnType / Parameters",
+            "description": "Extract function types",
+            "code": "function getUser(id: number): { name: string; age: number } {\n  return { name: \"John\", age: 30 };\n}\n\n// Extract return type\ntype User = ReturnType<typeof getUser>;\n// Result: { name: string; age: number }\n\n// Extract parameters\ntype GetUserParams = Parameters<typeof getUser>;\n// Result: [number]\n\n// Use in generic functions\nfunction wrapFunction<T extends (...args: any[]) => any>(\n  fn: T\n): (...args: Parameters<T>) => Promise<ReturnType<T>> {\n  return async (...args) => {\n    return fn(...args);\n  };\n}"
+          }
+        ]
+      },
+      {
+        "id": "33",
+        "number": 33,
+        "title": "Utility Type Patterns",
+        "description": "Custom utility types",
+        "theory": {
+          "what": "Common patterns for creating custom utility types and combining built-in utilities for powerful type transformations.",
+          "why": "Understanding these patterns enables you to create sophisticated type utilities tailored to your needs, beyond what built-in utilities provide.",
+          "how": "Combine utility types, use conditional types, mapped types, and type inference to create custom utilities.",
+          "keyPoints": [
+            "Combine multiple utilities",
+            "Use with conditional types",
+            "Create custom utilities",
+            "Pattern for common transformations",
+            "Reusable type utilities"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you create custom utility types?",
+              "answer": "Combine built-in utilities, use conditional types for transformations, mapped types for property manipulation, and type inference. Common patterns include making properties nullable, creating update types, and extracting nested types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Utility Type Patterns",
+            "description": "Custom utility types",
+            "code": "// Make specific properties optional\ntype PartialBy<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;\n\n// Deep partial\ntype DeepPartial<T> = {\n  [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P];\n};\n\n// Function that returns promise\ntype AsyncReturnType<T> = T extends (...args: any[]) => Promise<infer R>\n  ? R\n  : T extends (...args: any[]) => infer R\n  ? R\n  : never;"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "narrowing",
+    "title": "Type Narrowing",
+    "icon": "🔐",
+    "heroTitle": "🔐 Type Safety & Narrowing",
+    "heroSubtitle": "Narrowing types for safety",
+    "heroGradient": "from-red-500 to-pink-500",
+    "concepts": [
+      {
+        "id": "34",
+        "number": 34,
+        "title": "Type Guards",
+        "description": "Narrow types safely",
+        "priority": "🔥",
+        "theory": {
+          "what": "Type guards are expressions that narrow types within a conditional block. They help TypeScript understand which type a value is.",
+          "why": "Type guards enable safe type narrowing, allowing you to use specific types after checking. They're essential for working with union types and unknown values safely.",
+          "how": "Type guards use typeof, instanceof, in operator, or custom functions. TypeScript narrows the type based on the guard condition.",
+          "keyPoints": [
+            "Narrow types in conditional blocks",
+            "Use typeof, instanceof, in, or custom",
+            "Enable safe type usage",
+            "Essential for union types",
+            "TypeScript tracks narrowing"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are type guards?",
+              "answer": "Type guards are expressions that narrow types within conditional blocks. They use typeof, instanceof, in operator, or custom functions to help TypeScript understand which specific type a value is, enabling safe usage."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Guards",
+            "description": "Narrow types safely",
+            "code": "// typeof guard\nfunction process(value: string | number) {\n  if (typeof value === \"string\") {\n    console.log(value.toUpperCase()); // Type: string\n  } else {\n    console.log(value.toFixed(2)); // Type: number\n  }\n}\n\n// instanceof guard\nclass Dog {\n  bark() { }\n}\nclass Cat {\n  meow() { }\n}\nfunction makeSound(animal: Dog | Cat) {\n  if (animal instanceof Dog) {\n    animal.bark(); // Type: Dog\n  } else {\n    animal.meow(); // Type: Cat\n  }\n}\n\n// in operator guard\ninterface Bird {\n  fly(): void;\n}\ninterface Fish {\n  swim(): void;\n}\nfunction move(animal: Bird | Fish) {\n  if (\"fly\" in animal) {\n    animal.fly(); // Type: Bird\n  } else {\n    animal.swim(); // Type: Fish\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "35",
+        "number": 35,
+        "title": "Custom Type Guards (is)",
+        "description": "Reusable type narrowing",
+        "priority": "🔥",
+        "theory": {
+          "what": "Custom type guards are functions that return a type predicate (`value is Type`). They tell TypeScript that if the function returns true, the value is of that type.",
+          "why": "Custom type guards enable reusable type narrowing logic. They're more powerful than built-in guards and allow you to create domain-specific type checks.",
+          "how": "Define a function that returns `value is Type`. TypeScript will narrow the type when the function returns true.",
+          "keyPoints": [
+            "Return type predicate: `value is Type`",
+            "Reusable narrowing logic",
+            "More powerful than built-in guards",
+            "TypeScript trusts the predicate",
+            "Common for validation"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are custom type guards?",
+              "answer": "Custom type guards are functions that return a type predicate (`value is Type`). They tell TypeScript that if the function returns true, the value is of that type. They enable reusable, domain-specific type narrowing."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Custom Type Guards",
+            "description": "Reusable type narrowing",
+            "code": "// Custom type guard\nfunction isString(value: unknown): value is string {\n  return typeof value === \"string\";\n}\n\nfunction process(value: unknown) {\n  if (isString(value)) {\n    console.log(value.toUpperCase()); // Type: string\n  }\n}\n\n// Domain-specific guard\ninterface User {\n  name: string;\n  email: string;\n}\nfunction isUser(value: any): value is User {\n  return (\n    typeof value === \"object\" &&\n    value !== null &&\n    typeof value.name === \"string\" &&\n    typeof value.email === \"string\"\n  );\n}\n\nfunction handleData(data: unknown) {\n  if (isUser(data)) {\n    console.log(data.email); // Type: User\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "36",
+        "number": 36,
+        "title": "Type Narrowing",
+        "description": "Automatic type reduction",
+        "theory": {
+          "what": "Type narrowing is TypeScript's process of reducing a type to a more specific type based on control flow analysis.",
+          "why": "Type narrowing enables safe usage of union types and unknown values. It's automatic in many cases and makes TypeScript's type system powerful.",
+          "how": "TypeScript narrows types based on typeof, instanceof, in, equality checks, truthiness, discriminated unions, and type guards.",
+          "keyPoints": [
+            "Automatic in many cases",
+            "Based on control flow",
+            "Works with typeof, instanceof, etc.",
+            "Enables safe union type usage",
+            "TypeScript tracks narrowing"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is type narrowing?",
+              "answer": "Type narrowing is TypeScript's process of reducing a type to a more specific type based on control flow analysis. It happens automatically with typeof, instanceof, equality checks, and type guards, enabling safe usage of union types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Narrowing",
+            "description": "Automatic type reduction",
+            "code": "// Narrowing with truthiness\nfunction process(value: string | null) {\n  if (value) {\n    console.log(value.toUpperCase()); // Type: string (null excluded)\n  }\n}\n\n// Narrowing with equality\nfunction check(value: string | number) {\n  if (value === \"hello\") {\n    console.log(value); // Type: \"hello\" (literal)\n  }\n}\n\n// Narrowing with discriminated unions\ntype Result = { type: \"success\"; data: string } | { type: \"error\"; message: string };\nfunction handle(result: Result) {\n  if (result.type === \"success\") {\n    console.log(result.data); // Type narrowed to success case\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "37",
+        "number": 37,
+        "title": "Control Flow Analysis",
+        "description": "TypeScript tracks types through code",
+        "theory": {
+          "what": "Control flow analysis is TypeScript's ability to track how types change as code executes, narrowing types based on control flow.",
+          "why": "Control flow analysis enables sophisticated type narrowing. TypeScript understands how types change through if/else, switch, loops, and early returns.",
+          "how": "TypeScript analyzes the control flow of your code, tracking type changes at each point. It understands unreachable code, early returns, and conditional branches.",
+          "keyPoints": [
+            "Tracks types through control flow",
+            "Understands unreachable code",
+            "Handles early returns",
+            "Analyzes conditional branches",
+            "Enables sophisticated narrowing"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is control flow analysis?",
+              "answer": "Control flow analysis is TypeScript's ability to track how types change as code executes. It narrows types based on control flow through if/else, switch, loops, and early returns, enabling sophisticated type safety."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Control Flow Analysis",
+            "description": "TypeScript tracks types through code",
+            "code": "function process(value: string | number | null) {\n  if (value === null) {\n    return; // Early return, null excluded below\n  }\n  \n  // Type: string | number (null excluded)\n  if (typeof value === \"string\") {\n    // Type: string\n    return value.toUpperCase();\n  }\n  \n  // Type: number (string excluded)\n  return value.toFixed(2);\n}\n\n// Unreachable code detection\nfunction neverReturns(): never {\n  throw new Error();\n}\nfunction test() {\n  neverReturns();\n  console.log(\"This is unreachable\"); // TypeScript knows this\n}"
+          }
+        ]
+      },
+      {
+        "id": "38",
+        "number": 38,
+        "title": "Non-null Assertion Operator (!)",
+        "description": "Assert value is defined",
+        "theory": {
+          "what": "The non-null assertion operator `!` tells TypeScript that a value is not null or undefined, even if TypeScript can't prove it.",
+          "why": "Useful when you know a value is defined but TypeScript can't infer it. However, it should be used sparingly as it bypasses type safety.",
+          "how": "Add `!` after a value: `value!`. This removes null and undefined from the type. Use with caution - if you're wrong, you'll get runtime errors.",
+          "keyPoints": [
+            "Syntax: value!",
+            "Removes null/undefined",
+            "Bypasses type safety",
+            "Use sparingly",
+            "Can cause runtime errors if wrong"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the non-null assertion operator?",
+              "answer": "The non-null assertion operator `!` tells TypeScript that a value is not null or undefined. It removes null/undefined from the type but should be used sparingly as it bypasses type safety and can cause runtime errors if you're wrong."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Non-null Assertion",
+            "description": "Assert value is defined",
+            "code": "// Non-null assertion\nfunction getElement(id: string): HTMLElement | null {\n  return document.getElementById(id);\n}\n\nlet element = getElement(\"myId\");\nelement!.style.color = \"red\"; // Assert element is not null\n\n// Array access\nlet arr: (string | undefined)[] = [\"a\", \"b\"];\nlet first = arr[0]!; // Assert first element exists\n\n// Optional chaining alternative (safer)\nlet element2 = getElement(\"myId\");\nelement2?.style.color = \"red\"; // Safer - checks if exists"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meta",
+    "title": "Meta Types",
+    "icon": "🧩",
+    "heroTitle": "🧩 Meta-Programming Types",
+    "heroSubtitle": "Advanced type manipulation",
+    "heroGradient": "from-indigo-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "39",
+        "number": 39,
+        "title": "Conditional Types",
+        "description": "Type-level conditionals",
+        "priority": "🔥",
+        "theory": {
+          "what": "Conditional types select one of two types based on a condition. They use the syntax `T extends U ? X : Y`.",
+          "why": "Conditional types enable powerful type transformations and type-level logic. They're the foundation of many utility types and advanced type patterns.",
+          "how": "Use `T extends U ? X : Y` syntax. If T is assignable to U, the type is X, otherwise Y. Can be nested and combined with infer.",
+          "keyPoints": [
+            "Syntax: T extends U ? X : Y",
+            "Type-level if/else",
+            "Foundation of utility types",
+            "Can be nested",
+            "Works with infer keyword"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are conditional types?",
+              "answer": "Conditional types select one of two types based on a condition using `T extends U ? X : Y` syntax. If T is assignable to U, the type is X, otherwise Y. They enable powerful type transformations and are the foundation of utility types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Conditional Types",
+            "description": "Type-level conditionals",
+            "code": "// Basic conditional type\ntype IsString<T> = T extends string ? true : false;\ntype A = IsString<string>; // true\ntype B = IsString<number>; // false\n\n// Extract array element type\ntype ArrayElement<T> = T extends (infer U)[] ? U : never;\ntype Element = ArrayElement<string[]>; // string\n\n// Non-nullable\ntype NonNullable<T> = T extends null | undefined ? never : T;\n\n// Function return type\ntype ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;"
+          }
+        ]
+      },
+      {
+        "id": "40",
+        "number": 40,
+        "title": "Infer Keyword",
+        "description": "Extract types from other types",
+        "priority": "🔥",
+        "theory": {
+          "what": "The `infer` keyword allows you to extract and name types within conditional types. It's used to infer types from other types.",
+          "why": "Infer enables extracting types from complex types like function signatures, array types, and promise types. It's essential for utility types like ReturnType and Parameters.",
+          "how": "Use `infer` in the true branch of a conditional type. TypeScript will infer the type and make it available. Can infer multiple types.",
+          "keyPoints": [
+            "Extracts types in conditionals",
+            "Used in conditional types",
+            "Enables type extraction",
+            "Essential for utility types",
+            "Can infer multiple types"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the infer keyword?",
+              "answer": "The `infer` keyword allows you to extract and name types within conditional types. It's used to infer types from other types, like extracting return types from functions or element types from arrays. It's essential for utility types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Infer Keyword",
+            "description": "Extract types from other types",
+            "code": "// Infer return type\ntype ReturnType<T> = T extends (...args: any[]) => infer R ? R : never;\n\n// Infer parameter types\ntype Parameters<T> = T extends (...args: infer P) => any ? P : never;\n\n// Infer array element\ntype ArrayElement<T> = T extends (infer U)[] ? U : never;\n\n// Infer promise type\ntype Awaited<T> = T extends Promise<infer U> ? U : T;\n\n// Multiple inference\ntype FirstArg<T> = T extends (arg: infer A, ...args: any[]) => any ? A : never;"
+          }
+        ]
+      },
+      {
+        "id": "41",
+        "number": 41,
+        "title": "Keyof Operator",
+        "description": "Get property keys as union",
+        "priority": "🔥",
+        "theory": {
+          "what": "The keyof operator gets the union of all property keys of a type. It's used to create types based on object keys.",
+          "why": "keyof enables type-safe property access, creating types from object keys, and building utility types that work with object properties.",
+          "how": "Use keyof T to get a union of all keys of type T. The result is a union of string literal types representing the keys.",
+          "keyPoints": [
+            "Gets union of property keys",
+            "Result is string literal union",
+            "Enables type-safe property access",
+            "Used in utility types",
+            "Works with interfaces and types"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the keyof operator?",
+              "answer": "The keyof operator gets the union of all property keys of a type. For example, keyof { a: string; b: number } is 'a' | 'b'. It enables type-safe property access and is used in utility types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Keyof Operator",
+            "description": "Get property keys as union",
+            "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n}\n\n// Get keys as union\ntype UserKeys = keyof User; // \"id\" | \"name\" | \"email\"\n\n// Type-safe property access\nfunction getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\n\nlet user: User = { id: 1, name: \"John\", email: \"john@example.com\" };\ngetProperty(user, \"name\"); // ✅ OK\n// getProperty(user, \"age\"); // ❌ Error - not a key\n\n// Create mapped type from keys\ntype Optional<T> = {\n  [K in keyof T]?: T[K];\n};"
+          }
+        ]
+      },
+      {
+        "id": "42",
+        "number": 42,
+        "title": "Lookup Types",
+        "description": "Access property types",
+        "theory": {
+          "what": "Lookup types (indexed access types) access property types using bracket notation. They get the type of a property from an object type.",
+          "why": "Lookup types enable extracting specific property types, creating related types, and building type utilities that work with object properties.",
+          "how": "Use `T[K]` where K is a key of T. The result is the type of property K in type T. K can be a single key or a union of keys.",
+          "keyPoints": [
+            "Syntax: T[K]",
+            "Gets property type",
+            "K must be key of T",
+            "Can use union of keys",
+            "Enables type extraction"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are lookup types?",
+              "answer": "Lookup types (indexed access types) access property types using bracket notation like `T[K]`. They get the type of property K from type T, enabling type extraction and creating related types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Lookup Types",
+            "description": "Access property types",
+            "code": "interface User {\n  id: number;\n  name: string;\n  email: string;\n  address: {\n    street: string;\n    city: string;\n  };\n}\n\n// Get property type\ntype UserName = User[\"name\"]; // string\ntype UserId = User[\"id\"]; // number\n\n// Get nested property type\ntype City = User[\"address\"][\"city\"]; // string\n\n// Get union of property types\ntype UserValue = User[\"id\" | \"name\"]; // number | string\n\n// Use in utilities\ntype Pick<T, K extends keyof T> = {\n  [P in K]: T[P];\n};"
+          }
+        ]
+      },
+      {
+        "id": "43",
+        "number": 43,
+        "title": "Template Literal Types",
+        "description": "String manipulation at type level",
+        "theory": {
+          "what": "Template literal types are types built from string literal types using template literal syntax. They enable string manipulation at the type level.",
+          "why": "Template literal types enable powerful string type manipulation, useful for creating type-safe APIs, route types, CSS property types, and string-based type transformations.",
+          "how": "Use template literal syntax with type parameters. TypeScript can concatenate, transform, and manipulate string literal types, creating new literal types from existing ones.",
+          "keyPoints": [
+            "Built from string literal types",
+            "Use template literal syntax",
+            "Enable string manipulation at type level",
+            "Useful for type-safe APIs and routes",
+            "Can combine with unions and conditionals"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are template literal types?",
+              "answer": "Template literal types are types built from string literal types using template literal syntax. They enable string manipulation at the type level, useful for creating type-safe APIs, route types, and string-based transformations."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Template Literal Types",
+            "description": "String manipulation at type level",
+            "code": "// Basic template literal type\ntype Greeting = \\`Hello, \\${string}!\\`;\nlet greeting: Greeting = \"Hello, World!\";\n\n// With union types\ntype EventName = \"click\" | \"scroll\" | \"mousemove\";\ntype HandlerName = \\`on\\${Capitalize<EventName>}\\`;\n// Result: \"onClick\" | \"onScroll\" | \"onMouseMove\"\n\n// Route types\ntype Route = \"/\" | \"/about\" | \"/contact\";\ntype ApiRoute = \\`/api\\${Route}\\`;\n// Result: \"/api/\" | \"/api/about\" | \"/api/contact\"\n\n// CSS property types\ntype CSSValue = \"px\" | \"em\" | \"rem\";\ntype Width = \\`\\${number}\\${CSSValue}\\`;\nlet width: Width = \"100px\"; // ✅ OK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oop",
+    "title": "OOP TS",
+    "icon": "🧱",
+    "heroTitle": "🧱 Object-Oriented TypeScript",
+    "heroSubtitle": "OOP features beyond JavaScript",
+    "heroGradient": "from-emerald-500 to-green-500",
+    "concepts": [
+      {
+        "id": "44",
+        "number": 44,
+        "title": "Access Modifiers",
+        "description": "Control member visibility",
+        "priority": "🔥",
+        "theory": {
+          "what": "Access modifiers (public, private, protected) control visibility of class members. They're compile-time only (erased in JavaScript).",
+          "why": "Access modifiers enable encapsulation and proper OOP design. They help prevent accidental access to internal implementation details and make APIs clearer.",
+          "how": "Use `public` (default), `private`, or `protected` before class members. Public is accessible everywhere, private only in the class, protected in class and subclasses.",
+          "keyPoints": [
+            "public: accessible everywhere (default)",
+            "private: only in class",
+            "protected: class and subclasses",
+            "Compile-time only (erased in JS)",
+            "Enables encapsulation"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are access modifiers in TypeScript?",
+              "answer": "Access modifiers (public, private, protected) control visibility of class members. Public is accessible everywhere, private only in the class, protected in class and subclasses. They're compile-time only and enable encapsulation."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Access Modifiers",
+            "description": "Control member visibility",
+            "code": "class User {\n  public name: string; // Accessible everywhere\n  private email: string; // Only in this class\n  protected id: number; // Class and subclasses\n  \n  constructor(name: string, email: string, id: number) {\n    this.name = name;\n    this.email = email;\n    this.id = id;\n  }\n  \n  public getName() {\n    return this.name; // ✅ OK\n  }\n  \n  private getEmail() {\n    return this.email; // ✅ OK - in same class\n  }\n}\n\nclass Admin extends User {\n  getUserId() {\n    return this.id; // ✅ OK - protected accessible\n    // return this.email; // ❌ Error - private not accessible\n  }\n}\n\nlet user = new User(\"John\", \"john@example.com\", 1);\nuser.name; // ✅ OK - public\n// user.email; // ❌ Error - private"
+          }
+        ]
+      },
+      {
+        "id": "45",
+        "number": 45,
+        "title": "Abstract Classes",
+        "description": "Base classes that must be extended",
+        "theory": {
+          "what": "Abstract classes cannot be instantiated directly. They're meant to be extended and can contain abstract methods that must be implemented by subclasses.",
+          "why": "Abstract classes provide a way to define a base class with some implementation and require subclasses to implement specific methods. They enable polymorphism and code reuse.",
+          "how": "Use `abstract` keyword before class. Abstract methods are declared without implementation and must be implemented by subclasses.",
+          "keyPoints": [
+            "Cannot be instantiated",
+            "Use `abstract` keyword",
+            "Can have abstract methods",
+            "Must be extended",
+            "Enables polymorphism"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are abstract classes?",
+              "answer": "Abstract classes cannot be instantiated directly and are meant to be extended. They can contain abstract methods that must be implemented by subclasses. They provide a base implementation while requiring specific methods to be implemented."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Abstract Classes",
+            "description": "Base classes that must be extended",
+            "code": "abstract class Animal {\n  name: string;\n  \n  constructor(name: string) {\n    this.name = name;\n  }\n  \n  // Abstract method - must be implemented\n  abstract makeSound(): void;\n  \n  // Concrete method\n  move() {\n    console.log(\\`\\${this.name} is moving\\`);\n  }\n}\n\nclass Dog extends Animal {\n  makeSound() {\n    console.log(\"Woof!\");\n  }\n}\n\nclass Cat extends Animal {\n  makeSound() {\n    console.log(\"Meow!\");\n  }\n}\n\n// let animal = new Animal(\"Generic\"); // ❌ Error - cannot instantiate abstract\nlet dog = new Dog(\"Buddy\");\ndog.makeSound(); // ✅ OK"
+          }
+        ]
+      },
+      {
+        "id": "46",
+        "number": 46,
+        "title": "Implements Keyword",
+        "description": "Ensure class implements interface",
+        "theory": {
+          "what": "The `implements` keyword ensures a class implements an interface. It provides a contract that the class must fulfill.",
+          "why": "Implements enables interface-based design, ensuring classes have required methods and properties. It provides compile-time checking that a class matches an interface.",
+          "how": "Use `implements InterfaceName` after the class declaration. The class must implement all required members of the interface.",
+          "keyPoints": [
+            "Ensures class implements interface",
+            "Compile-time checking",
+            "Enables interface-based design",
+            "Can implement multiple interfaces",
+            "Provides contract"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the implements keyword?",
+              "answer": "The `implements` keyword ensures a class implements an interface. It provides compile-time checking that the class has all required members of the interface, enabling interface-based design."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Implements Keyword",
+            "description": "Ensure class implements interface",
+            "code": "interface Flyable {\n  fly(): void;\n}\n\ninterface Swimmable {\n  swim(): void;\n}\n\nclass Duck implements Flyable, Swimmable {\n  fly() {\n    console.log(\"Flying\");\n  }\n  \n  swim() {\n    console.log(\"Swimming\");\n  }\n}\n\n// Must implement all interface members\nclass Bird implements Flyable {\n  fly() {\n    console.log(\"Flying\");\n  }\n  // Missing methods cause error\n}"
+          }
+        ]
+      },
+      {
+        "id": "47",
+        "number": 47,
+        "title": "Readonly Class Properties",
+        "description": "Immutable class members",
+        "theory": {
+          "what": "Readonly class properties can only be assigned during initialization or in the constructor. They provide immutability for class members.",
+          "why": "Readonly properties prevent accidental mutation of class members, making classes safer and more predictable. They're useful for configuration and constants.",
+          "how": "Use `readonly` modifier before property declaration. Can be assigned in constructor or with initializer, but not after.",
+          "keyPoints": [
+            "Use `readonly` modifier",
+            "Can assign in constructor",
+            "Cannot reassign after",
+            "Provides immutability",
+            "Useful for constants"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are readonly class properties?",
+              "answer": "Readonly class properties can only be assigned during initialization or in the constructor. They prevent accidental mutation and provide immutability for class members, useful for configuration and constants."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Readonly Class Properties",
+            "description": "Immutable class members",
+            "code": "class User {\n  readonly id: number;\n  readonly createdAt: Date;\n  name: string; // Not readonly\n  \n  constructor(id: number, name: string) {\n    this.id = id; // ✅ OK - in constructor\n    this.createdAt = new Date(); // ✅ OK\n    this.name = name;\n  }\n  \n  updateName(newName: string) {\n    this.name = newName; // ✅ OK - not readonly\n    // this.id = 999; // ❌ Error - readonly\n  }\n}\n\nlet user = new User(1, \"John\");\n// user.id = 2; // ❌ Error - readonly"
+          }
+        ]
+      },
+      {
+        "id": "48",
+        "number": 48,
+        "title": "Parameter Properties",
+        "description": "Declare properties in constructor",
+        "theory": {
+          "what": "Parameter properties allow you to declare and initialize class members directly in the constructor parameters. They combine parameter declaration and property initialization.",
+          "why": "Parameter properties reduce boilerplate by combining parameter declaration and property initialization. They make constructors more concise.",
+          "how": "Add access modifier (public, private, protected) or readonly to constructor parameters. TypeScript automatically creates and initializes the property.",
+          "keyPoints": [
+            "Combine parameter and property",
+            "Add modifier to constructor param",
+            "Reduces boilerplate",
+            "Automatic initialization",
+            "Common pattern"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are parameter properties?",
+              "answer": "Parameter properties allow you to declare and initialize class members directly in constructor parameters by adding access modifiers or readonly. They combine parameter declaration and property initialization, reducing boilerplate."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Parameter Properties",
+            "description": "Declare properties in constructor",
+            "code": "// Without parameter properties\nclass User {\n  name: string;\n  age: number;\n  \n  constructor(name: string, age: number) {\n    this.name = name;\n    this.age = age;\n  }\n}\n\n// With parameter properties (shorter)\nclass User2 {\n  constructor(\n    public name: string,\n    public age: number,\n    private email: string\n  ) {\n    // Properties automatically created and initialized\n  }\n}\n\n// Equivalent to:\nclass User3 {\n  public name: string;\n  public age: number;\n  private email: string;\n  \n  constructor(name: string, age: number, email: string) {\n    this.name = name;\n    this.age = age;\n    this.email = email;\n  }\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modules",
+    "title": "Modules",
+    "icon": "📦",
+    "heroTitle": "📦 Module & Declaration System",
+    "heroSubtitle": "TypeScript's module system",
+    "heroGradient": "from-slate-500 to-gray-500",
+    "concepts": [
+      {
+        "id": "49",
+        "number": 49,
+        "title": "Declaration Files (.d.ts)",
+        "description": "Type information for JavaScript",
+        "priority": "🔥",
+        "theory": {
+          "what": "Declaration files provide type information for JavaScript code. They have `.d.ts` extension and contain only type information, no implementation.",
+          "why": "Declaration files enable TypeScript to understand JavaScript libraries and code. They provide type safety when using JavaScript code in TypeScript projects.",
+          "how": "Create `.d.ts` files with type declarations. They're automatically loaded by TypeScript. Can declare types, interfaces, functions, and modules.",
+          "keyPoints": [
+            "Extension: .d.ts",
+            "Contains only types, no implementation",
+            "Enables JS library type safety",
+            "Automatically loaded",
+            "Essential for JS interop"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are declaration files?",
+              "answer": "Declaration files (.d.ts) provide type information for JavaScript code. They contain only type declarations, no implementation, and enable TypeScript to understand JavaScript libraries, providing type safety."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Declaration Files",
+            "description": "Type information for JavaScript",
+            "code": "// mylib.d.ts\ndeclare module \"mylib\" {\n  export function doSomething(x: number): string;\n  export interface Config {\n    apiUrl: string;\n  }\n}\n\n// Global declarations\ndeclare global {\n  interface Window {\n    myCustomProperty: string;\n  }\n}\n\n// Ambient declarations\ndeclare const API_URL: string;\ndeclare function log(message: string): void;"
+          }
+        ]
+      },
+      {
+        "id": "50",
+        "number": 50,
+        "title": "Ambient Declarations",
+        "description": "Declare external code",
+        "theory": {
+          "what": "Ambient declarations tell TypeScript about code that exists elsewhere (like global variables, external libraries). They use the `declare` keyword.",
+          "why": "Ambient declarations enable TypeScript to understand code that exists at runtime but isn't written in TypeScript. They're essential for JavaScript interop.",
+          "how": "Use `declare` keyword before variables, functions, classes, or modules. They provide type information without implementation.",
+          "keyPoints": [
+            "Use `declare` keyword",
+            "No implementation, only types",
+            "For code that exists elsewhere",
+            "Global or module-scoped",
+            "Essential for JS interop"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are ambient declarations?",
+              "answer": "Ambient declarations use the `declare` keyword to tell TypeScript about code that exists elsewhere (global variables, external libraries). They provide type information without implementation, essential for JavaScript interop."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Ambient Declarations",
+            "description": "Declare external code",
+            "code": "// Global variable\ndeclare const VERSION: string;\n\n// Global function\ndeclare function log(message: string): void;\n\n// External module\ndeclare module \"external-lib\" {\n  export function doWork(): void;\n}\n\n// Global augmentation\ndeclare global {\n  interface Array<T> {\n    myMethod(): T[];\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "51",
+        "number": 51,
+        "title": "Declaration Merging",
+        "description": "Merge multiple declarations",
+        "theory": {
+          "what": "Declaration merging allows multiple declarations of the same name to be merged into one. Interfaces and namespaces can be merged.",
+          "why": "Declaration merging enables extending types across multiple files, augmenting library types, and creating extensible type systems.",
+          "how": "TypeScript automatically merges multiple interface or namespace declarations with the same name. Properties are combined into one type.",
+          "keyPoints": [
+            "Interfaces can be merged",
+            "Namespaces can be merged",
+            "Properties are combined",
+            "Enables type augmentation",
+            "Automatic in TypeScript"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is declaration merging?",
+              "answer": "Declaration merging allows multiple declarations of the same name (interfaces, namespaces) to be merged into one. TypeScript automatically combines properties, enabling type augmentation and extensible type systems."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Declaration Merging",
+            "description": "Merge multiple declarations",
+            "code": "// Multiple interface declarations merge\ninterface User {\n  name: string;\n}\ninterface User {\n  email: string;\n}\n// Result: { name: string; email: string }\n\n// Namespace merging\nnamespace MyLib {\n  export function func1(): void;\n}\nnamespace MyLib {\n  export function func2(): void;\n}\n// Result: namespace with both functions\n\n// Augmenting external types\ndeclare module \"express\" {\n  interface Request {\n    user?: User;\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "52",
+        "number": 52,
+        "title": "Module Augmentation",
+        "description": "Extend external modules",
+        "theory": {
+          "what": "Module augmentation allows you to add types to existing modules. You can extend interfaces and add new declarations to external modules.",
+          "why": "Module augmentation enables extending third-party library types without modifying their source code. It's essential for adding types to JavaScript libraries.",
+          "how": "Use 'declare module' with the module name to augment a module. Add new types, extend interfaces, or add properties to existing types.",
+          "keyPoints": [
+            "Extend external modules",
+            "Use declare module syntax",
+            "Add types to existing modules",
+            "Doesn't modify original",
+            "Essential for library types"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is module augmentation?",
+              "answer": "Module augmentation allows you to add types to existing modules using 'declare module'. You can extend interfaces and add new declarations to external modules without modifying their source code."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Module Augmentation",
+            "description": "Extend external modules",
+            "code": "// Augment express module\ndeclare module \"express\" {\n  interface Request {\n    user?: {\n      id: number;\n      name: string;\n    };\n  }\n}\n\n// Now Request has user property\nimport { Request } from \"express\";\nfunction handler(req: Request) {\n  req.user?.name; // ✅ OK - augmented type"
+          }
+        ]
+      },
+      {
+        "id": "53",
+        "number": 53,
+        "title": "Namespaces",
+        "description": "Organize code into groups",
+        "theory": {
+          "what": "Namespaces organize code into logical groups and prevent naming conflicts. They're TypeScript's way of organizing code before ES modules.",
+          "why": "Namespaces provide organization and prevent global namespace pollution. However, ES modules are preferred in modern TypeScript.",
+          "how": "Use `namespace` keyword to create a namespace. Export members with `export`. Can be nested and merged.",
+          "keyPoints": [
+            "Use `namespace` keyword",
+            "Organize code into groups",
+            "Prevent naming conflicts",
+            "Can be nested",
+            "ES modules preferred now"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are namespaces?",
+              "answer": "Namespaces organize code into logical groups and prevent naming conflicts. They're TypeScript's way of organizing code, though ES modules are now preferred. Namespaces can be nested and merged."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Namespaces",
+            "description": "Organize code into groups",
+            "code": "namespace Utils {\n  export function format(str: string): string {\n    return str.toUpperCase();\n  }\n  \n  export namespace Math {\n    export function add(a: number, b: number): number {\n      return a + b;\n    }\n  }\n}\n\n// Usage\nUtils.format(\"hello\");\nUtils.Math.add(1, 2);"
+          }
+        ]
+      },
+      {
+        "id": "54",
+        "number": 54,
+        "title": "Path Aliases",
+        "description": "Clean import paths",
+        "theory": {
+          "what": "Path aliases allow you to create shortcuts for import paths. Instead of relative paths like `../../../utils`, you can use `@/utils`.",
+          "why": "Path aliases make imports cleaner and easier to refactor. They reduce the need for relative path navigation and make code more maintainable.",
+          "how": "Configure in `tsconfig.json` with `paths` option. Map alias patterns to actual paths. Also configure in your bundler (Vite, Webpack, etc.).",
+          "keyPoints": [
+            "Configure in tsconfig.json",
+            "Use `paths` option",
+            "Makes imports cleaner",
+            "Easier refactoring",
+            "Also configure in bundler"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are path aliases?",
+              "answer": "Path aliases create shortcuts for import paths, configured in tsconfig.json with the `paths` option. Instead of relative paths like `../../../utils`, you can use `@/utils`, making imports cleaner and easier to refactor."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Path Aliases",
+            "description": "Clean import paths",
+            "code": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"src/*\"],\n      \"@/components/*\": [\"src/components/*\"],\n      \"@/utils/*\": [\"src/utils/*\"]\n    }\n  }\n}\n\n// Usage\nimport { Button } from \"@/components/Button\";\nimport { formatDate } from \"@/utils/date\";\n// Instead of: import { Button } from \"../../components/Button\";"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compiler",
+    "title": "Compiler",
+    "icon": "🛠️",
+    "heroTitle": "🛠️ Compiler & Configuration",
+    "heroSubtitle": "Configuring TypeScript compiler",
+    "heroGradient": "from-amber-500 to-yellow-500",
+    "concepts": [
+      {
+        "id": "55",
+        "number": 55,
+        "title": "tsconfig.json",
+        "description": "TypeScript configuration",
+        "priority": "🔥",
+        "theory": {
+          "what": "tsconfig.json is the configuration file for TypeScript. It specifies compiler options, which files to include/exclude, and how to compile your project.",
+          "why": "tsconfig.json controls how TypeScript compiles your code. It enables you to configure strictness, target JavaScript version, module system, and more.",
+          "how": "Create tsconfig.json in project root. Specify compiler options, include/exclude patterns, and extends other configs. TypeScript automatically finds and uses it.",
+          "keyPoints": [
+            "Project configuration file",
+            "Controls compiler behavior",
+            "Specifies compiler options",
+            "Include/exclude files",
+            "Can extend other configs"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is tsconfig.json?",
+              "answer": "tsconfig.json is the configuration file for TypeScript that specifies compiler options, which files to include/exclude, and how to compile your project. It controls TypeScript's behavior and strictness."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "tsconfig.json",
+            "description": "TypeScript configuration",
+            "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true,\n    \"forceConsistentCasingInFileNames\": true\n  },\n  \"include\": [\"src/**/*\"],\n  \"exclude\": [\"node_modules\", \"dist\"]\n}"
+          }
+        ]
+      },
+      {
+        "id": "56",
+        "number": 56,
+        "title": "Strict Mode Flags",
+        "description": "Additional type checking",
+        "priority": "🔥",
+        "theory": {
+          "what": "Strict mode flags enable additional type checking options that make TypeScript more strict. They catch more potential bugs.",
+          "why": "Strict mode flags help catch bugs early and enforce better coding practices. They make TypeScript more effective at preventing runtime errors.",
+          "how": "Enable `strict: true` or individual flags like `strictNullChecks`, `strictFunctionTypes`, `noImplicitAny`, etc. Each flag adds additional checks.",
+          "keyPoints": [
+            "Enable with strict: true",
+            "Or enable individual flags",
+            "Catches more potential bugs",
+            "Enforces better practices",
+            "Recommended for new projects"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are strict mode flags?",
+              "answer": "Strict mode flags enable additional type checking options that make TypeScript more strict. Enable with `strict: true` or individual flags. They catch more potential bugs and enforce better coding practices."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Strict Mode Flags",
+            "description": "Additional type checking",
+            "code": "{\n  \"compilerOptions\": {\n    \"strict\": true, // Enables all strict flags\n    \n    // Or enable individually:\n    \"strictNullChecks\": true,\n    \"strictFunctionTypes\": true,\n    \"strictBindCallApply\": true,\n    \"strictPropertyInitialization\": true,\n    \"noImplicitThis\": true,\n    \"alwaysStrict\": true,\n    \"noImplicitAny\": true,\n    \"noUnusedLocals\": true,\n    \"noUnusedParameters\": true\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "57",
+        "number": 57,
+        "title": "Target / Module Configuration",
+        "description": "Control output JavaScript",
+        "theory": {
+          "what": "`target` specifies which JavaScript version to compile to. `module` specifies which module system to use (CommonJS, ES modules, etc.).",
+          "why": "These options control the output JavaScript. `target` affects syntax and features, `module` affects how modules are handled. Must match your runtime environment.",
+          "how": "Set `target` to ES version (ES2020, ES2015, etc.). Set `module` to module system (commonjs, esnext, es2015, etc.).",
+          "keyPoints": [
+            "target: JavaScript version",
+            "module: module system",
+            "Must match runtime",
+            "Affects output code",
+            "Common: target ES2020, module ESNext"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What do target and module options do?",
+              "answer": "`target` specifies which JavaScript version to compile to (ES2020, ES2015, etc.). `module` specifies which module system to use (commonjs, esnext, etc.). They control the output JavaScript and must match your runtime environment."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Target / Module",
+            "description": "Control output JavaScript",
+            "code": "{\n  \"compilerOptions\": {\n    // Compile to ES2020 JavaScript\n    \"target\": \"ES2020\",\n    \n    // Use ES modules\n    \"module\": \"ESNext\",\n    \n    // Or CommonJS for Node.js\n    // \"module\": \"commonjs\",\n    \n    // Module resolution\n    \"moduleResolution\": \"node\" // or \"bundler\"\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "58",
+        "number": 58,
+        "title": "Source Maps",
+        "description": "Debug TypeScript code",
+        "theory": {
+          "what": "Source maps map compiled JavaScript back to original TypeScript. They enable debugging TypeScript code in browsers/dev tools.",
+          "why": "Source maps make debugging possible. Without them, you debug the compiled JavaScript, not your TypeScript source. They're essential for development.",
+          "how": "Enable with `sourceMap: true`. TypeScript generates `.map` files that map compiled code to source. Browsers and dev tools use them automatically.",
+          "keyPoints": [
+            "Enable with sourceMap: true",
+            "Maps JS back to TS",
+            "Enables debugging",
+            "Generated .map files",
+            "Essential for development"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are source maps?",
+              "answer": "Source maps map compiled JavaScript back to original TypeScript, enabling debugging of TypeScript code in browsers and dev tools. Enable with `sourceMap: true`. They're essential for development."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Source Maps",
+            "description": "Debug TypeScript code",
+            "code": "{\n  \"compilerOptions\": {\n    \"sourceMap\": true,\n    // Generates .map files\n    // Enables debugging in browser/dev tools\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "59",
+        "number": 59,
+        "title": "Incremental Builds",
+        "description": "Faster compilation",
+        "theory": {
+          "what": "Incremental builds only recompile changed files, making compilation faster. TypeScript tracks what's changed and only rebuilds necessary files.",
+          "why": "Incremental builds significantly speed up compilation in large projects. They're essential for developer experience in large codebases.",
+          "how": "Enable with `incremental: true`. TypeScript generates `.tsbuildinfo` files that track what's been compiled. Only changed files are recompiled.",
+          "keyPoints": [
+            "Enable with incremental: true",
+            "Only recompiles changed files",
+            "Much faster in large projects",
+            "Generates .tsbuildinfo files",
+            "Essential for large codebases"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are incremental builds?",
+              "answer": "Incremental builds only recompile changed files, making compilation much faster. Enable with `incremental: true`. TypeScript tracks what's changed and only rebuilds necessary files, essential for large projects."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Incremental Builds",
+            "description": "Faster compilation",
+            "code": "{\n  \"compilerOptions\": {\n    \"incremental\": true,\n    // Generates .tsbuildinfo\n    // Only recompiles changed files\n    // Much faster in large projects\n  }\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interop",
+    "title": "JS Interop",
+    "icon": "🌉",
+    "heroTitle": "🌉 JS ↔ TS Interop",
+    "heroSubtitle": "Working with JavaScript",
+    "heroGradient": "from-rose-500 to-pink-500",
+    "concepts": [
+      {
+        "id": "60",
+        "number": 60,
+        "title": "Type Assertions",
+        "description": "Tell TypeScript the type",
+        "priority": "🔥",
+        "theory": {
+          "what": "Type assertions tell TypeScript to treat a value as a specific type. They're compile-time only and don't change the runtime value.",
+          "why": "Type assertions are useful when you know more about a type than TypeScript can infer. However, they bypass type checking, so use carefully.",
+          "how": "Use `as Type` syntax or `<Type>value` (angle bracket syntax, not in JSX). TypeScript trusts your assertion but doesn't verify it.",
+          "keyPoints": [
+            "Syntax: value as Type",
+            "Compile-time only",
+            "Bypasses type checking",
+            "Use when you know the type",
+            "Can be unsafe if wrong"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are type assertions?",
+              "answer": "Type assertions tell TypeScript to treat a value as a specific type using `as Type` syntax. They're compile-time only and bypass type checking, so use carefully when you know more about the type than TypeScript can infer."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Type Assertions",
+            "description": "Tell TypeScript the type",
+            "code": "// Type assertion\nlet value: unknown = \"hello\";\nlet str = value as string; // Assert it's a string\n\n// Angle bracket syntax (not in JSX)\nlet num = <number>value;\n\n// Asserting to more specific type\ninterface Animal {\n  name: string;\n}\ninterface Dog extends Animal {\n  breed: string;\n}\nlet animal: Animal = { name: \"Buddy\" };\nlet dog = animal as Dog; // Assert it's a Dog\n\n// Double assertion (unsafe)\nlet str2 = value as unknown as string;"
+          }
+        ]
+      },
+      {
+        "id": "61",
+        "number": 61,
+        "title": "AllowJs / CheckJs",
+        "description": "Work with JavaScript files",
+        "theory": {
+          "what": "`allowJs` allows JavaScript files in your TypeScript project. `checkJs` enables type checking for JavaScript files.",
+          "why": "These options enable gradual migration from JavaScript to TypeScript. You can mix JS and TS files and gradually add types.",
+          "how": "Enable `allowJs: true` to allow .js files. Enable `checkJs: true` to type-check them. Use JSDoc comments for types in JS files.",
+          "keyPoints": [
+            "allowJs: allow .js files",
+            "checkJs: type-check .js files",
+            "Enables gradual migration",
+            "Use JSDoc for types",
+            "Common in migration scenarios"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What do allowJs and checkJs do?",
+              "answer": "`allowJs` allows JavaScript files in your TypeScript project. `checkJs` enables type checking for JavaScript files. They enable gradual migration from JavaScript to TypeScript, allowing you to mix JS and TS files."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "AllowJs / CheckJs",
+            "description": "Work with JavaScript files",
+            "code": "// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"allowJs\": true,  // Allow .js files\n    \"checkJs\": true   // Type-check .js files\n  }\n}\n\n// In .js file, use JSDoc for types\n/**\n * @param {string} name\n * @param {number} age\n * @returns {string}\n */\nfunction greet(name, age) {\n  return \\`Hello, \\${name}, age \\${age}\\`;\n}"
+          }
+        ]
+      },
+      {
+        "id": "62",
+        "number": 62,
+        "title": "JS Migration Strategy",
+        "description": "Gradual JavaScript to TypeScript",
+        "theory": {
+          "what": "Strategies for migrating JavaScript codebases to TypeScript gradually, without rewriting everything at once.",
+          "why": "Gradual migration is practical for large codebases. It allows you to add types incrementally while keeping the codebase working.",
+          "how": "Start with allowJs/checkJs, add types to new files, gradually convert files, use JSDoc for types in JS, and configure strictness incrementally.",
+          "keyPoints": [
+            "Start with allowJs/checkJs",
+            "Add types to new files",
+            "Gradually convert existing files",
+            "Use JSDoc for JS types",
+            "Increase strictness over time"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you migrate JavaScript to TypeScript?",
+              "answer": "Start with allowJs/checkJs to allow mixing JS and TS. Add types to new files first, gradually convert existing files, use JSDoc for types in JS files, and increase strictness over time. This enables gradual migration without rewriting everything."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Migration Strategy",
+            "description": "Gradual JavaScript to TypeScript",
+            "code": "// 1. Enable allowJs/checkJs\n// 2. Rename .js to .ts gradually\n// 3. Add types incrementally\n// 4. Use JSDoc in remaining .js files\n\n// Step 1: Keep .js, add types with JSDoc\n/**\n * @typedef {Object} User\n * @property {string} name\n * @property {number} age\n */\n\n// Step 2: Convert to .ts\ninterface User {\n  name: string;\n  age: number;\n}\n\n// Step 3: Increase strictness gradually"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "expert",
+    "title": "Expert",
+    "icon": "🚀",
+    "heroTitle": "🚀 Expert-Level TS Concepts",
+    "heroSubtitle": "Advanced TypeScript mastery",
+    "heroGradient": "from-violet-500 to-purple-500",
+    "concepts": [
+      {
+        "id": "63",
+        "number": 63,
+        "title": "Structural vs Nominal Typing",
+        "description": "Type compatibility models",
+        "theory": {
+          "what": "Structural typing (TypeScript) checks if types have compatible structure. Nominal typing (Java, C#) checks if types have the same name. TypeScript uses structural typing.",
+          "why": "Understanding this distinction is crucial for advanced TypeScript. It explains why TypeScript's type system works the way it does and how to work with it effectively.",
+          "how": "In structural typing, if two types have the same structure, they're compatible. In nominal typing, types must have the same name. TypeScript's structural typing is more flexible.",
+          "keyPoints": [
+            "Structural: checks structure",
+            "Nominal: checks name",
+            "TypeScript uses structural",
+            "More flexible than nominal",
+            "Enables JavaScript interop"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between structural and nominal typing?",
+              "answer": "Structural typing checks if types have compatible structure (TypeScript). Nominal typing checks if types have the same name (Java, C#). TypeScript's structural typing is more flexible and enables better JavaScript interop."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Structural vs Nominal",
+            "description": "Type compatibility models",
+            "code": "// Structural typing (TypeScript)\ninterface Point {\n  x: number;\n  y: number;\n}\ninterface Coordinate {\n  x: number;\n  y: number;\n}\nlet point: Point = { x: 1, y: 2 };\nlet coord: Coordinate = point; // ✅ OK - structures match\n\n// In nominal typing (Java/C#), this would fail\n// Types must have the same name to be compatible\n\n// TypeScript's structural typing is more flexible\n// but can sometimes be too permissive"
+          }
+        ]
+      },
+      {
+        "id": "64",
+        "number": 64,
+        "title": "Variance (Covariance / Contravariance)",
+        "description": "Subtyping in different contexts",
+        "theory": {
+          "what": "Variance describes how subtyping relationships change when types are used in different contexts. Covariance preserves subtyping, contravariance reverses it.",
+          "why": "Understanding variance is crucial for advanced generic types and function types. It explains why some type assignments work and others don't.",
+          "how": "Arrays are covariant (A[] extends B[] if A extends B). Function parameters are contravariant (more specific is assignable to less specific). Return types are covariant.",
+          "keyPoints": [
+            "Covariance: preserves subtyping",
+            "Contravariance: reverses subtyping",
+            "Arrays are covariant",
+            "Function params are contravariant",
+            "Return types are covariant"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is variance in TypeScript?",
+              "answer": "Variance describes how subtyping relationships change in different contexts. Covariance preserves subtyping (arrays, return types), contravariance reverses it (function parameters). Understanding variance is crucial for advanced generic types."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Variance",
+            "description": "Subtyping in different contexts",
+            "code": "// Covariance: arrays\ninterface Animal {\n  name: string;\n}\ninterface Dog extends Animal {\n  breed: string;\n}\nlet dogs: Dog[] = [];\nlet animals: Animal[] = dogs; // ✅ OK - covariant\n\n// Contravariance: function parameters\ntype Handler = (animal: Animal) => void;\nlet dogHandler: (dog: Dog) => void = (dog) => { };\nlet animalHandler: Handler = dogHandler; // ✅ OK - contravariant\n// More specific (Dog) is assignable to less specific (Animal)\n\n// Covariance: return types\ntype Getter = () => Animal;\nlet dogGetter: () => Dog = () => ({ name: \"Buddy\", breed: \"Lab\" });\nlet animalGetter: Getter = dogGetter; // ✅ OK - covariant"
+          }
+        ]
+      },
+      {
+        "id": "65",
+        "number": 65,
+        "title": "Exact Optional Property Types",
+        "description": "More precise optional types",
+        "theory": {
+          "what": "Exact optional property types make optional properties truly optional - they can be missing, but if present, must be the exact type (not `T | undefined`).",
+          "why": "This is a subtle but important distinction. With exact optional properties, `{ prop?: string }` means the property can be missing, but if present, it's `string`, not `string | undefined`.",
+          "how": "Enable with `exactOptionalPropertyTypes: true` in tsconfig.json. This makes optional properties more precise.",
+          "keyPoints": [
+            "Enable with exactOptionalPropertyTypes",
+            "Optional means missing, not undefined",
+            "More precise type checking",
+            "If present, must be exact type",
+            "Subtle but important distinction"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are exact optional property types?",
+              "answer": "Exact optional property types make optional properties truly optional - they can be missing, but if present, must be the exact type (not `T | undefined`). Enable with `exactOptionalPropertyTypes: true` for more precise type checking."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Exact Optional Properties",
+            "description": "More precise optional types",
+            "code": "// Without exactOptionalPropertyTypes\ninterface Config {\n  timeout?: number; // Type: number | undefined\n}\nlet config1: Config = { timeout: undefined }; // ✅ OK\n\n// With exactOptionalPropertyTypes: true\ninterface Config2 {\n  timeout?: number; // Type: number (if present)\n}\n// let config2: Config2 = { timeout: undefined }; // ❌ Error\n// Property can be missing, but if present, must be number"
+          }
+        ]
+      },
+      {
+        "id": "66",
+        "number": 66,
+        "title": "Satisfies Operator",
+        "description": "Type check without widening",
+        "theory": {
+          "what": "The `satisfies` operator (TypeScript 4.9+) ensures a value matches a type while preserving the most specific type. It's like `as` but safer.",
+          "why": "Satisfies provides type checking without widening the type. It ensures the value matches the type while keeping the most specific inferred type, enabling better autocomplete and type inference.",
+          "how": "Use `value satisfies Type`. TypeScript checks that value matches Type, but the type of value remains its inferred type, not Type.",
+          "keyPoints": [
+            "Syntax: value satisfies Type",
+            "Checks type without widening",
+            "Preserves specific type",
+            "Safer than type assertion",
+            "TypeScript 4.9+"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is the satisfies operator?",
+              "answer": "The `satisfies` operator ensures a value matches a type while preserving the most specific inferred type. It's like a type assertion but safer - it checks the type without widening it, enabling better autocomplete and type inference."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Satisfies Operator",
+            "description": "Type check without widening",
+            "code": "// Without satisfies\nconst config = {\n  apiUrl: \"https://api.example.com\",\n  timeout: 5000\n} as Config; // Type is Config (widened)\n\n// With satisfies\nconst config2 = {\n  apiUrl: \"https://api.example.com\",\n  timeout: 5000\n} satisfies Config;\n// Type is { apiUrl: string; timeout: number } (specific)\n// But checked against Config\n\n// Better autocomplete and type inference\n// while ensuring it matches the interface"
+          }
+        ]
+      }
+    ]
+  }
+]

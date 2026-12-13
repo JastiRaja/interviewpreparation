@@ -646,6 +646,33 @@ function DemoBlock({
   );
 }
 
+export function ReactPracticalDemoByConceptId(conceptId: string): ReactNode | null {
+  switch (conceptId) {
+    case "61":
+      return <CardList />;
+    case "62":
+      return <Navbar />;
+    case "63":
+      return <ModalDemo />;
+    case "64":
+      return <Tabs />;
+    case "65":
+      return <SearchFilter />;
+    case "66":
+      return <Pagination />;
+    case "67":
+      return <FormValidation />;
+    case "68":
+      return <DashboardLayout />;
+    case "69":
+      return <ApiCards />;
+    case "70":
+      return <ReusableDemo />;
+    default:
+      return null;
+  }
+}
+
 /* =====================================================
    MAIN EXPORT
 ===================================================== */

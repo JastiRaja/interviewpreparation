@@ -1,0 +1,187 @@
+[
+  {
+    "id": "interview-scenarios",
+    "title": "Interview scenarios",
+    "icon": "🎤",
+    "heroTitle": "🎤 Git interview scenarios",
+    "heroSubtitle": "Merge/rebase decisions, incidents, and team workflows interviewers ask about",
+    "heroGradient": "from-amber-500 to-orange-600",
+    "concepts": [
+      {
+        "id": "49",
+        "number": 49,
+        "title": "Merge vs rebase on shared branches",
+        "description": "Policy and communication",
+        "priority": "🔥",
+        "theory": {
+          "what": "Merge creates a merge commit joining histories; rebase replays commits on a new base for a linear history. Both are valid—policy depends on whether commits are shared.",
+          "why": "Interviewers test whether you avoid rewriting public history, understand code review flow, and can explain trunk-based development versus long-lived branches.",
+          "how": "Rebase locally on feature branches before opening a PR; merge (or squash-merge) into main per team policy. Never rebase commits others have pulled. Use git pull --rebase only when you own the branch.",
+          "keyPoints": [
+            "Merge preserves exact history; rebase rewrites commit SHAs",
+            "Golden rule: do not rebase pushed shared commits",
+            "Squash-merge keeps main readable while preserving PR discussion",
+            "Communicate when force-push is required on a PR branch"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "When would you merge instead of rebase?",
+              "answer": "When integrating long-lived shared branches (main into release) or when preserving audit history matters. Merge is safer on branches multiple people track because SHAs stay stable."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Common team flows",
+            "code": "# Update feature branch with latest main (you own the branch)\ngit fetch origin\ngit rebase origin/main\n\n# Integrate main into release branch (shared)\ngit checkout release\ngit merge origin/main\n\n# After review: squash merge on GitHub keeps main linear"
+          }
+        ]
+      },
+      {
+        "id": "50",
+        "number": 50,
+        "title": "Recovering from a bad push",
+        "description": "Revert vs reset",
+        "priority": "🔥",
+        "theory": {
+          "what": "git revert adds a new commit that undoes a change (safe on public branches); reset moves branch pointer and can discard history (dangerous when shared).",
+          "why": "Production incident questions often ask how you roll back quickly without breaking collaborators.",
+          "how": "On main: git revert <sha> and deploy. Avoid git push --force on shared branches. For local mistakes before push: git reset --soft HEAD~1 keeps changes staged.",
+          "keyPoints": [
+            "revert is forward-fix; reset rewrites history",
+            "force-with-lease is safer than --force when you must update a remote you own",
+            "Tag releases so rollbacks are unambiguous"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you roll back a broken commit already on main?",
+              "answer": "Create a revert commit (git revert) and ship through the normal CI/CD pipeline. This preserves history and avoids force-pushing over teammates' clones."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Revert on shared main",
+            "code": "git log --oneline -5\ngit revert abc1234 -m 1   # merge revert if needed\ngit push origin main"
+          }
+        ]
+      },
+      {
+        "id": "51",
+        "number": 51,
+        "title": "git bisect for regressions",
+        "description": "Binary search commits",
+        "priority": "🔥",
+        "theory": {
+          "what": "git bisect walks commit history with a binary search to find the first bad commit given a good and bad endpoint.",
+          "why": "Demonstrates systematic debugging when a test started failing between releases.",
+          "how": "Mark good tag, mark current HEAD bad, run test script via git bisect run. Git checks out midpoints until it isolates the offending commit.",
+          "keyPoints": [
+            "Requires reproducible good/bad test",
+            "bisect run automates the loop",
+            "Pair with CI job or unit test command"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Explain how you would find which commit introduced a flaky test.",
+              "answer": "Use git bisect with a script that exits 0 when the test passes and 1 when it fails, between last green release tag and HEAD. Automate with git bisect run to avoid manual checkouts."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Automated bisect",
+            "code": "git bisect start\ngit bisect bad\ngit bisect good v2.4.0\ngit bisect run npm test -- --grep \"checkout\""
+          }
+        ]
+      },
+      {
+        "id": "52",
+        "number": 52,
+        "title": "Stash, cherry-pick, and hotfixes",
+        "description": "Interruptible workflow",
+        "priority": "🔥",
+        "theory": {
+          "what": "git stash shelves WIP changes; cherry-pick applies a specific commit onto another branch—common for hotfixing production.",
+          "why": "Interviewers ask how you context-switch during incidents without losing work.",
+          "how": "stash push -u before switching branches; cherry-pick the fix commit onto release; run tests; tag hotfix release.",
+          "keyPoints": [
+            "stash is local—communicate hotfix branches",
+            "cherry-pick may need conflict resolution",
+            "Prefer small single-purpose commits to ease cherry-picks"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you land a production hotfix while mid-feature?",
+              "answer": "Stash or commit WIP on a feature branch, branch from production tag, implement fix, cherry-pick or merge to main and backport to release, then resume feature with stash pop."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Hotfix flow",
+            "code": "git stash push -m \"wip feature\"\ngit checkout -b hotfix/payment release-2.4\n# fix, commit\ngit cherry-pick <sha> main\ngit checkout feature/checkout\ngit stash pop"
+          }
+        ]
+      },
+      {
+        "id": "53",
+        "number": 53,
+        "title": "Code review with Git",
+        "description": "Small commits and blame",
+        "priority": "🔥",
+        "theory": {
+          "what": "Effective reviews use focused PRs, descriptive messages, and git blame only for context—not blame culture.",
+          "why": "Senior interviews cover how you keep history readable and reviews fast.",
+          "how": "Atomic commits, link tickets, use git log -p and blame to understand intent before asking authors.",
+          "keyPoints": [
+            "Small PRs reduce risk and review time",
+            "Conventional commits help changelogs",
+            "blame shows last touch—not fault"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What makes a Git history easy to review?",
+              "answer": "Small scoped commits, imperative messages, tests in the same PR, and avoiding noisy reformat commits mixed with logic changes."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Review helpers",
+            "code": "git log --oneline --graph --decorate -20\ngit show <sha>\ngit blame -L 120,160 src/checkout.ts"
+          }
+        ]
+      },
+      {
+        "id": "54",
+        "number": 54,
+        "title": "Monorepo and large-repo Git tips",
+        "description": "Sparse checkout and partial clone",
+        "priority": "🔥",
+        "theory": {
+          "what": "Large repositories use partial clone, sparse-checkout, and shallow fetch to keep clones fast.",
+          "why": "Platform teams ask about developer experience at scale.",
+          "how": "git clone --filter=blob:none, enable sparse-checkout for your service folder, fetch depth limits in CI.",
+          "keyPoints": [
+            "partial clone reduces download size",
+            "sparse-checkout limits working tree",
+            "CI often uses shallow clones with fetch-depth"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How would you speed up clones in a huge monorepo?",
+              "answer": "Use partial clone (filter=blob:none), sparse-checkout for the team's path, and cache layers in CI with shallow fetch plus submodule discipline if submodules exist."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Sparse checkout (modern)",
+            "code": "git clone --filter=blob:none https://github.com/org/monorepo.git\ncd monorepo\ngit sparse-checkout init --cone\ngit sparse-checkout set services/payments"
+          }
+        ]
+      }
+    ]
+  }
+]

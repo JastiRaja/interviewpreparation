@@ -300,6 +300,71 @@ INFO memory
 MONITOR`,
   },
   {
+    id: "java-spring",
+    title: "Java, Maven & Spring Boot",
+    summary: "Compile, package, and run Spring Boot apps from the terminal.",
+    code: `java -version
+javac App.java && java App
+
+mvn clean test package
+mvn spring-boot:run
+mvn dependency:tree
+
+./gradlew bootRun
+
+java -jar target/app-0.0.1-SNAPSHOT.jar
+SPRING_PROFILES_ACTIVE=prod java -jar app.jar
+curl -s localhost:8080/actuator/health`,
+  },
+  {
+    id: "postman",
+    title: "Postman",
+    summary: "Collections, environments, Bearer JWT, and collection runner.",
+    code: `# Environment variables: baseUrl, accessToken
+# Authorization tab → Bearer Token → {{accessToken}}
+
+# Example request
+GET {{baseUrl}}/api/users/me
+
+# Tests tab
+pm.test("OK", () => pm.response.to.have.status(200));`,
+  },
+  {
+    id: "gitlab-ci",
+    title: "GitLab CI/CD (.gitlab-ci.yml)",
+    summary: "Typical test → build → deploy pipeline for Java or Node repos.",
+    code: `stages: [test, build, deploy]
+
+test:
+  image: eclipse-temurin:17-jdk
+  script:
+    - mvn test
+
+build:
+  image: docker:24
+  services: [docker:24-dind]
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+
+deploy_prod:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - echo "Deploy image $CI_COMMIT_SHA"`,
+  },
+  {
+    id: "http-curl",
+    title: "HTTP / REST (curl)",
+    summary: "Inspect APIs from the shell during interviews and debugging.",
+    code: `curl -i https://api.example.com/users
+curl -X POST -H "Content-Type: application/json" \\
+  -d '{"email":"a@b.com"}' https://api.example.com/users
+curl -H "Authorization: Bearer $TOKEN" https://api.example.com/me
+curl -o /dev/null -s -w '%{http_code}\\n' https://api.example.com/health`,
+  },
+  {
     id: "linux-cli",
     title: "Linux CLI & Network debugging",
     summary: "Process inspection, listening ports, curl HTTP testing, and log analysis.",

@@ -70,9 +70,32 @@ export const gitCommandGroups: CommandRecapGroup[] = [
     title: "Stash & undo",
     rows: [
       { command: "git stash", purpose: "Save uncommitted changes temporarily." },
+      { command: "git stash push -u -m \"wip\"", purpose: "Stash including untracked files with a message." },
+      { command: "git stash list", purpose: "List saved stashes." },
       { command: "git stash pop", purpose: "Apply newest stash and remove it from list." },
       { command: "git revert <commit>", purpose: "New commit that undoes a past commit (safe for shared history)." },
+      { command: "git reset --soft HEAD~1", purpose: "Undo last commit but keep changes staged." },
       { command: "git reset --hard HEAD~1", purpose: "Remove last commit and discard changes.", note: "Destructive." },
+    ],
+  },
+  {
+    title: "Rebase, cherry-pick & bisect",
+    rows: [
+      { command: "git rebase origin/main", purpose: "Replay your branch commits on latest main (local feature branch)." },
+      { command: "git cherry-pick <sha>", purpose: "Apply a specific commit onto current branch (hotfixes)." },
+      { command: "git bisect start", purpose: "Begin binary search for a bad commit." },
+      { command: "git bisect good <tag> && git bisect bad", purpose: "Mark known good and bad endpoints." },
+      { command: "git bisect run npm test", purpose: "Automate bisect with a test script." },
+      { command: "git reflog", purpose: "Recover “lost” commits after reset or rebase.", note: "Local safety net." },
+    ],
+  },
+  {
+    title: "GitHub CLI (gh)",
+    rows: [
+      { command: "gh auth login", purpose: "Authenticate GitHub CLI." },
+      { command: "gh pr create --fill", purpose: "Open a PR using commit messages as body." },
+      { command: "gh pr checkout 123", purpose: "Check out a pull request locally." },
+      { command: "gh run list", purpose: "List GitHub Actions workflow runs." },
     ],
   },
 ];
@@ -159,6 +182,24 @@ export const nodeCommandGroups: CommandRecapGroup[] = [
       { command: "const fs = require(\"fs\")", purpose: "CommonJS require (typical in older Node or .cjs files)." },
       { command: "import fs from \"node:fs\"", purpose: "ESM import (type: module or .mjs)." },
       { command: "\"type\": \"module\" in package.json", purpose: "Treat .js files as ES modules." },
+    ],
+  },
+  {
+    title: "PM2 (production process manager)",
+    rows: [
+      { command: "pm2 start app.js -i max", purpose: "Cluster mode across all CPU cores." },
+      { command: "pm2 start npm --name api -- run start", purpose: "Run package.json start script under PM2." },
+      { command: "pm2 logs api --lines 100", purpose: "Tail application logs." },
+      { command: "pm2 reload api", purpose: "Zero-downtime reload (cluster)." },
+      { command: "pm2 save && pm2 startup", purpose: "Restore processes after server reboot." },
+    ],
+  },
+  {
+    title: "Express / debugging (quick)",
+    rows: [
+      { command: "DEBUG=express:* node server.js", purpose: "Verbose Express debug logging (dev)." },
+      { command: "NODE_ENV=production node server.js", purpose: "Typical production runtime flag." },
+      { command: "node --trace-warnings app.js", purpose: "Print stack traces for process warnings." },
     ],
   },
 ];
@@ -431,6 +472,255 @@ export const sqlCommandGroups: CommandRecapGroup[] = [
       { command: "mysql -u root -p -e \"SHOW PROCESSLIST;\"", purpose: "List active client connections and slow queries." },
       { command: "CREATE INDEX CONCURRENTLY idx_users_email ON users(email);", purpose: "Build index without locking table writes (Postgres)." },
       { command: "VACUUM ANALYZE table_name;", purpose: "Reclaim dead tuples and update query planner statistics." },
+    ],
+  },
+];
+
+export const javaCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "JDK & compile",
+    rows: [
+      { command: "java -version", purpose: "Installed JRE/JDK version." },
+      { command: "javac App.java", purpose: "Compile Java source to .class files." },
+      { command: "java com.example.App", purpose: "Run main class (classpath must include package path)." },
+      { command: "jar tf app.jar", purpose: "List contents of a JAR." },
+    ],
+  },
+  {
+    title: "Maven",
+    rows: [
+      { command: "mvn -v", purpose: "Maven and Java version." },
+      { command: "mvn clean", purpose: "Delete target/ build output." },
+      { command: "mvn test", purpose: "Run unit tests." },
+      { command: "mvn package -DskipTests", purpose: "Build JAR/WAR without tests." },
+      { command: "mvn spring-boot:run", purpose: "Start Spring Boot app from source (dev)." },
+      { command: "mvn dependency:tree", purpose: "Print dependency tree (conflict debugging)." },
+    ],
+  },
+  {
+    title: "Gradle",
+    rows: [
+      { command: "./gradlew tasks", purpose: "List available Gradle tasks." },
+      { command: "./gradlew test", purpose: "Run tests." },
+      { command: "./gradlew bootRun", purpose: "Spring Boot run task (with plugin)." },
+      { command: "./gradlew build", purpose: "Compile, test, and assemble artifacts." },
+    ],
+  },
+  {
+    title: "Spring Boot JAR",
+    rows: [
+      { command: "java -jar target/app-0.0.1-SNAPSHOT.jar", purpose: "Run packaged Spring Boot fat JAR." },
+      { command: "SPRING_PROFILES_ACTIVE=prod java -jar app.jar", purpose: "Run with prod profile." },
+      { command: "curl -s localhost:8080/actuator/health", purpose: "Health check when Actuator is enabled." },
+    ],
+  },
+];
+
+export const httpCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "curl (REST debugging)",
+    rows: [
+      { command: "curl -i https://api.example.com/users", purpose: "Show response headers + body." },
+      { command: "curl -X POST -H \"Content-Type: application/json\" -d '{\"x\":1}' URL", purpose: "JSON POST request." },
+      { command: "curl -o /dev/null -s -w '%{http_code}\\n' URL", purpose: "Print only HTTP status code." },
+      { command: "curl -H \"Authorization: Bearer $TOKEN\" URL", purpose: "Authenticated API call." },
+    ],
+  },
+  {
+    title: "httpie (optional CLI)",
+    rows: [
+      { command: "http GET api.example.com/users", purpose: "Readable request/response (if httpie installed)." },
+      { command: "http POST api.example.com/login email=a@b.com password=secret", purpose: "Form-style POST." },
+    ],
+  },
+  {
+    title: "OpenAPI / codegen",
+    rows: [
+      { command: "npx @openapitools/openapi-generator-cli generate -i openapi.yaml -g typescript-fetch -o src/api", purpose: "Generate typed API client from OpenAPI spec." },
+    ],
+  },
+];
+
+export const mongodbCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "mongosh connect",
+    rows: [
+      { command: "mongosh mongodb://127.0.0.1:27017/mydb", purpose: "Local shell connection." },
+      { command: "mongosh \"$MONGODB_URI\"", purpose: "Connect using env var (Atlas/local)." },
+      { command: "show dbs / show collections", purpose: "List databases and collections." },
+    ],
+  },
+  {
+    title: "CRUD & indexes",
+    rows: [
+      { command: "db.users.find({ status: \"active\" }).limit(20)", purpose: "Query with filter and limit." },
+      { command: "db.users.insertOne({ email: \"a@b.com\" })", purpose: "Insert one document." },
+      { command: "db.users.updateOne({ _id }, { $set: { name: \"A\" } })", purpose: "Update fields." },
+      { command: "db.orders.createIndex({ userId: 1, createdAt: -1 })", purpose: "Compound index for common query." },
+    ],
+  },
+];
+
+export const pythonCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "venv & pip",
+    rows: [
+      { command: "python -m venv .venv", purpose: "Create virtual environment." },
+      { command: "source .venv/bin/activate", purpose: "Activate venv (Linux/macOS)." },
+      { command: ".venv\\Scripts\\activate", purpose: "Activate venv (Windows)." },
+      { command: "pip install -r requirements.txt", purpose: "Install pinned dependencies." },
+      { command: "pip freeze > requirements.txt", purpose: "Export current packages." },
+    ],
+  },
+  {
+    title: "Run & quality",
+    rows: [
+      { command: "python -m pytest -q", purpose: "Run test suite." },
+      { command: "uvicorn main:app --reload --port 8000", purpose: "FastAPI dev server with reload." },
+      { command: "python -m black .", purpose: "Format code (if Black installed)." },
+    ],
+  },
+];
+
+export const golangCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "go toolchain",
+    rows: [
+      { command: "go version", purpose: "Go compiler version." },
+      { command: "go mod init example.com/myapp", purpose: "Initialize module in new project." },
+      { command: "go mod tidy", purpose: "Add/remove modules to match imports." },
+      { command: "go run .", purpose: "Compile and run package main." },
+      { command: "go test ./...", purpose: "Run all tests recursively." },
+      { command: "go build -o bin/api ./cmd/api", purpose: "Build binary to bin/api." },
+    ],
+  },
+  {
+    title: "Diagnostics",
+    rows: [
+      { command: "go test -race ./...", purpose: "Race detector in tests." },
+      { command: "go vet ./...", purpose: "Static analysis for suspicious constructs." },
+      { command: "go tool pprof http://localhost:6060/debug/pprof/profile", purpose: "CPU profile (with net/http/pprof imported)." },
+    ],
+  },
+];
+
+export const cloudCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "AWS CLI (essentials)",
+    rows: [
+      { command: "aws sts get-caller-identity", purpose: "Verify credentials and account." },
+      { command: "aws s3 ls s3://my-bucket/", purpose: "List bucket objects." },
+      { command: "aws s3 cp ./file.zip s3://my-bucket/path/", purpose: "Upload file to S3." },
+      { command: "aws lambda list-functions", purpose: "List Lambda functions in region." },
+    ],
+  },
+  {
+    title: "Terraform",
+    rows: [
+      { command: "terraform init", purpose: "Download providers and initialize backend." },
+      { command: "terraform plan", purpose: "Preview infrastructure changes." },
+      { command: "terraform apply", purpose: "Apply planned changes." },
+      { command: "terraform fmt -recursive", purpose: "Format .tf files." },
+    ],
+  },
+];
+
+export const observabilityCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "Logs (journald / Docker)",
+    rows: [
+      { command: "journalctl -u myservice -f", purpose: "Follow systemd service logs (Linux)." },
+      { command: "docker logs -f --since 10m <container>", purpose: "Recent container logs." },
+    ],
+  },
+  {
+    title: "Metrics & traces (ops)",
+    rows: [
+      { command: "curl -s localhost:9090/api/v1/query?query=up", purpose: "Prometheus instant query example." },
+      { command: "kubectl top pods", purpose: "Pod CPU/memory (metrics-server)." },
+    ],
+  },
+];
+
+export const securityCliCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "TLS & secrets hygiene",
+    rows: [
+      { command: "openssl s_client -connect api.example.com:443 -servername api.example.com", purpose: "Inspect TLS certificate chain." },
+      { command: "gitleaks detect --source .", purpose: "Scan repo for committed secrets (example tool)." },
+      { command: "npm audit --production", purpose: "Known vulnerabilities in production deps." },
+    ],
+  },
+];
+
+export const nginxCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "Nginx admin",
+    rows: [
+      { command: "nginx -t", purpose: "Test config syntax." },
+      { command: "systemctl reload nginx", purpose: "Reload config without dropping connections." },
+      { command: "tail -f /var/log/nginx/access.log", purpose: "Live access log tail." },
+    ],
+  },
+];
+
+/** Flatten Docker + K8s for deploy track sidebar. */
+export const containersCommandGroups: CommandRecapGroup[] = [...dockerCommandGroups, ...k8sCommandGroups];
+
+/** Redis-focused recap for caching track. */
+export const cachingCommandGroups: CommandRecapGroup[] = redisCommandGroups;
+
+/** Linux/network CLI often used with CS fundamentals. */
+export const csFundamentalsCommandGroups: CommandRecapGroup[] = linuxCommandGroups;
+
+export const postmanCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "Postman essentials",
+    rows: [
+      { command: "New → HTTP Request → Save to Collection", purpose: "Organize APIs by feature/service." },
+      { command: "Environment: baseUrl, accessToken", purpose: "Switch dev/stage/prod without editing URLs." },
+      { command: "Authorization: Bearer Token → {{accessToken}}", purpose: "Attach JWT to all requests in folder." },
+      { command: "Tests tab: pm.test(\"status\", () => pm.response.to.have.status(200))", purpose: "Automated checks in collection runner." },
+      { command: "Runner → Run collection", purpose: "Regression sweep before frontend integration." },
+    ],
+  },
+];
+
+export const gitlabCiCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "GitLab CI (.gitlab-ci.yml)",
+    rows: [
+      { command: "stages: [test, build, deploy]", purpose: "Pipeline stage order." },
+      { command: "image: node:20 / eclipse-temurin:17-jdk", purpose: "Job container image." },
+      { command: "script: - mvn test / npm run test", purpose: "Commands run in each job." },
+      { command: "artifacts: paths: [target/*.jar]", purpose: "Pass build outputs to deploy stage." },
+      { command: "only: / rules: - if: $CI_COMMIT_BRANCH == \"main\"", purpose: "When jobs run (prefer rules: in modern GitLab)." },
+    ],
+  },
+  {
+    title: "GitLab CLI / ops",
+    rows: [
+      { command: "glab ci view", purpose: "Watch pipeline status (GitLab CLI)." },
+      { command: "glab mr create", purpose: "Open merge request from terminal." },
+    ],
+  },
+];
+
+export const frontendEngCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "Testing CLIs",
+    rows: [
+      { command: "npx vitest run", purpose: "Run unit/component tests (Vitest)." },
+      { command: "npx playwright test", purpose: "Run end-to-end tests headless." },
+      { command: "npx playwright test --ui", purpose: "Interactive Playwright UI mode." },
+      { command: "npx msw init public/", purpose: "Scaffold Mock Service Worker for API mocks." },
+    ],
+  },
+  {
+    title: "Performance & a11y",
+    rows: [
+      { command: "npx lighthouse https://localhost:5173 --view", purpose: "Lighthouse audit (needs running dev server)." },
+      { command: "npx @axe-core/cli https://yoursite.com", purpose: "Automated accessibility scan (example)." },
     ],
   },
 ];

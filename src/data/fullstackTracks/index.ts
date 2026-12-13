@@ -16,4 +16,11 @@ export { golangTrack } from "./golang";
 export { pythonTrack } from "./python";
 export { csFundamentalsTrack } from "./csfundamentals";
 export { javaFullStackTrack } from "./javafullstack";
+export { reactTrack } from "./react";
+export { typescriptTrack } from "./typescript";
+export { nodejsTrack } from "./nodejs";
+export { gitTrack } from "./git";
+export { nextjsTrack } from "./nextjs";
+export { tailwindTrack } from "./tailwind";
+export { javaTrack } from "./java";
 

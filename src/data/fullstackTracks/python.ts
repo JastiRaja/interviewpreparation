@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const pythonTrack: FullStackTrack = {
   layoutTitle: "Python Backend Architecture & Internals",
   layoutSubtitle: "GIL mechanics & free-threading, asyncio event loop, memory streaming generators, and FastAPI v2",
   accent: "blue",
   defaultSectionId: "runtime-concurrency",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "runtime-concurrency",
       title: "Runtime & Concurrency",
@@ -244,5 +245,5 @@ async def create_user(
         },
       ],
     },
-  ],
+  ], "python"),
 };

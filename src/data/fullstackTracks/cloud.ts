@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const cloudTrack: FullStackTrack = {
   layoutTitle: "Cloud Architecture, Serverless & IaC",
   layoutSubtitle: "AWS S3 Pre-Signed URLs, Lambda Serverless, VPC/IAM Security, and Terraform",
   accent: "orange",
   defaultSectionId: "aws-serverless",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "aws-serverless",
       title: "AWS & Serverless",
@@ -257,5 +258,5 @@ data "aws_iam_policy_document" "s3_oac_policy" {
         },
       ],
     },
-  ],
+  ], "cloud"),
 };

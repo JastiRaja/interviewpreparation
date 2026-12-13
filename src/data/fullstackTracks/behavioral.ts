@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const behavioralTrack: FullStackTrack = {
   layoutTitle: "Behavioral & Engineering Leadership",
-  layoutSubtitle: "STAR framework, production outages, technical disagreements, tech debt, and leadership",
+  layoutSubtitle: "STAR, incidents, conflict, mentoring, failure stories, and prioritization",
   accent: "violet",
   defaultSectionId: "star-framework",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "star-framework",
       title: "STAR & Story Crafting",
@@ -247,5 +248,175 @@ STRANGLER FIG MIGRATION (Legacy Monolith -> Modern Microservice)
         },
       ],
     },
-  ],
+    {
+      id: "growth-and-ownership",
+      title: "Growth & ownership",
+      icon: "🌱",
+      heroTitle: "🌱 Mentoring, failure, and ambiguous ownership",
+      heroSubtitle: "Senior bar: influence without authority and learning from misses",
+      heroGradient: "from-indigo-600 via-violet-700 to-fuchsia-800",
+      concepts: [
+        {
+          id: "6",
+          number: 6,
+          title: "Mentoring & uplifting teammates",
+          priority: "🔥",
+          theory: {
+            what: "Mentoring is structured help: pairing, RFC reviews, career conversations, and creating psychological safety so others ship confidently.",
+            why: "Staff+ loops evaluate whether you multiply team output—not only personal velocity.",
+            how: "Use growth plans with measurable goals, delegate stretch tasks with guardrails, and give specific feedback (SBI: Situation-Behavior-Impact).",
+            keyPoints: [
+              "Teach fishing: docs, templates, and review checklists",
+              "Rotate on-call pairing for juniors",
+              "Celebrate public learning posts and post-mortems",
+            ],
+            interviewQuestions: [
+              {
+                question: "Tell me about a time you mentored someone who was struggling.",
+                answer:
+                  "Describe diagnosing the gap (skill vs context vs confidence), pairing on a bounded task, defining success metrics (PR turnaround, fewer reverts), and stepping back once they owned the area. End with how the team velocity improved.",
+              },
+              {
+                question: "How do you give hard feedback without demotivating?",
+                answer:
+                  "Use SBI on observable behavior, focus on customer impact, co-design next steps, and follow up on improvement. Separate person from behavior and document agreements.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Mentoring 1:1 template",
+            code: `Goals (quarter): own payments integration tests + on-call shadow\nBlockers: unclear API contract → schedule arch review\nFeedback: last PR had missing edge cases → pair on table-driven tests\nNext check-in: 2 weeks with demo + retro`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "Failure, mistakes, and learning",
+          priority: "🔥",
+          theory: {
+            what: "Interviewers ask for real mistakes to see accountability, reflection, and systemic fixes—not excuses.",
+            why: "Zero-mistake answers sound fabricated; thoughtful failure stories build trust.",
+            how: "Pick a real miss, own your slice, explain detection, mitigation, and permanent prevention (tests, alerts, runbooks).",
+            keyPoints: [
+              "Never blame teammates publicly",
+              "Quantify customer impact honestly",
+              "Show changed personal habits afterward",
+            ],
+            interviewQuestions: [
+              {
+                question: "Tell me about a time you made a significant mistake in production.",
+                answer:
+                  "Brief incident, your specific action (config, query, deploy), fast mitigation, customer communication, and preventive tickets (test, canary, limit). Emphasize what you now always check before shipping.",
+              },
+              {
+                question: "Describe a project that failed or was canceled—what did you learn?",
+                answer:
+                  "Explain early signals ignored, how you advocated with data, decision to pivot or shut down, and how you reused learnings (prototype code, design patterns) on the next initiative.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Failure story outline",
+            code: `Mistake: shipped cache TTL=0 due to misread env flag\nImpact: 3x DB load for 22 minutes\nFix: rollback + feature flag\nPrevention: default-safe config + integration test asserting TTL`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "Ambiguity & end-to-end ownership",
+          priority: "🔥",
+          theory: {
+            what: "Senior engineers navigate vague asks: clarify outcomes, slice MVP, align stakeholders, and drive to measurable delivery.",
+            why: "Startups and big-co reorgs constantly throw ambiguous problems; interviewers test initiative.",
+            how: "Framework: clarify user/job-to-be-done → define success metrics → spike risks → milestone plan → weekly demos.",
+            keyPoints: [
+              "Write a one-pager before writing code",
+              "Identify unknowns and time-box spikes",
+              "Communicate trade-offs early to PM/leadership",
+            ],
+            interviewQuestions: [
+              {
+                question: "Tell me about a time you delivered without a clear spec.",
+                answer:
+                  "Explain how you interviewed stakeholders, wrote a lightweight PRD, agreed on MVP scope, shipped iteratively with metrics, and adjusted after user feedback. Highlight a decision you made without being asked.",
+              },
+              {
+                question: "How do you prioritize when everything is urgent?",
+                answer:
+                  "Rank by customer/revenue impact and irreversibility; negotiate scope; parallelize only where dependencies allow; make prioritization visible in a single doc or board. Mention saying no with alternatives.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Ambiguous project one-pager",
+            code: `Outcome: reduce onboarding drop-off 15%\nMVP: email verify + progress bar (2 sprints)\nMetrics: activation funnel, support tickets\nRisks: fraud checks → spike with security week 1`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "Cross-functional communication",
+          priority: "🔥",
+          theory: {
+            what: "Translating between engineering, product, design, and support with crisp written updates and predictable cadence.",
+            why: "Senior loops include PM/partner feedback on clarity and reliability.",
+            how: "Status formats: RAG dashboards, decision logs, RFCs with explicit ask, and incident comms templates.",
+            keyPoints: [
+              "Lead with decision needed and deadline",
+              "Separate facts vs assumptions",
+              "Document agreements after meetings",
+            ],
+            interviewQuestions: [
+              {
+                question: "Tell me about pushing back on a product deadline.",
+                answer:
+                  "Show data (scope, defects, on-call load), propose phased release or feature flag, align on quality bar, and commit once decision is made. Avoid purely emotional arguments.",
+              },
+              {
+                question: "How do you keep non-engineers informed during a long project?",
+                answer:
+                  "Weekly short updates: shipped, next, risks/asks; demo recordings; shared doc with metrics; early design/tech reviews to prevent late surprises.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Weekly stakeholder update",
+            code: `Shipped: checkout error banner + metrics\nNext: A/B on copy (Thu)\nRisks: legacy tax service latency — need SRE pairing\nAsk: PM confirm EU launch scope by Wed`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "Why this company & leveling stories",
+          priority: "🔥",
+          theory: {
+            what: "Motivation questions and 'tell me about yourself' set narrative arc: impact, growth, and fit with the company's mission and stage.",
+            why: "Strong candidates connect skills to business problems the hiring team actually has.",
+            how: "Prepare 90-second pitch: current scope → signature wins → why this role now → questions for them.",
+            keyPoints: [
+              "Research product, eng blog, and recent launches",
+              "Tie stories to role level (scope, ambiguity)",
+              "Prepare thoughtful questions for each interviewer",
+            ],
+            interviewQuestions: [
+              {
+                question: "Walk me through your background in two minutes.",
+                answer:
+                  "Structure: present role and scale → 2 impact highlights with metrics → technologies you want to deepen → why this team matches your next step. Practice timing and avoid résumé recitation.",
+              },
+              {
+                question: "Why do you want to work here?",
+                answer:
+                  "Combine mission alignment with specific product/technical challenge you can help with, referencing recent public work. Avoid generic praise; show you did homework.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "90-second pitch skeleton",
+            code: `Now: lead frontend @ B2B SaaS, 40k MAU\nWin: cut bundle 38%, improved LCP 2.1→1.3s\nNext: deepen platform perf + mentor\nWhy you: your edge compute + design system scale matches my goals`,
+          },
+        },
+      ],
+    },
+  ], "behavioral"),
 };

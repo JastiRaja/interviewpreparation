@@ -1,255 +1,33 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import ReactModule from "./components/ReactModule";
-import TypeScriptModule from "./components/TypeScriptModule";
-import NodeJSModule from "./components/NodeJSModule";
-import GitModule from "./components/GitModule";
-import NextJSModule from "./components/NextJSModule";
-import TailwindModule from "./components/TailwindModule";
-import JavaModule from "./components/JavaModule";
-import SqlModule from "./components/SqlModule";
-import HttpApisModule from "./components/HttpApisModule";
-import AuthModule from "./components/AuthModule";
-import ContainersModule from "./components/ContainersModule";
-import CachingModule from "./components/CachingModule";
-import SecurityMindsetModule from "./components/SecurityMindsetModule";
-import NosqlModule from "./components/NosqlModule";
-import ObservabilityModule from "./components/ObservabilityModule";
-import SystemDesignModule from "./components/SystemDesignModule";
-import DsaModule from "./components/DsaModule";
-import FrontendEngModule from "./components/FrontendEngModule";
-import CloudModule from "./components/CloudModule";
-import BehavioralModule from "./components/BehavioralModule";
-import AiEngineeringModule from "./components/AiEngineeringModule";
-import GolangModule from "./components/GolangModule";
-import PythonModule from "./components/PythonModule";
-import CsFundamentalsModule from "./components/CsFundamentalsModule";
-import JavaFullStackModule from "./components/JavaFullStackModule";
 import QuickCommandReference from "./components/QuickCommandReference";
+import ResumeStudyPath from "./components/ResumeStudyPath";
+import InterviewPlaybook2Yoe from "./components/InterviewPlaybook2Yoe";
+import ResumeCodingTasks from "./components/ResumeCodingTasks";
 import GlobalSearch from "./components/GlobalSearch";
+import ModuleLoader from "./components/ModuleLoader";
+import {
+  MODULE_REGISTRY,
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  isTopicModuleId,
+  getModuleEntry,
+  type ModuleId,
+  type TopicModuleId,
+} from "./config/moduleRegistry";
+import type { ConceptHit } from "./search/conceptIndex";
 
-type Module =
-  | "home"
-  | "react"
-  | "typescript"
-  | "nodejs"
-  | "git"
-  | "nextjs"
-  | "tailwind"
-  | "java"
-  | "sql"
-  | "http"
-  | "auth"
-  | "containers"
-  | "caching"
-  | "security"
-  | "nosql"
-  | "observability"
-  | "systemdesign"
-  | "dsa"
-  | "frontendeng"
-  | "cloud"
-  | "behavioral"
-  | "ai"
-  | "golang"
-  | "python"
-  | "csfundamentals"
-  | "javafullstack";
+const HOME_NAV = {
+  id: "home" as const,
+  title: "Home",
+  short: "Home",
+  icon: "🏠",
+  description: "Welcome to the learning platform",
+};
 
-interface NavItem {
-  id: Module;
-  title: string;
-  short: string;
-  icon: string;
-  description: string;
-}
+const navItems = [HOME_NAV, ...MODULE_REGISTRY];
 
-const navItems: NavItem[] = [
-  {
-    id: "home",
-    title: "Home",
-    short: "Home",
-    icon: "🏠",
-    description: "Welcome to the learning platform",
-  },
-  {
-    id: "react",
-    title: "React.js",
-    short: "React",
-    icon: "⚛️",
-    description: "Learn React fundamentals and hooks",
-  },
-  {
-    id: "typescript",
-    title: "TypeScript",
-    short: "TS",
-    icon: "📘",
-    description: "Master TypeScript types and interfaces",
-  },
-  {
-    id: "nodejs",
-    title: "Node.js",
-    short: "Node",
-    icon: "🟢",
-    description: "Understand Node.js and npm commands",
-  },
-  {
-    id: "git",
-    title: "Git & GitHub",
-    short: "Git",
-    icon: "📚",
-    description: "Master version control and collaboration",
-  },
-  {
-    id: "nextjs",
-    title: "Next.js",
-    short: "Next",
-    icon: "⚡",
-    description: "The React framework for production",
-  },
-  {
-    id: "tailwind",
-    title: "Tailwind CSS",
-    short: "TW",
-    icon: "🎨",
-    description: "Utility-first CSS framework",
-  },
-  {
-    id: "java",
-    title: "Java",
-    short: "Java",
-    icon: "☕",
-    description: "JVM, OOP, collections, Spring Boot, and APIs",
-  },
-  {
-    id: "javafullstack",
-    title: "Java Full Stack (2+ YOE)",
-    short: "Java FS",
-    icon: "🚀",
-    description: "75 interview Q&As: React, MUI, Axios, Java OOP, Spring Boot, PostgreSQL, Nginx & Scenarios",
-  },
-  {
-    id: "sql",
-    title: "SQL & databases",
-    short: "SQL",
-    icon: "🗄️",
-    description: "Relational modeling, queries, transactions, migrations",
-  },
-  {
-    id: "http",
-    title: "HTTP & APIs",
-    short: "HTTP",
-    icon: "🌐",
-    description: "Protocol semantics, REST, errors, and OpenAPI",
-  },
-  {
-    id: "auth",
-    title: "AuthN & AuthZ",
-    short: "Auth",
-    icon: "🔐",
-    description: "Sessions, JWT, OAuth2/OIDC, RBAC, and API keys",
-  },
-  {
-    id: "containers",
-    title: "Containers & deploy",
-    short: "Deploy",
-    icon: "🐳",
-    description: "Docker, Kubernetes, CI/CD, and twelve-factor config",
-  },
-  {
-    id: "caching",
-    title: "Caching & perf",
-    short: "Cache",
-    icon: "⚡",
-    description: "HTTP caches, CDNs, Redis, and invalidation",
-  },
-  {
-    id: "security",
-    title: "Security mindset",
-    short: "Sec",
-    icon: "🛡️",
-    description: "OWASP, XSS/CSRF/injection, headers, and supply chain",
-  },
-  {
-    id: "nosql",
-    title: "NoSQL",
-    short: "NoSQL",
-    icon: "🍃",
-    description: "Document, KV, wide-column, graph, and scale-out ops",
-  },
-  {
-    id: "observability",
-    title: "Observability",
-    short: "Observe",
-    icon: "📈",
-    description: "Logs, metrics, traces, SLOs, and correlation IDs",
-  },
-  {
-    id: "systemdesign",
-    title: "System Design",
-    short: "SysDesign",
-    icon: "🏗️",
-    description: "Scalability, load balancing, message queues, Saga, and case studies",
-  },
-  {
-    id: "dsa",
-    title: "DSA Patterns",
-    short: "DSA",
-    icon: "🧩",
-    description: "14 LeetCode patterns, Big-O reference, and algorithmic templates",
-  },
-  {
-    id: "frontendeng",
-    title: "FE Architecture",
-    short: "FE Arch",
-    icon: "📐",
-    description: "Web Vitals, TanStack Query, RTL, MSW, Playwright, and a11y",
-  },
-  {
-    id: "cloud",
-    title: "Cloud & IaC",
-    short: "Cloud",
-    icon: "☁️",
-    description: "AWS S3, Lambda Serverless, VPC, IAM, and Terraform IaC",
-  },
-  {
-    id: "behavioral",
-    title: "Behavioral & Lead",
-    short: "Lead",
-    icon: "👔",
-    description: "STAR method, outage post-mortems, tech debt, and leadership",
-  },
-  {
-    id: "ai",
-    title: "AI & GenAI",
-    short: "AI Eng",
-    icon: "🤖",
-    description: "RAG architectures, vector DBs (HNSW, pgvector), LLM tool calling, SSE streaming",
-  },
-  {
-    id: "golang",
-    title: "Go (Golang)",
-    short: "Go",
-    icon: "🐹",
-    description: "GMP concurrency scheduler, channels, worker pools, escape analysis, sync primitives",
-  },
-  {
-    id: "python",
-    title: "Python Backend",
-    short: "Python",
-    icon: "🐍",
-    description: "GIL internals, asyncio event loops, memory generators, and FastAPI + Pydantic v2",
-  },
-  {
-    id: "csfundamentals",
-    title: "CS Fundamentals",
-    short: "CS Fund",
-    icon: "💻",
-    description: "TCP lifecycle, congestion control, DNS/TLS 1.3, virtual memory paging, deadlocks",
-  },
-];
-
-const learnItems = navItems.filter((item) => item.id !== "home");
+const learnItems = MODULE_REGISTRY;
 
 function getModulePathFromHash(): string | null {
   const raw = window.location.hash.slice(1);
@@ -262,47 +40,19 @@ function getModulePathFromHash(): string | null {
   return segment ?? null;
 }
 
-export default function LearningApp() {
-  const getModuleFromURL = (): Module => {
-    const segment = getModulePathFromHash();
-    if (!segment) {
-      return "home";
-    }
-    const validModules: Module[] = [
-      "home",
-      "react",
-      "typescript",
-      "nodejs",
-      "git",
-      "nextjs",
-      "tailwind",
-      "java",
-      "sql",
-      "http",
-      "auth",
-      "containers",
-      "caching",
-      "security",
-      "nosql",
-      "observability",
-      "systemdesign",
-      "dsa",
-      "frontendeng",
-      "cloud",
-      "behavioral",
-      "ai",
-      "golang",
-      "python",
-      "csfundamentals",
-      "javafullstack",
-    ];
-    if (validModules.includes(segment as Module)) {
-      return segment as Module;
-    }
+function getModuleFromURL(): ModuleId {
+  const segment = getModulePathFromHash();
+  if (!segment || segment === "home") {
     return "home";
-  };
+  }
+  if (isTopicModuleId(segment)) {
+    return segment;
+  }
+  return "home";
+}
 
-  const [activeModule, setActiveModule] = useState<Module>(() => getModuleFromURL());
+export default function LearningApp() {
+  const [activeModule, setActiveModule] = useState<ModuleId>(() => getModuleFromURL());
 
   useEffect(() => {
     if (!window.location.hash || window.location.hash === "#") {
@@ -312,7 +62,8 @@ export default function LearningApp() {
 
   useEffect(() => {
     const newHash = activeModule === "home" ? "#/" : `#/${activeModule}`;
-    if (window.location.hash !== newHash && !window.location.hash.includes("?")) {
+    const currentBase = window.location.hash.split("?")[0];
+    if (currentBase !== newHash && !window.location.hash.includes("?")) {
       window.history.replaceState(null, "", newHash);
     }
   }, [activeModule]);
@@ -330,10 +81,11 @@ export default function LearningApp() {
     };
   }, []);
 
-  const handleModuleChange = (moduleId: Module) => {
+  const handleModuleChange = (moduleId: ModuleId, query?: string) => {
     setActiveModule(moduleId);
     const newHash = moduleId === "home" ? "#/" : `#/${moduleId}`;
-    window.history.pushState(null, "", newHash);
+    const hashWithQuery = query ? `${newHash}?${query}` : newHash;
+    window.history.pushState(null, "", hashWithQuery);
   };
 
   const jumpToCommandBlock = (blockId: string) => {
@@ -345,63 +97,43 @@ export default function LearningApp() {
     });
   };
 
+  const jumpToHomeSection = (sectionId: string) => {
+    handleModuleChange("home");
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  };
+
+  const jumpToConcept = (hit: ConceptHit) => {
+    const params = new URLSearchParams({
+      section: hit.sectionId,
+      concept: hit.conceptId,
+    });
+    handleModuleChange(hit.moduleId, params.toString());
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        document.getElementById(`concept-${hit.conceptId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  };
+
   const isTopicModule = activeModule !== "home";
 
-  const renderContent = (onNavigate?: (moduleId: Module) => void) => {
-    switch (activeModule) {
-      case "react":
-        return <ReactModule />;
-      case "typescript":
-        return <TypeScriptModule />;
-      case "nodejs":
-        return <NodeJSModule />;
-      case "git":
-        return <GitModule />;
-      case "nextjs":
-        return <NextJSModule />;
-      case "tailwind":
-        return <TailwindModule />;
-      case "java":
-        return <JavaModule />;
-      case "sql":
-        return <SqlModule />;
-      case "http":
-        return <HttpApisModule />;
-      case "auth":
-        return <AuthModule />;
-      case "containers":
-        return <ContainersModule />;
-      case "caching":
-        return <CachingModule />;
-      case "security":
-        return <SecurityMindsetModule />;
-      case "nosql":
-        return <NosqlModule />;
-      case "observability":
-        return <ObservabilityModule />;
-      case "systemdesign":
-        return <SystemDesignModule />;
-      case "dsa":
-        return <DsaModule />;
-      case "frontendeng":
-        return <FrontendEngModule />;
-      case "cloud":
-        return <CloudModule />;
-      case "behavioral":
-        return <BehavioralModule />;
-      case "ai":
-        return <AiEngineeringModule />;
-      case "golang":
-        return <GolangModule />;
-      case "python":
-        return <PythonModule />;
-      case "csfundamentals":
-        return <CsFundamentalsModule />;
-      case "javafullstack":
-        return <JavaFullStackModule />;
-      default:
-        return <HomePage onNavigate={onNavigate} />;
+  const activeEntry = useMemo(() => {
+    if (activeModule === "home") return null;
+    return getModuleEntry(activeModule);
+  }, [activeModule]);
+
+  const renderContent = (onNavigate?: (moduleId: ModuleId, query?: string) => void) => {
+    if (activeModule === "home") {
+      return <HomePage onNavigate={onNavigate} onJumpToHomeSection={jumpToHomeSection} />;
     }
+    if (activeEntry) {
+      return <ModuleLoader entry={activeEntry} />;
+    }
+    return <HomePage onNavigate={onNavigate} onJumpToHomeSection={jumpToHomeSection} />;
   };
 
   return (
@@ -438,7 +170,8 @@ export default function LearningApp() {
             </button>
             <GlobalSearch
               topics={learnItems}
-              onSelectTopic={(id) => handleModuleChange(id as Module)}
+              onSelectTopic={(id) => handleModuleChange(id as TopicModuleId)}
+              onSelectConcept={jumpToConcept}
               onJumpToCommandBlock={jumpToCommandBlock}
               compact={isTopicModule}
             />
@@ -503,7 +236,7 @@ export default function LearningApp() {
               transition={{ duration: 0.22 }}
               className={isTopicModule ? "flex min-h-0 flex-1 flex-col" : "w-full min-h-0"}
             >
-              {renderContent(handleModuleChange)}
+              {renderContent((id, q) => handleModuleChange(id, q))}
             </motion.div>
           </AnimatePresence>
         </main>
@@ -542,9 +275,27 @@ export default function LearningApp() {
   );
 }
 
-function HomePage({ onNavigate }: { onNavigate?: (moduleId: Module) => void }) {
+function HomePage({
+  onNavigate,
+  onJumpToHomeSection,
+}: {
+  onNavigate?: (moduleId: ModuleId, query?: string) => void;
+  onJumpToHomeSection?: (sectionId: string) => void;
+}) {
+  const featured = learnItems.filter((m) => m.featured);
+  const byCategory = CATEGORY_ORDER.map((category) => ({
+    category,
+    items: learnItems.filter((m) => m.category === category),
+  }));
+
   return (
     <div className="w-full space-y-10 sm:space-y-12">
+      <ResumeStudyPath onNavigate={onNavigate} onJumpToHomeSection={onJumpToHomeSection} />
+
+      <InterviewPlaybook2Yoe onNavigate={onNavigate} />
+
+      <ResumeCodingTasks />
+
       <QuickCommandReference />
 
       <section className="rounded-3xl border border-zinc-200/80 bg-white/80 p-8 shadow-lg shadow-zinc-900/5 backdrop-blur-sm sm:p-10 md:p-12">
@@ -559,118 +310,67 @@ function HomePage({ onNavigate }: { onNavigate?: (moduleId: Module) => void }) {
             Ship better interviews
           </h2>
           <p className="text-base leading-relaxed text-zinc-600 sm:text-lg">
-            Master full-stack engineering, DSA coding patterns, system design architectures, cloud infrastructure,
-            testing, and leadership—with clear theory, copy-ready code, and interview-style Q&amp;A.
+            Start with featured tracks, search concepts globally with <kbd className="rounded border px-1">/</kbd>, and
+            drill interview Q&amp;A in practice mode on data-driven topics.
           </p>
         </motion.div>
       </section>
 
       <section>
-        <h3 className="mb-4 text-lg font-semibold text-zinc-900 sm:mb-6 sm:text-xl">Choose a track</h3>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {learnItems.map((item, index) => (
-            <motion.button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate?.(item.id)}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              className="group flex w-full flex-col rounded-2xl border border-zinc-200/90 bg-white p-5 text-left shadow-sm transition-all hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-500/10 sm:p-6"
-            >
-              <span className="mb-3 text-3xl sm:text-4xl">{item.icon}</span>
-              <h4 className="mb-2 text-lg font-bold text-zinc-900 sm:text-xl">{item.title}</h4>
-              <p className="mb-4 flex-1 text-sm leading-relaxed text-zinc-600 sm:text-base">{item.description}</p>
-              <span className="text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">
-                Open track →
-              </span>
-            </motion.button>
+        <h3 className="mb-4 text-lg font-semibold text-zinc-900 sm:mb-6 sm:text-xl">Featured tracks</h3>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((item, index) => (
+            <TrackCard key={item.id} item={item} index={index} onNavigate={onNavigate} />
           ))}
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-800 p-6 text-white shadow-xl shadow-indigo-900/20 sm:p-8 md:p-10">
-        <h3 className="mb-4 text-xl font-bold sm:text-2xl">What you&apos;ll cover</h3>
-        <ul className="grid gap-2 text-sm leading-relaxed text-indigo-50 sm:grid-cols-2 sm:gap-3 sm:text-base">
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> React components, hooks, and patterns
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> TypeScript types, generics, and tooling
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Node.js runtime, modules, and APIs
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Git workflows and collaboration
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Next.js routing and data fetching
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Tailwind layout and design tokens
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Java, JVM basics, OOP, collections, and Spring Boot
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> SQL, joins, transactions, indexes, and migrations
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> HTTP, REST, status codes, caching headers, and OpenAPI
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> AuthN/AuthZ, sessions, JWT, OAuth2/OIDC, RBAC
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Docker, Kubernetes basics, CI/CD, and prod config
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> CDN/browser caching, Redis patterns, invalidation
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> OWASP-style risks, secure headers, supply chain
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> NoSQL models, CAP, sharding, SQL vs document trade-offs
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Logs, metrics, traces, correlation IDs, and SLOs
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> System Design: scalability, load balancing, Kafka, Saga, and case studies
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> DSA: 14 LeetCode patterns, Two Pointers, Sliding Window, Trees, DP, and Big-O
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> FE Architecture: Core Web Vitals, TanStack Query, RTL, MSW, Playwright, and a11y
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Cloud &amp; IaC: AWS S3 Presigned URLs, Lambda Serverless, VPC, IAM, and Terraform
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Behavioral: STAR framework, outage post-mortems, conflict resolution, and leadership
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> AI Engineering: RAG pipelines, Vector DBs (HNSW, pgvector), LLM Tool Calling, and SSE Streaming
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Go (Golang): GMP Scheduler, channels, worker pools, escape analysis, and sync/atomic
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Python: GIL internals &amp; free-threading, asyncio TaskGroups, generators, and FastAPI v2
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> CS Fundamentals: TCP 3-way handshake, congestion control, DNS/TLS 1.3, paging, and deadlocks
-          </li>
-          <li className="flex gap-2">
-            <span aria-hidden>✓</span> Java Full Stack (2+ YOE): 75 interview Q&amp;As across React, MUI, Axios, Spring Boot, PostgreSQL, Nginx &amp; Scenarios
-          </li>
-        </ul>
-      </section>
+      {byCategory.map(({ category, items }) => (
+        <section key={category}>
+          <h3 className="mb-4 text-lg font-semibold text-zinc-900 sm:mb-6 sm:text-xl">
+            {CATEGORY_LABELS[category]}
+          </h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {items.map((item, index) => (
+              <TrackCard key={item.id} item={item} index={index} onNavigate={onNavigate} compact />
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
+  );
+}
+
+function TrackCard({
+  item,
+  index,
+  onNavigate,
+  compact,
+}: {
+  item: (typeof MODULE_REGISTRY)[number];
+  index: number;
+  onNavigate?: (moduleId: ModuleId) => void;
+  compact?: boolean;
+}) {
+  return (
+    <motion.button
+      type="button"
+      onClick={() => onNavigate?.(item.id)}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.03 }}
+      whileHover={{ scale: 1.01 }}
+      whileTap={{ scale: 0.99 }}
+      className="group flex w-full flex-col rounded-2xl border border-zinc-200/90 bg-white p-5 text-left shadow-sm transition-all hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-500/10 sm:p-6"
+    >
+      <span className={`mb-3 ${compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl"}`}>{item.icon}</span>
+      <h4 className={`mb-2 font-bold text-zinc-900 ${compact ? "text-base sm:text-lg" : "text-lg sm:text-xl"}`}>
+        {item.title}
+      </h4>
+      <p className={`mb-4 flex-1 leading-relaxed text-zinc-600 ${compact ? "text-sm" : "text-sm sm:text-base"}`}>
+        {item.description}
+      </p>
+      <span className="text-sm font-semibold text-indigo-600 group-hover:text-indigo-700">Open track →</span>
+    </motion.button>
   );
 }

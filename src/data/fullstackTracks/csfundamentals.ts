@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const csFundamentalsTrack: FullStackTrack = {
   layoutTitle: "CS Fundamentals: OS & Computer Networking",
   layoutSubtitle: "TCP lifecycle & congestion control, DNS/TLS 1.3 handshakes, virtual memory paging, and deadlocks",
   accent: "teal",
   defaultSectionId: "networking",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "networking",
       title: "Computer Networking",
@@ -255,5 +256,5 @@ t1.join(); t2.join()`,
         },
       ],
     },
-  ],
+  ], "csfundamentals"),
 };

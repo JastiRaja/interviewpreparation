@@ -1,0 +1,990 @@
+[
+  {
+    "id": "fundamentals",
+    "title": "Fundamentals",
+    "icon": "🔰",
+    "heroTitle": "🔰 Next.js Fundamentals",
+    "heroSubtitle": "App Router, rendering models, and project structure",
+    "heroGradient": "from-black to-gray-800",
+    "concepts": [
+      {
+        "id": "1",
+        "number": 1,
+        "title": "What is Next.js",
+        "description": "Initialize a new Next.js project",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js is a React framework that provides server-side rendering (SSR), static site generation (SSG), API routes, file-based routing, and optimizations out of the box. It's built on top of React.",
+          "why": "Next.js solves common React problems: routing, SSR, performance optimization, and deployment. It enables faster page loads, better SEO, and improved user experience. It's the most popular React framework for production.",
+          "how": "Install: 'npx create-next-app@latest'. Next.js provides file-based routing, automatic code splitting, image optimization, API routes, and built-in CSS support. It extends React with additional features.",
+          "keyPoints": [
+            "React framework for production",
+            "Server-side rendering (SSR)",
+            "Static site generation (SSG)",
+            "File-based routing",
+            "Built-in optimizations"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Next.js and why use it?",
+              "answer": "Next.js is a React framework that provides server-side rendering, static site generation, file-based routing, API routes, and optimizations out of the box. It solves common React problems like routing, SSR, performance, and SEO. It enables faster page loads, better SEO, and improved user experience. It's the most popular React framework for production applications."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Creating Next.js App",
+            "description": "Initialize a new Next.js project",
+            "code": "# Create new Next.js app\nnpx create-next-app@latest my-app\n\n# Options:\n# - TypeScript? Yes/No\n# - ESLint? Yes/No\n# - Tailwind CSS? Yes/No\n# - App Router? Yes/No\n# - src/ directory? Yes/No\n# - Import alias? @/*\n\n# Navigate to project\ncd my-app\n\n# Run development server\nnpm run dev\n# or\nyarn dev\n# or\npnpm dev\n\n# Open http://localhost:3000"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "number": 2,
+        "title": "Pages Router vs App Router",
+        "description": "Understanding the two routing systems",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js has two routing systems: Pages Router (older, file-based in /pages) and App Router (newer, React Server Components in /app). App Router is the recommended approach for new projects.",
+          "why": "App Router provides better performance with React Server Components, improved data fetching, layouts, loading states, and error handling. Pages Router is simpler but less powerful. Choose App Router for new projects.",
+          "how": "Pages Router: Create files in /pages directory. App Router: Create files in /app directory with special files (page.tsx, layout.tsx, loading.tsx, error.tsx). App Router uses React Server Components by default.",
+          "keyPoints": [
+            "Pages Router: /pages directory",
+            "App Router: /app directory (recommended)",
+            "App Router uses Server Components",
+            "Better performance with App Router",
+            "Choose App Router for new projects"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between Pages Router and App Router?",
+              "answer": "Pages Router uses /pages directory with file-based routing. App Router uses /app directory with React Server Components, layouts, loading states, and error boundaries. App Router provides better performance, improved data fetching, and is recommended for new projects. Pages Router is simpler but less powerful."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Pages Router vs App Router",
+            "description": "Understanding the two routing systems",
+            "code": "# Pages Router (older)\n# pages/index.js\nexport default function Home() {\n  return <h1>Home</h1>;\n}\n\n# pages/about.js\nexport default function About() {\n  return <h1>About</h1>;\n}\n\n# App Router (newer, recommended)\n# app/page.tsx\nexport default function Home() {\n  return <h1>Home</h1>;\n}\n\n# app/about/page.tsx\nexport default function About() {\n  return <h1>About</h1>;\n}\n\n# App Router special files:\n# - page.tsx (route)\n# - layout.tsx (shared layout)\n# - loading.tsx (loading UI)\n# - error.tsx (error UI)\n# - not-found.tsx (404 page)"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "number": 3,
+        "title": "Server-Side Rendering (SSR)",
+        "description": "Implementing SSR in Next.js",
+        "priority": "🔥",
+        "theory": {
+          "what": "Server-Side Rendering (SSR) renders React components on the server for each request. The server generates HTML and sends it to the client, improving initial load time and SEO.",
+          "why": "SSR improves SEO (search engines can crawl content), faster initial page load (HTML sent immediately), and better performance on slow devices. It's essential for content-heavy sites and SEO-critical pages.",
+          "how": "In Pages Router: Use 'getServerSideProps'. In App Router: Components are Server Components by default, or use async components. Data is fetched on the server for each request.",
+          "keyPoints": [
+            "Renders on server per request",
+            "Better SEO",
+            "Faster initial load",
+            "getServerSideProps (Pages Router)",
+            "Server Components (App Router)"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Server-Side Rendering in Next.js?",
+              "answer": "SSR renders React components on the server for each request, sending HTML to the client. It improves SEO, initial page load, and performance. In Pages Router, use getServerSideProps. In App Router, components are Server Components by default. Data is fetched on the server for each request."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Server-Side Rendering",
+            "description": "Implementing SSR in Next.js",
+            "code": "# Pages Router - getServerSideProps\n# pages/products/[id].js\nexport async function getServerSideProps(context) {\n  const { id } = context.params;\n  const res = await fetch(\\`https://api.example.com/products/\\${id}\\`);\n  const product = await res.json();\n  \n  return {\n    props: { product }\n  };\n}\n\nexport default function Product({ product }) {\n  return (\n    <div>\n      <h1>{product.name}</h1>\n      <p>{product.description}</p>\n    </div>\n  );\n}\n\n# App Router - Server Component (default)\n# app/products/[id]/page.tsx\nasync function getProduct(id: string) {\n  const res = await fetch(\\`https://api.example.com/products/\\${id}\\`);\n  return res.json();\n}\n\nexport default async function Product({ params }: { params: { id: string } }) {\n  const product = await getProduct(params.id);\n  \n  return (\n    <div>\n      <h1>{product.name}</h1>\n      <p>{product.description}</p>\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "number": 4,
+        "title": "Static Site Generation (SSG)",
+        "description": "Pre-rendering pages at build time",
+        "priority": "🔥",
+        "theory": {
+          "what": "Static Site Generation (SSG) pre-renders pages at build time. HTML is generated once during build and reused for all requests, providing the best performance.",
+          "why": "SSG provides the fastest page loads (pre-rendered HTML), excellent SEO, and can be served from CDN. It's perfect for content that doesn't change frequently like blogs, documentation, or marketing pages.",
+          "how": "In Pages Router: Use 'getStaticProps' and optionally 'getStaticPaths'. In App Router: Use 'generateStaticParams' for dynamic routes. Pages are generated at build time.",
+          "keyPoints": [
+            "Pre-renders at build time",
+            "Fastest performance",
+            "Perfect for static content",
+            "getStaticProps (Pages Router)",
+            "generateStaticParams (App Router)"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Static Site Generation in Next.js?",
+              "answer": "SSG pre-renders pages at build time, generating HTML once that's reused for all requests. It provides the fastest performance, excellent SEO, and can be served from CDN. Use getStaticProps in Pages Router or generateStaticParams in App Router. Perfect for content that doesn't change frequently."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Static Site Generation",
+            "description": "Pre-rendering pages at build time",
+            "code": "# Pages Router - getStaticProps\n# pages/blog/[slug].js\nexport async function getStaticPaths() {\n  const res = await fetch('https://api.example.com/posts');\n  const posts = await res.json();\n  \n  const paths = posts.map((post) => ({\n    params: { slug: post.slug }\n  }));\n  \n  return { paths, fallback: false };\n}\n\nexport async function getStaticProps({ params }) {\n  const res = await fetch(\\`https://api.example.com/posts/\\${params.slug}\\`);\n  const post = await res.json();\n  \n  return {\n    props: { post },\n    revalidate: 3600 // ISR: revalidate every hour\n  };\n}\n\nexport default function BlogPost({ post }) {\n  return (\n    <article>\n      <h1>{post.title}</h1>\n      <div>{post.content}</div>\n    </article>\n  );\n}\n\n# App Router - generateStaticParams\n# app/blog/[slug]/page.tsx\nexport async function generateStaticParams() {\n  const posts = await fetch('https://api.example.com/posts').then(res => res.json());\n  \n  return posts.map((post) => ({\n    slug: post.slug\n  }));\n}\n\nexport default async function BlogPost({ params }: { params: { slug: string } }) {\n  const post = await fetch(\\`https://api.example.com/posts/\\${params.slug}\\`).then(res => res.json());\n  \n  return (\n    <article>\n      <h1>{post.title}</h1>\n      <div>{post.content}</div>\n    </article>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "number": 5,
+        "title": "Incremental Static Regeneration (ISR)",
+        "description": "Updating static pages after build",
+        "priority": "🔥",
+        "theory": {
+          "what": "Incremental Static Regeneration (ISR) allows you to update static pages after build time without rebuilding the entire site. Pages are regenerated on-demand or on a schedule.",
+          "why": "ISR combines benefits of SSG (fast performance) with dynamic content. You can have thousands of pages without long build times, and content updates automatically. Perfect for e-commerce, blogs, or content sites.",
+          "how": "In Pages Router: Add 'revalidate' to getStaticProps return. In App Router: Export 'revalidate' constant or use 'export const dynamic = \"force-static\"'. Pages regenerate after the revalidate period.",
+          "keyPoints": [
+            "Updates static pages after build",
+            "Combines SSG with dynamic content",
+            "revalidate property",
+            "Regenerates on-demand or schedule",
+            "Perfect for large sites"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is Incremental Static Regeneration?",
+              "answer": "ISR allows updating static pages after build time without rebuilding the entire site. Add 'revalidate' to getStaticProps (Pages Router) or export 'revalidate' constant (App Router). Pages regenerate after the revalidate period. It combines SSG performance with dynamic content, perfect for large sites with frequently updated content."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Incremental Static Regeneration",
+            "description": "Updating static pages after build",
+            "code": "# Pages Router - ISR\n# pages/products/[id].js\nexport async function getStaticPaths() {\n  return {\n    paths: [],\n    fallback: 'blocking' // or 'true'\n  };\n}\n\nexport async function getStaticProps({ params }) {\n  const product = await fetch(\\`https://api.example.com/products/\\${params.id}\\`).then(res => res.json());\n  \n  return {\n    props: { product },\n    revalidate: 60 // Regenerate every 60 seconds\n  };\n}\n\n# App Router - ISR\n# app/products/[id]/page.tsx\nexport const revalidate = 60; // Regenerate every 60 seconds\n\nexport async function generateStaticParams() {\n  return []; // Generate on-demand\n}\n\nexport default async function Product({ params }: { params: { id: string } }) {\n  const product = await fetch(\\`https://api.example.com/products/\\${params.id}\\`).then(res => res.json());\n  \n  return (\n    <div>\n      <h1>{product.name}</h1>\n      <p>{product.price}</p>\n    </div>\n  );\n}\n\n# On-demand revalidation (App Router)\n# app/api/revalidate/route.ts\nexport async function POST(request: Request) {\n  const { path } = await request.json();\n  await fetch(\\`\\${process.env.NEXT_PUBLIC_URL}/api/revalidate?path=\\${path}&secret=\\${process.env.REVALIDATE_SECRET}\\`);\n  return Response.json({ revalidated: true });\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "routing",
+    "title": "Routing",
+    "icon": "🛣️",
+    "heroTitle": "🛣️ Routing",
+    "heroSubtitle": "App Router, dynamic routes, and navigation",
+    "heroGradient": "from-blue-500 to-indigo-500",
+    "concepts": [
+      {
+        "id": "6",
+        "number": 6,
+        "title": "File-Based Routing",
+        "description": "Understanding Next.js routing",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js uses file-based routing where the file structure determines routes. Files in /pages (Pages Router) or /app (App Router) automatically become routes.",
+          "why": "File-based routing is intuitive - the file structure matches the URL structure. No route configuration needed. It's simpler than manual routing and reduces boilerplate.",
+          "how": "Pages Router: Create files in /pages. App Router: Create folders with page.tsx. Dynamic routes use [param]. Nested routes use folders. Special files: _app.js, _document.js (Pages) or layout.tsx (App).",
+          "keyPoints": [
+            "File structure = URL structure",
+            "No route configuration",
+            "Dynamic routes: [param]",
+            "Nested routes: folders",
+            "Intuitive and simple"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does file-based routing work in Next.js?",
+              "answer": "Next.js uses file-based routing where the file structure determines routes. In Pages Router, files in /pages become routes. In App Router, folders with page.tsx become routes. Dynamic routes use [param] syntax. Nested routes use folder structure. No route configuration needed - it's automatic."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "App Router file structure",
+            "code": "app/\n  layout.tsx          # root layout\n  page.tsx            # /\n  about/page.tsx      # /about\n  blog/[slug]/page.tsx # dynamic /blog/:slug\n  api/health/route.ts # GET /api/health"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "number": 7,
+        "title": "Dynamic Routes",
+        "description": "Creating routes with parameters",
+        "theory": {
+          "what": "Dynamic routes handle URLs with variable segments. Use brackets [param] for single segments, [...params] for catch-all, and [[...params]] for optional catch-all.",
+          "why": "Dynamic routes enable pages that handle multiple URLs with a single component. Essential for blogs, product pages, user profiles, or any content with variable identifiers.",
+          "how": "Pages Router: Create [param].js. Access via context.params. App Router: Create [param]/page.tsx. Access via params prop. Use getStaticPaths (Pages) or generateStaticParams (App) for SSG.",
+          "keyPoints": [
+            "Handle variable URL segments",
+            "[param] for single segment",
+            "[...params] for catch-all",
+            "[[...params]] for optional",
+            "Access via params"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you create dynamic routes in Next.js?",
+              "answer": "Use brackets: [param] for single dynamic segment, [...params] for catch-all routes, [[...params]] for optional catch-all. In Pages Router, access via context.params. In App Router, access via params prop. Use getStaticPaths (Pages) or generateStaticParams (App) for static generation."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Dynamic Routes",
+            "description": "Creating routes with parameters",
+            "code": "# Pages Router\n# pages/users/[id].js\nexport async function getServerSideProps({ params }) {\n  const user = await fetch(\\`/api/users/\\${params.id}\\`).then(res => res.json());\n  return { props: { user } };\n}\n\nexport default function User({ user }) {\n  return <h1>{user.name}</h1>;\n}\n\n# pages/shop/[...params].js (catch-all)\n# /shop/a → params.params = ['a']\n# /shop/a/b → params.params = ['a', 'b']\n\n# App Router\n# app/users/[id]/page.tsx\nexport default async function User({ params }: { params: { id: string } }) {\n  const user = await fetch(\\`/api/users/\\${params.id}\\`).then(res => res.json());\n  return <h1>{user.name}</h1>;\n}\n\n# app/shop/[...params]/page.tsx (catch-all)\nexport default function Shop({ params }: { params: { params: string[] } }) {\n  return <div>Shop: {params.params.join('/')}</div>;\n}\n\n# app/docs/[[...slug]]/page.tsx (optional catch-all)\n# /docs → params.slug = undefined\n# /docs/guide → params.slug = ['guide']"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "number": 8,
+        "title": "Navigation (Link & useRouter)",
+        "description": "Client-side navigation",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js provides Link component for client-side navigation and useRouter hook for programmatic navigation. Both enable fast, client-side routing without full page reloads.",
+          "why": "Client-side navigation is faster than full page reloads, provides better UX, and maintains application state. Link prefetches pages in the background for instant navigation.",
+          "how": "Use <Link href='/path'> for navigation. Use useRouter().push() or useRouter().replace() for programmatic navigation. Link automatically prefetches linked pages.",
+          "keyPoints": [
+            "Link component for navigation",
+            "useRouter for programmatic",
+            "Client-side routing",
+            "Automatic prefetching",
+            "Faster than page reload"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you navigate in Next.js?",
+              "answer": "Use the Link component for declarative navigation: <Link href='/path'>. Use useRouter hook for programmatic navigation: router.push('/path') or router.replace('/path'). Both enable client-side routing without full page reloads. Link automatically prefetches linked pages for instant navigation."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Navigation",
+            "description": "Client-side navigation",
+            "code": "import Link from 'next/link';\nimport { useRouter } from 'next/navigation'; // App Router\n// or\nimport { useRouter } from 'next/router'; // Pages Router\n\n# Using Link component\nexport default function Navigation() {\n  return (\n    <nav>\n      <Link href=\"/\">Home</Link>\n      <Link href=\"/about\">About</Link>\n      <Link href=\"/blog/[slug]\" as=\"/blog/my-post\">Blog</Link>\n      \n      # With prefetch (default: true)\n      <Link href=\"/contact\" prefetch={false}>Contact</Link>\n      \n      # External link\n      <Link href=\"https://example.com\" target=\"_blank\">External</Link>\n    </nav>\n  );\n}\n\n# Programmatic navigation\n'use client'; // App Router\nimport { useRouter } from 'next/navigation';\n\nexport default function Button() {\n  const router = useRouter();\n  \n  const handleClick = () => {\n    router.push('/dashboard');\n    // or\n    router.replace('/login'); // Replace history\n    // or\n    router.back(); // Go back\n    // or\n    router.refresh(); // Refresh current page\n  };\n  \n  return <button onClick={handleClick}>Navigate</button>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "number": 9,
+        "title": "Layouts",
+        "description": "Shared UI components",
+        "priority": "🔥",
+        "theory": {
+          "what": "Layouts are shared UI components that wrap pages. They persist across navigation, maintaining state and avoiding re-renders. App Router has built-in layout support.",
+          "why": "Layouts enable shared UI (headers, footers, navigation) without re-rendering on navigation. They improve performance and provide consistent UI across pages.",
+          "how": "App Router: Create layout.tsx in folders. It wraps all pages in that segment. Pages Router: Use _app.js for global layout. Layouts can be nested for different sections.",
+          "keyPoints": [
+            "Shared UI components",
+            "Persist across navigation",
+            "layout.tsx (App Router)",
+            "_app.js (Pages Router)",
+            "Can be nested"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are layouts in Next.js?",
+              "answer": "Layouts are shared UI components that wrap pages and persist across navigation. In App Router, create layout.tsx in folders - it wraps all pages in that segment. In Pages Router, use _app.js for global layout. Layouts maintain state and avoid re-renders, perfect for headers, footers, and navigation."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Root and nested layouts",
+            "code": "// app/layout.tsx\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}\n\n// app/dashboard/layout.tsx\nexport default function DashboardLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <div className=\"flex\">\n      <aside>Nav</aside>\n      <main>{children}</main>\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "number": 10,
+        "title": "Loading & Error States",
+        "description": "Built-in loading and error handling",
+        "theory": {
+          "what": "Next.js provides built-in loading and error states. loading.tsx shows loading UI while data fetches. error.tsx handles errors with error boundaries.",
+          "why": "Loading and error states improve UX by showing feedback during data fetching and gracefully handling errors. They're essential for production applications.",
+          "how": "App Router: Create loading.tsx for loading UI, error.tsx for error handling, not-found.tsx for 404. Pages Router: Use getServerSideProps loading states or custom error pages.",
+          "keyPoints": [
+            "Built-in loading states",
+            "Error boundaries",
+            "loading.tsx (App Router)",
+            "error.tsx (App Router)",
+            "Better UX"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you handle loading and error states in Next.js?",
+              "answer": "In App Router, create loading.tsx to show loading UI while data fetches, error.tsx for error handling with error boundaries, and not-found.tsx for 404 pages. These are automatically used by Next.js. In Pages Router, handle loading in getServerSideProps or use custom error pages."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Loading & Error States",
+            "description": "Built-in loading and error handling",
+            "code": "# App Router - loading.tsx\n# app/dashboard/loading.tsx\nexport default function Loading() {\n  return (\n    <div>\n      <div className=\"animate-pulse\">Loading...</div>\n    </div>\n  );\n}\n\n# App Router - error.tsx\n# app/dashboard/error.tsx\n'use client';\n\nexport default function Error({ error, reset }: { error: Error; reset: () => void }) {\n  return (\n    <div>\n      <h2>Something went wrong!</h2>\n      <button onClick={reset}>Try again</button>\n    </div>\n  );\n}\n\n# App Router - not-found.tsx\n# app/not-found.tsx\nexport default function NotFound() {\n  return (\n    <div>\n      <h1>404 - Page Not Found</h1>\n    </div>\n  );\n}\n\n# Pages Router - Custom error page\n# pages/_error.js\nfunction Error({ statusCode }) {\n  return (\n    <p>\n      {statusCode\n        ? \\`An error \\${statusCode} occurred on server\\`\n        : 'An error occurred on client'}\n    </p>\n  );\n}\n\nError.getInitialProps = ({ res, err }) => {\n  const statusCode = res ? res.statusCode : err ? err.statusCode : 404;\n  return { statusCode };\n};\n\nexport default Error;"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "data",
+    "title": "Data Fetching",
+    "icon": "📡",
+    "heroTitle": "📡 Data Fetching",
+    "heroSubtitle": "SSR, SSG, ISR, and caching in Next.js",
+    "heroGradient": "from-green-500 to-teal-500",
+    "concepts": [
+      {
+        "id": "11",
+        "number": 11,
+        "title": "Data Fetching in App Router",
+        "description": "Fetching data with Server Components",
+        "priority": "🔥",
+        "theory": {
+          "what": "App Router uses async Server Components for data fetching. Components can be async and fetch data directly. No need for getServerSideProps or getStaticProps.",
+          "why": "Server Components simplify data fetching - just make components async and fetch. It's more intuitive, supports streaming, and provides better performance with React Server Components.",
+          "how": "Make component async: 'export default async function Page()'. Fetch data directly: 'const data = await fetch(url)'. Use in Server Components. For client components, use useEffect or SWR/React Query.",
+          "keyPoints": [
+            "Async Server Components",
+            "Fetch directly in components",
+            "No getServerSideProps needed",
+            "Supports streaming",
+            "Simpler than Pages Router"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you fetch data in App Router?",
+              "answer": "In App Router, make components async and fetch data directly: 'export default async function Page() { const data = await fetch(url); return <div>{data}</div>; }'. Server Components can be async. For client components, use useEffect, SWR, or React Query. No need for getServerSideProps or getStaticProps."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Data Fetching in App Router",
+            "description": "Fetching data with Server Components",
+            "code": "# App Router - Server Component\n# app/products/page.tsx\nasync function getProducts() {\n  const res = await fetch('https://api.example.com/products', {\n    cache: 'no-store' // Always fetch fresh (SSR)\n    // or\n    // cache: 'force-cache' // Cache forever (SSG)\n    // or\n    // next: { revalidate: 60 } // Revalidate every 60s (ISR)\n  });\n  return res.json();\n}\n\nexport default async function Products() {\n  const products = await getProducts();\n  \n  return (\n    <div>\n      {products.map(product => (\n        <div key={product.id}>{product.name}</div>\n      ))}\n    </div>\n  );\n}\n\n# Client Component with useEffect\n# app/products/client-page.tsx\n'use client';\nimport { useEffect, useState } from 'react';\n\nexport default function Products() {\n  const [products, setProducts] = useState([]);\n  \n  useEffect(() => {\n    fetch('/api/products')\n      .then(res => res.json())\n      .then(setProducts);\n  }, []);\n  \n  return (\n    <div>\n      {products.map(product => (\n        <div key={product.id}>{product.name}</div>\n      ))}\n    </div>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "number": 12,
+        "title": "API Routes",
+        "description": "Creating API endpoints",
+        "priority": "🔥",
+        "theory": {
+          "what": "API Routes allow you to create API endpoints within your Next.js app. They're serverless functions that handle HTTP requests and can be deployed as serverless functions.",
+          "why": "API Routes enable full-stack applications without a separate backend. You can handle form submissions, database operations, authentication, and more. They're perfect for small to medium applications.",
+          "how": "Pages Router: Create files in /pages/api. App Router: Create route.ts or route.js in /app/api. Export HTTP method handlers (GET, POST, etc.). They're serverless functions.",
+          "keyPoints": [
+            "API endpoints in Next.js",
+            "/pages/api (Pages Router)",
+            "/app/api (App Router)",
+            "Serverless functions",
+            "Full-stack capability"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are API Routes in Next.js?",
+              "answer": "API Routes are API endpoints within your Next.js app. In Pages Router, create files in /pages/api. In App Router, create route.ts in /app/api. Export HTTP method handlers (GET, POST, etc.). They're serverless functions that enable full-stack applications without a separate backend."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "API Routes",
+            "description": "Creating API endpoints",
+            "code": "# Pages Router\n# pages/api/users/[id].js\nexport default function handler(req, res) {\n  const { id } = req.query;\n  \n  if (req.method === 'GET') {\n    const user = getUserById(id);\n    res.status(200).json(user);\n  } else if (req.method === 'POST') {\n    const user = createUser(req.body);\n    res.status(201).json(user);\n  } else {\n    res.setHeader('Allow', ['GET', 'POST']);\n    res.status(405).end();\n  }\n}\n\n# App Router\n# app/api/users/[id]/route.ts\nexport async function GET(request: Request, { params }: { params: { id: string } }) {\n  const user = getUserById(params.id);\n  return Response.json(user);\n}\n\nexport async function POST(request: Request, { params }: { params: { id: string } }) {\n  const body = await request.json();\n  const user = createUser(body);\n  return Response.json(user, { status: 201 });\n}\n\n# Dynamic route\n# app/api/products/[...params]/route.ts\nexport async function GET(request: Request, { params }: { params: { params: string[] } }) {\n  // Handle /api/products/a/b/c\n  return Response.json({ params: params.params });\n}"
+          }
+        ]
+      },
+      {
+        "id": "13",
+        "number": 13,
+        "title": "Middleware",
+        "description": "Intercepting and modifying requests",
+        "theory": {
+          "what": "Middleware runs before a request is completed. It can modify the request/response, redirect, rewrite URLs, or add headers. It's perfect for authentication, A/B testing, or feature flags.",
+          "why": "Middleware enables request interception, authentication checks, redirects, and URL rewrites before pages render. It's efficient and runs on the Edge runtime for fast performance.",
+          "how": "Create middleware.ts in project root. Export middleware function. Use NextResponse to modify requests. It runs on Edge runtime. Can match specific paths with config.matcher.",
+          "keyPoints": [
+            "Runs before request completes",
+            "Modify request/response",
+            "Authentication, redirects",
+            "Edge runtime",
+            "middleware.ts file"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What is middleware in Next.js?",
+              "answer": "Middleware runs before a request is completed. Create middleware.ts in project root. It can modify requests/responses, redirect, rewrite URLs, or add headers. Perfect for authentication, A/B testing, or feature flags. It runs on Edge runtime for fast performance. Use NextResponse to modify requests."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Middleware",
+            "description": "Intercepting and modifying requests",
+            "code": "# middleware.ts (project root)\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\n\nexport function middleware(request: NextRequest) {\n  # Authentication check\n  const token = request.cookies.get('token');\n  \n  if (!token && request.nextUrl.pathname.startsWith('/dashboard')) {\n    return NextResponse.redirect(new URL('/login', request.url));\n  }\n  \n  # Add header\n  const response = NextResponse.next();\n  response.headers.set('x-custom-header', 'value');\n  \n  # Rewrite URL\n  if (request.nextUrl.pathname === '/old') {\n    return NextResponse.rewrite(new URL('/new', request.url));\n  }\n  \n  return response;\n}\n\n# Match specific paths\nexport const config = {\n  matcher: [\n    '/dashboard/:path*',\n    '/api/:path*',\n    '/((?!_next/static|_next/image|favicon.ico).*)',\n  ],\n};\n\n# A/B Testing example\nexport function middleware(request: NextRequest) {\n  const variant = Math.random() > 0.5 ? 'a' : 'b';\n  \n  if (request.nextUrl.pathname === '/') {\n    return NextResponse.rewrite(new URL(\\`/\\${variant}\\`, request.url));\n  }\n}"
+          }
+        ]
+      },
+      {
+        "id": "14",
+        "number": 14,
+        "title": "Environment Variables",
+        "description": "Managing configuration",
+        "theory": {
+          "what": "Environment variables store configuration and secrets. Next.js supports .env files and exposes variables to the client with NEXT_PUBLIC_ prefix.",
+          "why": "Environment variables keep secrets secure, allow different configs per environment (dev, staging, prod), and prevent committing sensitive data to version control.",
+          "how": "Create .env.local file. Use NEXT_PUBLIC_ prefix for client-side variables. Access via process.env. Server-only variables are only available on server. Use .env.example for documentation.",
+          "keyPoints": [
+            "Store configuration and secrets",
+            "NEXT_PUBLIC_ for client",
+            ".env.local file",
+            "Different per environment",
+            "Keep secrets secure"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use environment variables in Next.js?",
+              "answer": "Create .env.local file in project root. Variables with NEXT_PUBLIC_ prefix are exposed to client (process.env.NEXT_PUBLIC_API_URL). Server-only variables are only available on server. Use .env.example to document required variables. Never commit .env.local to version control."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Environment Variables",
+            "description": "Managing configuration",
+            "code": "# .env.local\nDATABASE_URL=postgresql://...\nAPI_SECRET_KEY=secret123\nNEXT_PUBLIC_API_URL=https://api.example.com\nNEXT_PUBLIC_ANALYTICS_ID=UA-123456\n\n# .env.example (documentation)\nDATABASE_URL=\nAPI_SECRET_KEY=\nNEXT_PUBLIC_API_URL=\nNEXT_PUBLIC_ANALYTICS_ID=\n\n# Server Component (App Router)\n# app/api/data/route.ts\nexport async function GET() {\n  const dbUrl = process.env.DATABASE_URL; // Server-only\n  const apiUrl = process.env.NEXT_PUBLIC_API_URL; // Available everywhere\n  \n  return Response.json({ data: '...' });\n}\n\n# Client Component\n'use client';\nexport default function Component() {\n  const apiUrl = process.env.NEXT_PUBLIC_API_URL; // ✅ Works\n  // const secret = process.env.API_SECRET_KEY; // ❌ Undefined on client\n  \n  return <div>API: {apiUrl}</div>;\n}\n\n# Runtime config (Pages Router)\n# next.config.js\nmodule.exports = {\n  env: {\n    CUSTOM_KEY: process.env.CUSTOM_KEY,\n  },\n};"
+          }
+        ]
+      },
+      {
+        "id": "15",
+        "number": 15,
+        "title": "Image Optimization",
+        "description": "Using Next.js Image component",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js Image component automatically optimizes images. It provides lazy loading, responsive images, automatic format selection (WebP, AVIF), and prevents layout shift.",
+          "why": "Image optimization improves performance, reduces bandwidth, improves Core Web Vitals, and provides better UX. The Image component handles all optimizations automatically.",
+          "how": "Use <Image> from 'next/image'. Provide src, width, height (or fill). Use priority for above-fold images. Configure domains in next.config.js for external images.",
+          "keyPoints": [
+            "Automatic image optimization",
+            "Lazy loading",
+            "Responsive images",
+            "Format selection (WebP, AVIF)",
+            "Prevents layout shift"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Next.js optimize images?",
+              "answer": "Next.js Image component automatically optimizes images. Use <Image> from 'next/image' with src, width, height (or fill). It provides lazy loading, responsive images, automatic format selection (WebP, AVIF), and prevents layout shift. Configure external image domains in next.config.js. Use priority prop for above-fold images."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "next/image",
+            "code": "import Image from \"next/image\";\n\nexport function Hero() {\n  return (\n    <Image\n      src=\"/hero.jpg\"\n      alt=\"Team\"\n      width={1200}\n      height={630}\n      priority\n      sizes=\"(max-width: 768px) 100vw, 50vw\"\n    />\n  );\n}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advanced",
+    "title": "Advanced",
+    "icon": "⚡",
+    "heroTitle": "⚡ Advanced Next.js",
+    "heroSubtitle": "RSC, metadata, deployment, and performance",
+    "heroGradient": "from-purple-500 to-pink-500",
+    "concepts": [
+      {
+        "id": "16",
+        "number": 16,
+        "title": "Server Components vs Client Components",
+        "description": "Understanding component types",
+        "priority": "🔥",
+        "theory": {
+          "what": "Server Components render on the server, reducing JavaScript bundle size. Client Components render on the client with interactivity. App Router uses Server Components by default.",
+          "why": "Server Components reduce bundle size (no JavaScript sent to client), improve performance, enable direct database access, and provide better security. Use Client Components only when you need interactivity.",
+          "how": "App Router: Components are Server by default. Add 'use client' directive for Client Components. Server Components can't use hooks, browser APIs, or event handlers. Client Components can.",
+          "keyPoints": [
+            "Server Components: default in App Router",
+            "Client Components: 'use client' directive",
+            "Server: smaller bundle, better performance",
+            "Client: interactivity, hooks, events",
+            "Use Client only when needed"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between Server and Client Components?",
+              "answer": "Server Components render on the server, reducing JavaScript bundle size and improving performance. They can access databases directly. Client Components (with 'use client') render on the client and support interactivity, hooks, and browser APIs. App Router uses Server Components by default. Use Client Components only when you need interactivity."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Server vs Client components",
+            "code": "// Server Component (default) — app/page.tsx\nexport default async function Page() {\n  const data = await fetch(\"https://api.example.com/posts\").then((r) => r.json());\n  return <ul>{data.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;\n}\n\n// Client Component — app/Counter.tsx\n\"use client\";\nimport { useState } from \"react\";\nexport function Counter() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN((v) => v + 1)}>{n}</button>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "17",
+        "number": 17,
+        "title": "Metadata & SEO",
+        "description": "Optimizing for search engines",
+        "theory": {
+          "what": "Next.js provides built-in SEO support through metadata API (App Router) or Head component (Pages Router). It generates proper meta tags, Open Graph, and Twitter cards.",
+          "why": "SEO is crucial for discoverability. Next.js makes it easy to add meta tags, Open Graph images, structured data, and other SEO optimizations. It improves search engine rankings.",
+          "how": "App Router: Export metadata object or generateMetadata function. Pages Router: Use Head component or next/head. Add title, description, Open Graph, Twitter cards, and structured data.",
+          "keyPoints": [
+            "Built-in SEO support",
+            "Metadata API (App Router)",
+            "Head component (Pages Router)",
+            "Open Graph, Twitter cards",
+            "Improves search rankings"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you handle SEO in Next.js?",
+              "answer": "In App Router, export metadata object or generateMetadata function to add title, description, Open Graph tags, and Twitter cards. In Pages Router, use Head component from next/head. Next.js automatically generates proper meta tags for better SEO and social media sharing."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Metadata API",
+            "code": "// app/blog/[slug]/page.tsx\nimport type { Metadata } from \"next\";\n\nexport async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {\n  return { title: `Post: ${params.slug}`, description: \"Interview-ready Next.js SEO\" };\n}\n\nexport default function Page() {\n  return <article>...</article>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "18",
+        "number": 18,
+        "title": "Deployment",
+        "description": "Deploying Next.js applications",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js applications can be deployed to various platforms. Vercel (Next.js creators) provides the best experience with zero-config deployment, automatic optimizations, and edge functions.",
+          "why": "Deployment makes your application accessible to users. Vercel provides the best Next.js experience with automatic optimizations, preview deployments, and edge functions. Other options include Netlify, AWS, or self-hosting.",
+          "how": "Vercel: Connect GitHub repo, auto-deploys on push. Build command: 'npm run build'. Output: Standalone or default. Other platforms: Build with 'next build', deploy output. Configure environment variables on platform.",
+          "keyPoints": [
+            "Vercel: best Next.js experience",
+            "Automatic deployments",
+            "Preview deployments for PRs",
+            "Edge functions support",
+            "Other platforms: Netlify, AWS, etc."
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you deploy a Next.js application?",
+              "answer": "Vercel provides the best Next.js deployment experience - connect GitHub repo and it auto-deploys. For other platforms, run 'next build' to create production build, then deploy the output. Configure environment variables on the platform. Vercel offers automatic optimizations, preview deployments, and edge functions. Other options include Netlify, AWS Amplify, or self-hosting."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Deploy to Vercel (typical flow)",
+            "code": "# package.json scripts\n# \"build\": \"next build\"\n# \"start\": \"next start\"\n\n# Vercel\n# 1. Push to GitHub\n# 2. Import repo → framework preset: Next.js\n# 3. Env vars in dashboard → Production deploy on main\n\n# Self-host\nnpm run build && npm run start"
+          }
+        ]
+      },
+      {
+        "id": "19",
+        "number": 19,
+        "title": "Performance Optimization",
+        "description": "Optimizing Next.js applications",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js provides many built-in performance optimizations: automatic code splitting, image optimization, font optimization, and bundle analysis. You can further optimize with dynamic imports and bundle analysis.",
+          "why": "Performance directly impacts user experience, SEO, and conversion rates. Next.js optimizations reduce bundle size, improve load times, and provide better Core Web Vitals scores.",
+          "how": "Use dynamic imports for code splitting: 'import dynamic from \"next/dynamic\"'. Analyze bundle: 'npm run build' then check .next/analyze. Use Image component. Optimize fonts. Monitor with Lighthouse.",
+          "keyPoints": [
+            "Automatic code splitting",
+            "Dynamic imports",
+            "Bundle analysis",
+            "Image and font optimization",
+            "Monitor with Lighthouse"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you optimize Next.js performance?",
+              "answer": "Next.js provides automatic optimizations: code splitting, image optimization, font optimization. Use dynamic imports for code splitting: 'const Component = dynamic(() => import(\"./Component\"))'. Analyze bundle size with 'npm run build'. Use Image component for images. Monitor performance with Lighthouse. Optimize third-party scripts and use React Server Components."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Performance checklist",
+            "code": "// Prefer Server Components for data-heavy UI\n// Use dynamic(() => import(\"./Heavy\"), { ssr: false }) for rare client-only widgets\n// Use next/image + next/font\n// Tag fetches: fetch(url, { next: { revalidate: 60 } })\n\nexport const revalidate = 60; // segment-level ISR"
+          }
+        ]
+      },
+      {
+        "id": "20",
+        "number": 20,
+        "title": "TypeScript & Testing",
+        "description": "Type safety and testing setup",
+        "theory": {
+          "what": "Next.js has excellent TypeScript support out of the box. For testing, use Jest with React Testing Library, or Playwright/Cypress for E2E. Next.js provides TypeScript types for all APIs.",
+          "why": "TypeScript provides type safety, better IDE support, and catches errors early. Testing ensures code quality and prevents regressions. Both are essential for production applications.",
+          "how": "TypeScript: Create .tsx files, Next.js provides types. Testing: Install Jest, React Testing Library. Configure jest.config.js. Write tests in __tests__ or .test.tsx files. Use Playwright for E2E.",
+          "keyPoints": [
+            "Excellent TypeScript support",
+            "TypeScript types included",
+            "Jest + React Testing Library",
+            "Playwright/Cypress for E2E",
+            "Essential for production"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you use TypeScript and testing in Next.js?",
+              "answer": "Next.js has built-in TypeScript support - just use .tsx files and Next.js provides types for all APIs. For testing, use Jest with React Testing Library for unit/integration tests. Configure jest.config.js. Use Playwright or Cypress for E2E testing. Write tests in __tests__ directories or .test.tsx files."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "TypeScript + testing snippet",
+            "code": "// tsconfig: \"strict\": true, \"paths\": { \"@/*\": [\"./src/*\"] }\n\n// jest.config + next/jest or Vitest + @testing-library/react\nimport { render, screen } from \"@testing-library/react\";\nimport Home from \"@/app/page\";\n\ntest(\"renders heading\", () => {\n  render(<Home />);\n  expect(screen.getByRole(\"heading\", { level: 1 })).toBeInTheDocument();\n});"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "features",
+    "title": "Advanced Features",
+    "icon": "🚀",
+    "heroTitle": "🚀 Advanced Features",
+    "heroSubtitle": "Streaming, parallel routes, i18n, and more",
+    "heroGradient": "from-orange-500 to-red-500",
+    "concepts": [
+      {
+        "id": "21",
+        "number": 21,
+        "title": "Streaming & Suspense",
+        "description": "Progressive rendering with Suspense",
+        "priority": "🔥",
+        "theory": {
+          "what": "Streaming allows Next.js to send HTML in chunks as it's generated, improving perceived performance. Suspense boundaries define loading states for async components.",
+          "why": "Streaming improves Time to First Byte (TTFB) and allows users to see content faster. Suspense provides better loading states and enables progressive rendering. Essential for slow data fetching.",
+          "how": "Use <Suspense> boundaries around async components. App Router automatically streams Server Components. Use loading.tsx for route-level loading states. Streaming works automatically with async Server Components.",
+          "keyPoints": [
+            "Stream HTML in chunks",
+            "Improves perceived performance",
+            "Suspense for loading states",
+            "Automatic with Server Components",
+            "Better TTFB"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does streaming work in Next.js?",
+              "answer": "Streaming allows Next.js to send HTML in chunks as it's generated, improving Time to First Byte and perceived performance. App Router automatically streams Server Components. Use Suspense boundaries to define loading states for async components. Streaming works automatically with async Server Components and enables progressive rendering."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Suspense + streaming",
+            "code": "import { Suspense } from \"react\";\n\nasync function SlowPosts() {\n  const posts = await fetch(\"https://api.example.com/posts\", { cache: \"no-store\" }).then((r) => r.json());\n  return <ul>{posts.map((p) => <li key={p.id}>{p.title}</li>)}</ul>;\n}\n\nexport default function Page() {\n  return (\n  <Suspense fallback={<p>Loading posts…</p>}>\n    <SlowPosts />\n  </Suspense>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "22",
+        "number": 22,
+        "title": "Route Handlers (App Router)",
+        "description": "Creating API endpoints in App Router",
+        "priority": "🔥",
+        "theory": {
+          "what": "Route Handlers are the App Router equivalent of API Routes. They use standard Web APIs (Request/Response) and support all HTTP methods. They're more flexible than Pages Router API routes.",
+          "why": "Route Handlers use standard Web APIs, making them more familiar and flexible. They support streaming, middleware, and edge runtime. They're the recommended way to create API endpoints in App Router.",
+          "how": "Create route.ts or route.js in /app/api. Export named functions for HTTP methods (GET, POST, PUT, DELETE, etc.). Use Request and Response objects. Can use async/await.",
+          "keyPoints": [
+            "App Router API routes",
+            "Standard Web APIs",
+            "Request/Response objects",
+            "All HTTP methods",
+            "Edge runtime support"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Route Handlers in App Router?",
+              "answer": "Route Handlers are the App Router equivalent of API Routes. Create route.ts in /app/api and export named functions for HTTP methods (GET, POST, etc.). They use standard Web APIs (Request/Response), support streaming, middleware, and edge runtime. They're more flexible than Pages Router API routes."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Route Handlers",
+            "description": "Creating API endpoints in App Router",
+            "code": "# app/api/users/route.ts\nimport { NextRequest, NextResponse } from 'next/server';\n\n# GET handler\nexport async function GET(request: NextRequest) {\n  const users = await getUsers();\n  return NextResponse.json(users);\n}\n\n# POST handler\nexport async function POST(request: NextRequest) {\n  const body = await request.json();\n  const user = await createUser(body);\n  return NextResponse.json(user, { status: 201 });\n}\n\n# PUT handler\nexport async function PUT(request: NextRequest) {\n  const body = await request.json();\n  const user = await updateUser(body);\n  return NextResponse.json(user);\n}\n\n# DELETE handler\nexport async function DELETE(request: NextRequest) {\n  const { searchParams } = new URL(request.url);\n  const id = searchParams.get('id');\n  await deleteUser(id);\n  return NextResponse.json({ deleted: true });\n}\n\n# Dynamic route\n# app/api/users/[id]/route.ts\nexport async function GET(\n  request: NextRequest,\n  { params }: { params: { id: string } }\n) {\n  const user = await getUserById(params.id);\n  return NextResponse.json(user);\n}\n\n# Edge runtime\nexport const runtime = 'edge';\n\n# Streaming response\nexport async function GET() {\n  const stream = new ReadableStream({\n    start(controller) {\n      controller.enqueue(new TextEncoder().encode('Hello'));\n      controller.close();\n    },\n  });\n  return new Response(stream);\n}"
+          }
+        ]
+      },
+      {
+        "id": "23",
+        "number": 23,
+        "title": "Parallel Routes",
+        "description": "Rendering multiple pages simultaneously",
+        "theory": {
+          "what": "Parallel Routes allow you to simultaneously render multiple pages in the same layout. They use slots (@folder) to create independent loading and error states for different sections.",
+          "why": "Parallel Routes enable complex UIs with independent loading states, better UX for dashboard-like applications, and allow different sections to load independently. Perfect for dashboards, analytics, and multi-panel layouts.",
+          "how": "Create folders with @ prefix (e.g., @analytics, @team). These become slots. Use them in layout.tsx. Each slot can have its own loading.tsx and error.tsx. Use default.tsx for unmatched routes.",
+          "keyPoints": [
+            "Multiple pages in same layout",
+            "Use @folder for slots",
+            "Independent loading states",
+            "Perfect for dashboards",
+            "Better UX"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Parallel Routes in Next.js?",
+              "answer": "Parallel Routes allow rendering multiple pages simultaneously in the same layout. Create folders with @ prefix (e.g., @analytics) to create slots. Use them in layout.tsx. Each slot can have independent loading.tsx and error.tsx. Perfect for dashboards and multi-panel layouts where different sections load independently."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Parallel Routes",
+            "description": "Rendering multiple pages simultaneously",
+            "code": "# Folder structure\n# app/dashboard/\n#   layout.tsx\n#   @analytics/\n#     page.tsx\n#     loading.tsx\n#   @team/\n#     page.tsx\n#     loading.tsx\n#   page.tsx\n\n# app/dashboard/layout.tsx\nexport default function DashboardLayout({\n  children,\n  analytics,\n  team,\n}: {\n  children: React.ReactNode;\n  analytics: React.ReactNode;\n  team: React.ReactNode;\n}) {\n  return (\n    <div>\n      {children}\n      <div className=\"grid grid-cols-2\">\n        <div>{analytics}</div>\n        <div>{team}</div>\n      </div>\n    </div>\n  );\n}\n\n# app/dashboard/@analytics/page.tsx\nexport default function Analytics() {\n  return <div>Analytics Dashboard</div>;\n}\n\n# app/dashboard/@analytics/loading.tsx\nexport default function AnalyticsLoading() {\n  return <div>Loading analytics...</div>;\n}\n\n# app/dashboard/@team/page.tsx\nexport default function Team() {\n  return <div>Team Dashboard</div>;\n}\n\n# app/dashboard/@team/loading.tsx\nexport default function TeamLoading() {\n  return <div>Loading team...</div>;\n}\n\n# Default slot for unmatched routes\n# app/dashboard/@analytics/default.tsx\nexport default function Default() {\n  return <div>No analytics selected</div>;\n}"
+          }
+        ]
+      },
+      {
+        "id": "24",
+        "number": 24,
+        "title": "Intercepting Routes",
+        "description": "Intercepting navigation for modals",
+        "theory": {
+          "what": "Intercepting Routes allow you to intercept route navigation and show a different UI (like a modal) while keeping the URL unchanged. They use (.)folder syntax to intercept routes at the same level.",
+          "why": "Intercepting Routes enable modals, sidebars, and other overlays that don't change the URL. They provide better UX for actions like viewing details, editing, or creating content without leaving the current page.",
+          "how": "Use (.)folder syntax to intercept routes. (.) intercepts same level, (..) intercepts parent level, (..)(..) intercepts two levels up. Create a page.tsx in the intercepting folder. The URL stays the same but shows different UI.",
+          "keyPoints": [
+            "Intercept route navigation",
+            "Show modal/overlay",
+            "URL stays unchanged",
+            "(.)folder syntax",
+            "Better UX"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Intercepting Routes?",
+              "answer": "Intercepting Routes allow intercepting route navigation to show different UI (like modals) while keeping the URL unchanged. Use (.)folder syntax: (.) intercepts same level, (..) intercepts parent. Create page.tsx in intercepting folder. Perfect for modals, sidebars, and overlays that don't change the URL."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Intercepting route (modal pattern)",
+            "code": "app/\n  photos/[id]/page.tsx           # full page /photos/123\n  @modal/(.)photos/[id]/page.tsx  # intercept → show modal over gallery\n\n// (.) = same level intercept; (..) = one level up"
+          }
+        ]
+      },
+      {
+        "id": "25",
+        "number": 25,
+        "title": "Route Groups",
+        "description": "Organizing routes without affecting URLs",
+        "theory": {
+          "what": "Route Groups organize routes without affecting the URL structure. They use parentheses (folder) to create logical groupings. Useful for organizing routes, applying layouts, or creating route segments.",
+          "why": "Route Groups help organize complex applications, apply different layouts to route segments, and create logical groupings without changing URLs. They're essential for large applications with many routes.",
+          "how": "Create folders with parentheses: (marketing), (dashboard). These don't appear in URLs. Use them to organize routes, apply layouts, or create route segments. Can combine with other routing features.",
+          "keyPoints": [
+            "Organize routes logically",
+            "Don't affect URLs",
+            "(folder) syntax",
+            "Apply different layouts",
+            "Better organization"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What are Route Groups in Next.js?",
+              "answer": "Route Groups organize routes without affecting URL structure. Use parentheses: (marketing), (dashboard). They don't appear in URLs but help organize routes, apply different layouts to segments, and create logical groupings. Essential for organizing large applications with many routes."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Route Groups",
+            "description": "Organizing routes without affecting URLs",
+            "code": "# Folder structure\n# app/\n#   (marketing)/\n#     about/\n#       page.tsx      # /about\n#     contact/\n#       page.tsx      # /contact\n#     layout.tsx      # Layout for marketing routes\n#   (dashboard)/\n#     dashboard/\n#       page.tsx      # /dashboard\n#     settings/\n#       page.tsx      # /settings\n#     layout.tsx      # Layout for dashboard routes\n#   layout.tsx        # Root layout\n\n# Marketing layout\n# app/(marketing)/layout.tsx\nexport default function MarketingLayout({\n  children,\n}: {\n  children: React.ReactNode;\n}) {\n  return (\n    <div>\n      <nav>Marketing Nav</nav>\n      {children}\n    </div>\n  );\n}\n\n# Dashboard layout\n# app/(dashboard)/layout.tsx\nexport default function DashboardLayout({\n  children,\n}: {\n  children: React.ReactNode;\n}) {\n  return (\n    <div>\n      <nav>Dashboard Nav</nav>\n      {children}\n    </div>\n  );\n}\n\n# URLs remain the same:\n# /about (not /marketing/about)\n# /dashboard (not /dashboard/dashboard)\n\n# Can combine with other features:\n# app/(marketing)/@modal/(.)photo/[id]/page.tsx"
+          }
+        ]
+      },
+      {
+        "id": "26",
+        "number": 26,
+        "title": "Font Optimization",
+        "description": "Optimizing fonts with next/font",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js automatically optimizes fonts using next/font. It downloads fonts at build time, generates CSS, and self-hosts fonts. Supports Google Fonts, local fonts, and custom fonts.",
+          "why": "Font optimization improves performance by eliminating layout shift, reducing external requests, and self-hosting fonts. It improves Core Web Vitals (CLS) and provides better performance than external font loading.",
+          "how": "Import from 'next/font/google' or 'next/font/local'. Configure font with options. Apply className to elements. Next.js handles optimization automatically. Use variable fonts for better performance.",
+          "keyPoints": [
+            "Automatic font optimization",
+            "Self-hosts fonts",
+            "Eliminates layout shift",
+            "Google Fonts support",
+            "Better Core Web Vitals"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Next.js optimize fonts?",
+              "answer": "Next.js optimizes fonts using next/font. Import from 'next/font/google' or 'next/font/local', configure with options, and apply className. Next.js downloads fonts at build time, generates CSS, and self-hosts fonts. This eliminates layout shift, reduces external requests, and improves Core Web Vitals."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Font Optimization",
+            "description": "Optimizing fonts with next/font",
+            "code": "# Google Fonts\nimport { Inter, Roboto } from 'next/font/google';\n\nconst inter = Inter({ subsets: ['latin'] });\nconst roboto = Roboto({ \n  weight: ['400', '700'],\n  subsets: ['latin'],\n});\n\n# Apply to layout\n# app/layout.tsx\nexport default function RootLayout({\n  children,\n}: {\n  children: React.ReactNode;\n}) {\n  return (\n    <html lang=\"en\" className={inter.className}>\n      <body>{children}</body>\n    </html>\n  );\n}\n\n# Variable fonts (better performance)\nimport { Inter } from 'next/font/google';\n\nconst inter = Inter({\n  subsets: ['latin'],\n  variable: '--font-inter',\n});\n\nexport default function Layout({ children }) {\n  return (\n    <html className={inter.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}\n\n# Local fonts\nimport localFont from 'next/font/local';\n\nconst myFont = localFont({\n  src: './my-font.woff2',\n  display: 'swap',\n});\n\n# Multiple fonts\nimport { Inter, Roboto } from 'next/font/google';\n\nconst inter = Inter({ subsets: ['latin'], variable: '--font-inter' });\nconst roboto = Roboto({ subsets: ['latin'], variable: '--font-roboto' });\n\nexport default function Layout({ children }) {\n  return (\n    <html className={\\`\\${inter.variable} \\${roboto.variable}\\`}>\n      <body>{children}</body>\n    </html>\n  );\n}"
+          }
+        ]
+      },
+      {
+        "id": "27",
+        "number": 27,
+        "title": "Caching & Revalidation",
+        "description": "Understanding Next.js caching",
+        "priority": "🔥",
+        "theory": {
+          "what": "Next.js has a sophisticated caching system with multiple cache layers: Request Memoization, Data Cache, Full Route Cache, and Router Cache. You can control caching with fetch options and revalidation.",
+          "why": "Caching improves performance by reducing redundant requests and computations. Understanding caching is crucial for optimizing Next.js applications and ensuring data freshness. Different cache layers serve different purposes.",
+          "how": "Use fetch cache options: 'no-store' (no cache), 'force-cache' (cache forever), 'revalidate' (time-based). Use revalidatePath and revalidateTag for on-demand revalidation. Understand Request Memoization, Data Cache, and Full Route Cache.",
+          "keyPoints": [
+            "Multiple cache layers",
+            "Request Memoization",
+            "Data Cache",
+            "Full Route Cache",
+            "On-demand revalidation"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does caching work in Next.js?",
+              "answer": "Next.js has multiple cache layers: Request Memoization (deduplicates requests), Data Cache (caches fetch results), Full Route Cache (caches rendered pages), and Router Cache (client-side cache). Control with fetch options: 'no-store', 'force-cache', or 'revalidate'. Use revalidatePath and revalidateTag for on-demand revalidation."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Caching & Revalidation",
+            "description": "Understanding Next.js caching",
+            "code": "# Fetch caching options\n# app/products/page.tsx\n\n# No cache (always fetch fresh)\nconst res = await fetch('https://api.example.com/products', {\n  cache: 'no-store',\n});\n\n# Cache forever\nconst res = await fetch('https://api.example.com/products', {\n  cache: 'force-cache',\n});\n\n# Time-based revalidation (ISR)\nconst res = await fetch('https://api.example.com/products', {\n  next: { revalidate: 3600 }, # Revalidate every hour\n});\n\n# Tag-based revalidation\nconst res = await fetch('https://api.example.com/products', {\n  next: { tags: ['products'] },\n});\n\n# On-demand revalidation\n# app/api/revalidate/route.ts\nimport { revalidatePath, revalidateTag } from 'next/cache';\n\nexport async function POST() {\n  revalidatePath('/products'); # Revalidate specific path\n  revalidateTag('products'); # Revalidate by tag\n  return Response.json({ revalidated: true });\n}\n\n# Request Memoization (automatic)\n# Same fetch in same render = deduplicated\nasync function getData() {\n  return fetch('https://api.example.com/data'); # Deduplicated\n}\n\nexport default async function Page() {\n  const data1 = await getData(); # First request\n  const data2 = await getData(); # Uses memoized result\n  return <div>{data1.id}</div>;\n}\n\n# Opt out of memoization\nconst res = await fetch('https://api.example.com/data', {\n  cache: 'no-store',\n});"
+          }
+        ]
+      },
+      {
+        "id": "28",
+        "number": 28,
+        "title": "Cookies & Headers",
+        "description": "Working with cookies and headers",
+        "theory": {
+          "what": "Next.js provides utilities for working with cookies and headers in Server Components, Route Handlers, and Middleware. Use cookies() and headers() from 'next/headers' for reading, and setCookie/headers for setting.",
+          "why": "Cookies and headers are essential for authentication, session management, and request metadata. Next.js provides type-safe utilities for working with them in server-side code.",
+          "how": "Import cookies() and headers() from 'next/headers' in Server Components. Use request.cookies and request.headers in Route Handlers. Use NextResponse.cookies.set() in Middleware. All are read-only in Server Components.",
+          "keyPoints": [
+            "Type-safe cookie/header utilities",
+            "cookies() and headers()",
+            "Server Components",
+            "Route Handlers",
+            "Middleware support"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you work with cookies and headers in Next.js?",
+              "answer": "In Server Components, import cookies() and headers() from 'next/headers' - they're read-only. In Route Handlers, use request.cookies and request.headers. In Middleware, use NextResponse.cookies.set() to set cookies. Next.js provides type-safe utilities for working with cookies and headers in server-side code."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Cookies & Headers",
+            "description": "Working with cookies and headers",
+            "code": "# Server Component\n# app/dashboard/page.tsx\nimport { cookies, headers } from 'next/headers';\n\nexport default async function Dashboard() {\n  # Read cookies\n  const cookieStore = cookies();\n  const token = cookieStore.get('token');\n  \n  # Read headers\n  const headersList = headers();\n  const userAgent = headersList.get('user-agent');\n  \n  return <div>Dashboard</div>;\n}\n\n# Route Handler\n# app/api/user/route.ts\nimport { NextRequest, NextResponse } from 'next/server';\n\nexport async function GET(request: NextRequest) {\n  # Read cookies\n  const token = request.cookies.get('token');\n  \n  # Read headers\n  const userAgent = request.headers.get('user-agent');\n  \n  # Set cookies\n  const response = NextResponse.json({ user: '...' });\n  response.cookies.set('session', 'value', {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'strict',\n    maxAge: 60 * 60 * 24, # 1 day\n  });\n  \n  # Set headers\n  response.headers.set('x-custom-header', 'value');\n  \n  return response;\n}\n\n# Middleware\n# middleware.ts\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\n\nexport function middleware(request: NextRequest) {\n  # Read cookies\n  const token = request.cookies.get('token');\n  \n  # Set cookies\n  const response = NextResponse.next();\n  response.cookies.set('visited', 'true');\n  \n  return response;\n}\n\n# Delete cookie\nresponse.cookies.delete('token');\n\n# Get all cookies\nconst allCookies = request.cookies.getAll();"
+          }
+        ]
+      },
+      {
+        "id": "29",
+        "number": 29,
+        "title": "Redirects & Rewrites",
+        "description": "URL redirection and rewriting",
+        "theory": {
+          "what": "Redirects send users to a different URL (301/302). Rewrites proxy requests to a different URL without changing the browser URL. Both can be configured in next.config.js or programmatically.",
+          "why": "Redirects are essential for SEO (301 permanent, 302 temporary), handling old URLs, and URL migrations. Rewrites enable API proxying, A/B testing, and serving content from different sources without exposing URLs.",
+          "how": "Configure in next.config.js with redirects and rewrites arrays. Use redirect() in Server Components and Route Handlers. Use NextResponse.redirect() and NextResponse.rewrite() in Middleware.",
+          "keyPoints": [
+            "Redirects: change URL",
+            "Rewrites: proxy without changing URL",
+            "next.config.js configuration",
+            "Programmatic redirects",
+            "SEO and URL management"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What's the difference between redirects and rewrites?",
+              "answer": "Redirects send users to a different URL (301 permanent, 302 temporary) and change the browser URL. Rewrites proxy requests to a different URL without changing the browser URL. Configure in next.config.js or use redirect() in Server Components, NextResponse.redirect()/rewrite() in Middleware. Redirects are for SEO and URL changes, rewrites for API proxying and A/B testing."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Redirects & Rewrites",
+            "description": "URL redirection and rewriting",
+            "code": "# next.config.js\nmodule.exports = {\n  async redirects() {\n    return [\n      {\n        source: '/old-page',\n        destination: '/new-page',\n        permanent: true, # 301\n      },\n      {\n        source: '/temporary',\n        destination: '/new',\n        permanent: false, # 302\n      },\n      {\n        source: '/blog/:slug',\n        destination: '/posts/:slug',\n        permanent: true,\n      },\n    ];\n  },\n  async rewrites() {\n    return [\n      {\n        source: '/api/proxy/:path*',\n        destination: 'https://api.example.com/:path*',\n      },\n      {\n        source: '/old-path',\n        destination: '/new-path', # URL stays /old-path\n      },\n    ];\n  },\n};\n\n# Programmatic redirect (Server Component)\n# app/login/page.tsx\nimport { redirect } from 'next/navigation';\n\nexport default async function Login() {\n  const user = await getUser();\n  \n  if (user) {\n    redirect('/dashboard'); # Server-side redirect\n  }\n  \n  return <div>Login form</div>;\n}\n\n# Programmatic redirect (Route Handler)\n# app/api/login/route.ts\nimport { redirect } from 'next/navigation';\n\nexport async function POST() {\n  # Handle login\n  redirect('/dashboard');\n}\n\n# Middleware redirect\n# middleware.ts\nimport { NextResponse } from 'next/server';\nimport type { NextRequest } from 'next/server';\n\nexport function middleware(request: NextRequest) {\n  if (request.nextUrl.pathname === '/old') {\n    return NextResponse.redirect(new URL('/new', request.url));\n  }\n  \n  # Rewrite\n  if (request.nextUrl.pathname === '/api/proxy') {\n    return NextResponse.rewrite(new URL('/api/actual', request.url));\n  }\n  \n  return NextResponse.next();\n}"
+          }
+        ]
+      },
+      {
+        "id": "30",
+        "number": 30,
+        "title": "Internationalization (i18n)",
+        "description": "Multi-language support",
+        "theory": {
+          "what": "Internationalization (i18n) enables multi-language support in Next.js applications. You can use next-intl, next-i18next, or built-in routing with locale detection. Supports locale-based routing and translations.",
+          "why": "i18n is essential for global applications. It enables serving content in multiple languages, improves SEO for different regions, and provides better UX for international users. Many applications require multi-language support.",
+          "how": "Use next-intl (recommended for App Router) or next-i18next (Pages Router). Configure locales in next.config.js. Create translation files. Use locale-based routing (/en, /fr, etc.) or subdomain routing.",
+          "keyPoints": [
+            "Multi-language support",
+            "Locale-based routing",
+            "next-intl (App Router)",
+            "next-i18next (Pages Router)",
+            "Translation management"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you implement internationalization in Next.js?",
+              "answer": "For App Router, use next-intl. For Pages Router, use next-i18next or configure i18n in next.config.js. Create translation files for each locale. Use locale-based routing (/en, /fr) or subdomain routing. Next.js supports automatic locale detection, locale prefixes in URLs, and locale-specific content."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Internationalization (i18n)",
+            "description": "Multi-language support",
+            "code": "# Using next-intl (App Router)\n# Install: npm install next-intl\n\n# next.config.js\nconst createNextIntlPlugin = require('next-intl/plugin');\nconst withNextIntl = createNextIntlPlugin();\n\nmodule.exports = withNextIntl({\n  # config\n});\n\n# Middleware for locale detection\n# middleware.ts\nimport createMiddleware from 'next-intl/middleware';\nimport { routing } from './i18n/routing';\n\nexport default createMiddleware(routing);\n\nexport const config = {\n  matcher: ['/', '/(de|en)/:path*'],\n};\n\n# i18n/routing.ts\nimport { defineRouting } from 'next-intl/routing';\n\nexport const routing = defineRouting({\n  locales: ['en', 'de', 'fr'],\n  defaultLocale: 'en',\n});\n\n# Translation files\n# messages/en.json\n{\n  \"HomePage\": {\n    \"title\": \"Welcome\",\n    \"description\": \"Welcome to our app\"\n  }\n}\n\n# messages/de.json\n{\n  \"HomePage\": {\n    \"title\": \"Willkommen\",\n    \"description\": \"Willkommen in unserer App\"\n  }\n}\n\n# Using translations\n# app/[locale]/page.tsx\nimport { useTranslations } from 'next-intl';\n\nexport default function HomePage() {\n  const t = useTranslations('HomePage');\n  \n  return (\n    <div>\n      <h1>{t('title')}</h1>\n      <p>{t('description')}</p>\n    </div>\n  );\n}\n\n# Pages Router - next.config.js\nmodule.exports = {\n  i18n: {\n    locales: ['en', 'de', 'fr'],\n    defaultLocale: 'en',\n  },\n};\n\n# Using next-i18next\n# Install: npm install next-i18next react-i18next\n\n# public/locales/en/common.json\n{\n  \"welcome\": \"Welcome\"\n}\n\n# Using in component\nimport { useTranslation } from 'next-i18next';\n\nexport default function Component() {\n  const { t } = useTranslation('common');\n  return <h1>{t('welcome')}</h1>;\n}"
+          }
+        ]
+      }
+    ]
+  }
+]

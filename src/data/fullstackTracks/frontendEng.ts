@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const frontendEngTrack: FullStackTrack = {
   layoutTitle: "Frontend Architecture & Testing",
   layoutSubtitle: "Core Web Vitals, TanStack Query, List Virtualization, RTL, MSW, Playwright, and a11y",
   accent: "cyan",
   defaultSectionId: "performance-state",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "performance-state",
       title: "Performance & Server State",
@@ -424,5 +425,5 @@ export function AccessibleModal({ isOpen, onClose, title, children }: any) {
         },
       ],
     },
-  ],
+  ], "frontendEng"),
 };

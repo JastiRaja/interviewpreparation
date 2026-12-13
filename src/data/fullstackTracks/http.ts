@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const httpTrack: FullStackTrack = {
   layoutTitle: "HTTP, REST & modern APIs",
   layoutSubtitle: "Protocol evolution (HTTP/2/3), real-time (WebSockets/SSE), GraphQL, gRPC, and REST design",
   accent: "indigo",
   defaultSectionId: "protocol",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "protocol",
       title: "HTTP protocol & semantics",
@@ -207,6 +208,11 @@ app.get("/api/stream", (req, res) => {
             ],
             interviewQuestions: [
               {
+                question: "What makes an HTTP API RESTful?",
+                answer:
+                  "Resources identified by URLs (nouns, not verbs), manipulation via HTTP methods (GET read, POST create, PUT/PATCH update, DELETE remove), stateless requests (auth in headers/tokens, not server session for APIs), representations (usually JSON), and standard status codes. HATEOAS is optional in practice; idempotent methods and clear error contracts matter for 2+ YOE interviews.",
+              },
+              {
                 question: "What is the GraphQL N+1 problem and how does DataLoader solve it?",
                 answer: "When querying a list of 100 users and their posts, naive resolvers execute 1 query for the users + 100 individual queries for each user's posts (101 queries total). DataLoader batches all 100 author IDs into a single WHERE author_id IN (...) query and distributes the results.",
               },
@@ -238,5 +244,5 @@ message PaymentResponse {
         },
       ],
     },
-  ],
+  ], "http"),
 };

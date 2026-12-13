@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const sqlTrack: FullStackTrack = {
   layoutTitle: "SQL & relational databases",
   layoutSubtitle: "Schema, advanced queries, execution plans, transactions, and scaling",
   accent: "blue",
   defaultSectionId: "modeling",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "modeling",
       title: "Modeling & queries",
@@ -261,6 +262,11 @@ LIMIT 10;`,
             ],
             interviewQuestions: [
               {
+                question: "Explain ACID and why it matters for backend applications.",
+                answer:
+                  "Atomicity: a transaction commits fully or rolls back on failure—no partial money transfers. Consistency: constraints and invariants hold before and after (foreign keys, checks). Isolation: concurrent transactions do not corrupt each other's reads/writes; level trades off anomalies vs performance (Read Committed is common). Durability: committed data survives crashes via WAL/redo logs.",
+              },
+              {
                 question: "What is the difference between Pessimistic and Optimistic Locking?",
                 answer: "Pessimistic locking uses database locks (SELECT ... FOR UPDATE) to block other transactions from reading/writing until commit. Optimistic locking uses a version column (@Version); updates check WHERE version = expected_version and fail/retry if the version has changed.",
               },
@@ -364,5 +370,5 @@ WHERE full_name IS NULL AND id BETWEEN 1 AND 10000;`,
         },
       ],
     },
-  ],
+  ], "sql"),
 };

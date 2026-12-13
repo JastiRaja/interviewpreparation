@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const securityTrack: FullStackTrack = {
   layoutTitle: "Security mindset & defenses",
   layoutSubtitle: "OWASP Top 10, XSS/CSRF, CSP headers, SSRF mitigation, and supply chain security",
   accent: "rose",
   defaultSectionId: "threats",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "threats",
       title: "Vulnerabilities & defenses",
@@ -249,5 +250,5 @@ const secret = await client.send(new GetSecretValueCommand({ SecretId: "prod/db/
         },
       ],
     },
-  ],
+  ], "security"),
 };

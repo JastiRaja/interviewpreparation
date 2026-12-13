@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const systemdesignTrack: FullStackTrack = {
   layoutTitle: "System Design & Distributed Systems",
   layoutSubtitle: "High-scale architecture, load balancing, message queues, Saga, and classic interview problems",
   accent: "indigo",
   defaultSectionId: "scalability",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "scalability",
       title: "Scalability & traffic",
@@ -801,5 +802,5 @@ Intersection: Intersect Doc_1 and Doc_4 posting lists -> Returns Doc_1 (Ranked b
         },
       ],
     },
-  ],
+  ], "systemdesign"),
 };

@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const golangTrack: FullStackTrack = {
   layoutTitle: "Go (Golang) Systems & Concurrency",
   layoutSubtitle: "GMP scheduler, channels & worker pools, escape analysis, memory allocator, and sync primitives",
   accent: "cyan",
   defaultSectionId: "concurrency",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "concurrency",
       title: "Concurrency & Scheduler",
@@ -340,5 +341,5 @@ func main() {
         },
       ],
     },
-  ],
+  ], "golang"),
 };

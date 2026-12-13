@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const dsaTrack: FullStackTrack = {
   layoutTitle: "Data Structures, Algorithms & Patterns",
   layoutSubtitle: "Top 14 LeetCode patterns, Big-O reference, and algorithmic problem-solving templates",
   accent: "amber",
   defaultSectionId: "linear-patterns",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "linear-patterns",
       title: "Linear & Pointer patterns",
@@ -946,5 +947,5 @@ export function isPowerOfTwo(n: number): boolean {
         },
       ],
     },
-  ],
+  ], "dsa"),
 };

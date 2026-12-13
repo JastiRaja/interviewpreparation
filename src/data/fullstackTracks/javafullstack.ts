@@ -1,11 +1,12 @@
 import type { FullStackTrack } from "../fullstackTrackTypes";
+import { enrichSectionsInterview } from "../interviewContent/enrichInterviewTheory";
 
 export const javaFullStackTrack: FullStackTrack = {
   layoutTitle: "Java Full Stack Developer (2+ Years Experience)",
   layoutSubtitle: "Comprehensive 75 Interview Q&As covering React, MUI, Axios, Java OOP, Spring Boot, PostgreSQL, Nginx, Scenarios & HR",
   accent: "orange",
   defaultSectionId: "react-js",
-  sections: [
+  sections: enrichSectionsInterview([
     {
       id: "react-js",
       title: "1. React.js & JavaScript",
@@ -2543,5 +2544,5 @@ public class OrderService {
         },
       ],
     },
-  ],
+  ], "javafullstack"),
 };
