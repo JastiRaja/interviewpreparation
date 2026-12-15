@@ -1,5 +1,6 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
 import type { TopicModuleId } from "../../config/moduleRegistry";
+import { setAppHash } from "../../navigation/appHash";
 import ModuleMobileFAB from "./ModuleMobileFAB";
 
 export interface LearningTrackSection {
@@ -27,13 +28,13 @@ export default function LearningTrackLayout({
   defaultSectionId,
   renderContent,
 }: LearningTrackLayoutProps) {
-  const getStateFromURL = () => {
+  const getStateFromURL = useCallback(() => {
     const hash = window.location.hash;
     const urlParams = new URLSearchParams(hash.split("?")[1] || "");
     const section = urlParams.get("section") || defaultSectionId;
     const concept = urlParams.get("concept") || null;
     return { section, concept };
-  };
+  }, [defaultSectionId]);
 
   const urlState = getStateFromURL();
   const [activeSection, setActiveSection] = useState(urlState.section);
@@ -42,6 +43,13 @@ export default function LearningTrackLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
+  const syncFromLocationHash = useCallback(() => {
+    const state = getStateFromURL();
+    setActiveSection(state.section);
+    setActiveConcept(state.concept);
+    setExpandedSections(new Set([state.section]));
+  }, [getStateFromURL]);
+
   useEffect(() => {
     const hash = window.location.hash.split("?")[0];
     const params = new URLSearchParams();
@@ -49,20 +57,19 @@ export default function LearningTrackLayout({
     if (activeConcept) params.set("concept", activeConcept);
     const newHash = params.toString() ? `${hash}?${params.toString()}` : hash;
     if (window.location.hash !== newHash) {
-      window.history.replaceState(null, "", newHash);
+      setAppHash(newHash, "replace");
     }
   }, [activeSection, activeConcept]);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const state = getStateFromURL();
-      setActiveSection(state.section);
-      setActiveConcept(state.concept);
-      setExpandedSections(new Set([state.section]));
+    const onLocationUpdate = () => syncFromLocationHash();
+    window.addEventListener("hashchange", onLocationUpdate);
+    window.addEventListener("popstate", onLocationUpdate);
+    return () => {
+      window.removeEventListener("hashchange", onLocationUpdate);
+      window.removeEventListener("popstate", onLocationUpdate);
     };
-    window.addEventListener("hashchange", handleHashChange);
-    return () => window.removeEventListener("hashchange", handleHashChange);
-  }, []);
+  }, [syncFromLocationHash]);
 
   useEffect(() => {
     if (!moduleId || !activeConcept) return;
@@ -94,6 +101,14 @@ export default function LearningTrackLayout({
     }
   }, [activeSection, activeConcept]);
 
+  useEffect(() => {
+    if (!activeConcept) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(`concept-${activeConcept}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [activeConcept, activeSection]);
+
   const toggleSection = (sectionId: string) => {
     setExpandedSections((prev) => {
       const newSet = new Set(prev);
@@ -105,7 +120,7 @@ export default function LearningTrackLayout({
         const hash = window.location.hash.split("?")[0];
         const params = new URLSearchParams(window.location.hash.split("?")[1] || "");
         params.set("section", sectionId);
-        window.history.replaceState(null, "", `${hash}?${params.toString()}`);
+        setAppHash(`${hash}?${params.toString()}`, "replace");
       }
       return newSet;
     });
@@ -120,7 +135,7 @@ export default function LearningTrackLayout({
     const params = new URLSearchParams();
     params.set("section", sectionId);
     params.set("concept", conceptId);
-    window.history.pushState(null, "", `${hash}?${params.toString()}`);
+    setAppHash(`${hash}?${params.toString()}`);
 
     if (window.innerWidth < 768) {
       setTimeout(() => setSidebarOpen(false), 0);

@@ -51,6 +51,7 @@ export function ensureConceptIndex(): Promise<ConceptHit[]> {
   }
 
   indexPromise = (async () => {
+    try {
     const trackEntries = MODULE_REGISTRY.filter((e): e is TrackModuleEntry => e.kind === "track");
     const allHits: ConceptHit[] = [];
 
@@ -90,6 +91,10 @@ export function ensureConceptIndex(): Promise<ConceptHit[]> {
     );
     cachedIndex = allHits;
     return allHits;
+    } catch (err) {
+      indexPromise = null;
+      throw err;
+    }
   })();
 
   return indexPromise;

@@ -70,6 +70,9 @@ export default function GlobalSearch({
       .then((hits) => {
         if (!cancelled) setConceptHits(hits);
       })
+      .catch(() => {
+        if (!cancelled) setConceptHits([]);
+      })
       .finally(() => {
         if (!cancelled) setConceptSearchPending(false);
       });

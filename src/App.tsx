@@ -16,6 +16,7 @@ import {
   type TopicModuleId,
 } from "./config/moduleRegistry";
 import type { ConceptHit } from "./search/conceptIndex";
+import { setAppHash } from "./navigation/appHash";
 
 const HOME_NAV = {
   id: "home" as const,
@@ -85,7 +86,7 @@ export default function LearningApp() {
     setActiveModule(moduleId);
     const newHash = moduleId === "home" ? "#/" : `#/${moduleId}`;
     const hashWithQuery = query ? `${newHash}?${query}` : newHash;
-    window.history.pushState(null, "", hashWithQuery);
+    setAppHash(hashWithQuery);
   };
 
   const jumpToCommandBlock = (blockId: string) => {
