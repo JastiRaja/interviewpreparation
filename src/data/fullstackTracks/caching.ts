@@ -312,6 +312,68 @@ async function writeBack(key: string, data: any) {
 }`,
           },
         },
+        {
+          id: "7",
+          number: 7,
+          title: "Cache stampede & thundering herd",
+          priority: "🔥",
+          theory: {
+            what: "When a hot cache key expires, many threads miss simultaneously and hammer the database rebuilding the same value.",
+            why: "Classic production outage pattern after TTL expiry on homepage config or feature flags.",
+            how: "Probabilistic early expiration, per-key mutex/lock, request coalescing (singleflight), stale-while-revalidate.",
+            keyPoints: [
+              "Jitter TTLs so keys do not expire together",
+              "Lock in Redis while rebuild runs",
+              "Serve stale value briefly while async refresh",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you prevent cache stampede on a popular key?",
+                answer:
+                  "Use mutex lock so only one worker rebuilds; others wait or serve stale; add random TTL jitter; optionally prewarm before peak traffic.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Singleflight-style lock key",
+            code: `if (!redis.set("lock:homepage", "1", "NX", "PX", 5000)) {
+  await sleep(50);
+  return redis.get("homepage"); // another worker rebuilding
+}
+const fresh = await loadFromDb();
+await redis.set("homepage", fresh, "EX", 3600);
+await redis.del("lock:homepage");`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "HTTP Cache-Control & CDN behavior",
+          theory: {
+            what: "Browsers and CDNs honor `Cache-Control`, `ETag`, and `Vary` to cache GET responses. `max-age`, `s-maxage`, `stale-while-revalidate` control freshness.",
+            why: "Full-stack perf without Redis—static assets and public GET APIs.",
+            how: "Immutable hashed assets `max-age=31536000, immutable`; private authenticated JSON `Cache-Control: private, no-store`.",
+            keyPoints: [
+              "`Vary: Accept-Encoding` when gzip/br differ",
+              "ETag enables conditional GET 304",
+              "Do not cache personalized JSON at CDN without Vary on auth",
+            ],
+            interviewQuestions: [
+              {
+                question: "What Cache-Control would you set for a public product catalog API?",
+                answer:
+                  "`public, max-age=60, s-maxage=300` if data tolerates short staleness, plus ETag for validation; purge CDN on admin publish event.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring cache headers on GET",
+            code: `return ResponseEntity.ok()
+  .cacheControl(CacheControl.maxAge(5, TimeUnit.MINUTES).cachePublic())
+  .eTag(versionHash)
+  .body(body);`,
+          },
+        },
       ],
     },
   ], "caching"),

@@ -29,7 +29,8 @@ export type TopicModuleId =
   | "python"
   | "csfundamentals"
   | "javafullstack"
-  | "interviewready129";
+  | "interviewready129"
+  | "testing";
 
 export type ModuleId = "home" | TopicModuleId;
 
@@ -117,8 +118,9 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "Next.js",
     short: "Next",
     icon: "⚡",
-    description: "The React framework for production",
+    description: "31 concepts: App Router, SSR/SSG, i18n, Schema.org SEO",
     category: "frontend",
+    featured: true,
     loadComponent: () => import("../components/NextJSModule"),
   },
   {
@@ -137,7 +139,7 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "Java",
     short: "Java",
     icon: "☕",
-    description: "54 concepts + Spring/JPA/microservices senior interview drills",
+    description: "62 concepts + Flyway, Redis @Cacheable, Spring/JPA/Security interview drills",
     category: "backend",
     loadComponent: () => import("../components/JavaModule"),
   },
@@ -171,8 +173,9 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "SQL & databases",
     short: "SQL",
     icon: "🗄️",
-    description: "Relational modeling, queries, transactions, migrations",
+    description: "12 topics: modeling, windows, EXPLAIN, migrations, MySQL vs Postgres",
     category: "platform",
+    featured: true,
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/sql"), "sqlTrack"),
   },
   {
@@ -181,8 +184,9 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "HTTP & APIs",
     short: "HTTP",
     icon: "🌐",
-    description: "Protocol semantics, REST, errors, and OpenAPI",
+    description: "12 topics: REST design, Nginx proxy, OpenAPI, pagination, CORS",
     category: "platform",
+    featured: true,
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/http"), "httpTrack"),
   },
   {
@@ -191,8 +195,9 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "AuthN & AuthZ",
     short: "Auth",
     icon: "🔐",
-    description: "Sessions, JWT, OAuth2/OIDC, RBAC, and API keys",
+    description: "12 topics: JWT refresh, OAuth, CSRF, multi-tenant claims, @PreAuthorize",
     category: "platform",
+    featured: true,
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/auth"), "authTrack"),
   },
   {
@@ -201,8 +206,9 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "Containers & deploy",
     short: "Deploy",
     icon: "🐳",
-    description: "Docker, Kubernetes, CI/CD, and twelve-factor config",
+    description: "10 topics: Docker, K8s probes, GitLab CI, Ingress/NGINX, secrets",
     category: "platform",
+    featured: true,
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/containers"), "containersTrack"),
   },
   {
@@ -293,7 +299,7 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     title: "Behavioral & Lead",
     short: "Lead",
     icon: "👔",
-    description: "10 leadership topics: STAR, incidents, mentoring, failure stories, ambiguity",
+    description: "13 topics: STAR, incidents, 2 YOE conflict/deadline/learning stories",
     category: "interview",
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/behavioral"), "behavioralTrack"),
   },
@@ -336,6 +342,18 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     description: "TCP, DNS/TLS, virtual memory, deadlocks",
     category: "interview",
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/csfundamentals"), "csFundamentalsTrack"),
+  },
+  {
+    kind: "track",
+    id: "testing",
+    title: "Manual & test automation",
+    short: "QA",
+    icon: "🧪",
+    description:
+      "58 topics + keyword glossary: STLC, automation tools, Spring test annotations, CI, Selenium/Karate/Appium",
+    category: "interview",
+    featured: true,
+    loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/testing"), "testingTrack"),
   },
 ];
 

@@ -254,6 +254,89 @@ t1.start(); t2.start()
 t1.join(); t2.join()`,
           },
         },
+        {
+          id: "6",
+          number: 6,
+          title: "DNS resolution step-by-step",
+          priority: "🔥",
+          theory: {
+            what: "DNS maps hostnames to IPs: stub resolver → recursive resolver → root → TLD → authoritative NS; results cached by TTL.",
+            why: "Explains ‘site works in browser but not curl with wrong host’ and pairs with HTTP/TLS.",
+            how: "Trace with `dig +trace example.com`; know A/AAAA/CNAME records.",
+            keyPoints: [
+              "Caching at OS/browser/resolver",
+              "CNAME chains add latency",
+              "DNS TTL affects failover speed",
+            ],
+            interviewQuestions: [
+              {
+                question: "What happens when you type a URL and press Enter (DNS part)?",
+                answer:
+                  "Browser checks cache → OS resolver → recursive resolver queries root, TLD, authoritative name server for A/AAAA record, caches per TTL, returns IP for TCP connect.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "dig commands",
+            code: `dig example.com A
+dig +short api.example.com
+dig +trace example.com`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "TLS handshake (simplified)",
+          priority: "🔥",
+          theory: {
+            what: "TLS negotiates cipher suite, authenticates server via certificate chain, establishes session keys for encrypted HTTP.",
+            why: "Interview follow-up to HTTPS and JWT in transit.",
+            how: "ClientHello → ServerHello + cert → key exchange → Finished; modern TLS 1.3 is 1-RTT.",
+            keyPoints: [
+              "Cert signed by trusted CA",
+              "SNI for multiple hosts on one IP",
+              "mTLS for service-to-service",
+            ],
+            interviewQuestions: [
+              {
+                question: "What does a TLS certificate prove?",
+                answer:
+                  "That a CA vouches the public key belongs to the hostname in the cert; browser validates chain and hostname before encrypting traffic.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "openssl s_client",
+            code: `openssl s_client -connect example.com:443 -servername example.com </dev/null`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "TCP vs UDP for interviews",
+          theory: {
+            what: "TCP is reliable, ordered, connection-oriented; UDP is datagram, best-effort—used by QUIC/HTTP3 and DNS.",
+            why: "Completes networking picture for full-stack candidates.",
+            how: "Three-way handshake SYN-SYN/ACK-ACK; UDP for low-latency streams where app handles loss.",
+            keyPoints: [
+              "TCP slow start / congestion control",
+              "UDP used when latency beats reliability",
+              "Ports identify services on host",
+            ],
+            interviewQuestions: [
+              {
+                question: "Why does HTTP/3 use UDP?",
+                answer:
+                  "QUIC implements reliability and encryption over UDP to avoid TCP head-of-line blocking between streams while keeping security.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Check listening port",
+            code: `# Windows PowerShell
+netstat -ano | findstr :8080`,
+          },
+        },
       ],
     },
   ], "csfundamentals"),

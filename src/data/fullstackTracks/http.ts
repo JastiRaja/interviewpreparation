@@ -137,6 +137,251 @@ export function idempotencyMiddleware() {
       ],
     },
     {
+      id: "rest-design",
+      title: "REST API design",
+      icon: "📐",
+      heroTitle: "📐 Pagination, versioning, uploads & OpenAPI",
+      heroSubtitle: "Production REST patterns for Java full-stack interviews",
+      heroGradient: "from-indigo-500 to-blue-700",
+      concepts: [
+        {
+          id: "6",
+          number: 6,
+          title: "Pagination, sorting & filtering",
+          priority: "🔥",
+          theory: {
+            what: "List endpoints expose cursor- or offset-based pagination (`page`, `size` or `cursor`, `limit`), stable sort keys (`createdAt,id`), and filter query params aligned with database indexes.",
+            why: "Unbounded `GET /orders` responses blow memory, timeouts, and mobile UX; interviewers expect you to design APIs that scale and document limits.",
+            how: "Prefer keyset/cursor pagination for live feeds; offset is fine for admin tables under ~10k rows. Return `Link` headers or a `{ items, nextCursor, total? }` envelope.",
+            keyPoints: [
+              "Default and max page size (e.g. 20 default, 100 max)",
+              "Sort whitelist—never pass raw SQL `sort` strings from clients",
+              "Filters map to indexed columns (`status`, `userId`, date range)",
+            ],
+            interviewQuestions: [
+              {
+                question: "Offset vs cursor pagination—when do you use each?",
+                answer:
+                  "Offset (`LIMIT/OFFSET`) is simple for small, static admin lists but degrades on deep pages. Cursor (keyset) uses `WHERE (created_at, id) < (:cursorTs, :cursorId)` for stable, fast next pages on high-churn feeds.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring Data pageable + filter DTO",
+            code: `@GetMapping("/api/orders")
+Page<OrderDto> list(
+    @RequestParam(defaultValue = "0") int page,
+    @RequestParam(defaultValue = "20") @Max(100) int size,
+  @RequestParam(required = false) OrderStatus status,
+    Pageable pageable) {
+  return orderService.find(status, PageRequest.of(page, size, Sort.by("createdAt").descending()));
+}`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "API versioning & deprecation",
+          theory: {
+            what: "Versioning strategies: URL path (`/v1/`), header (`Accept: application/vnd.app.v2+json`), or rarely query param. Deprecation uses `Sunset` / `Deprecation` headers plus changelog and dual-run period.",
+            why: "Mobile and partner clients cannot deploy simultaneously with your backend; versioning prevents breaking them on every release.",
+            how: "For greenfield REST, start with `/v1` in the path. Add `v2` controllers or packages; run both until metrics show `v1` traffic near zero.",
+            keyPoints: [
+              "Never break existing fields without a new major version",
+              "Document migration in OpenAPI description blocks",
+              "Log per-version usage to plan sunset dates",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you version a Spring REST API in production?",
+                answer:
+                  "Expose `/api/v1/**` and `/api/v2/**` with separate controller packages or `@RequestMapping` prefixes. Share service layer; map DTOs per version. Communicate deprecation via response headers and release notes.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Path-based version routing",
+            code: `@RestController
+@RequestMapping("/api/v1/users")
+class UsersV1Controller { /* legacy DTO */ }
+
+@RestController
+@RequestMapping("/api/v2/users")
+class UsersV2Controller { /* extended fields, same service */ }`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "Multipart file upload & downloads",
+          theory: {
+            what: "File uploads use `multipart/form-data` with `MultipartFile` (Spring) or streaming parsers (Node). Large files should stream to object storage (S3, MinIO) rather than buffering in JVM heap.",
+            why: "HRMS and document features on your resume imply you can discuss size limits, virus scanning hooks, and content-type validation.",
+            how: "Validate MIME type, extension whitelist, and max bytes. Return 201 with resource URL; serve downloads via signed URLs or `Content-Disposition: attachment`.",
+            keyPoints: [
+              "Configure `spring.servlet.multipart.max-file-size`",
+              "Never execute uploaded content; store outside web root",
+              "Virus scan async after upload completes",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you secure a file upload endpoint?",
+                answer:
+                  "Authenticate caller, enforce size/type whitelist, generate random object keys, store in private bucket, scan async, and return metadata—not direct filesystem paths. Use signed URLs for time-limited download access.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring MultipartFile handler sketch",
+            code: `@PostMapping(value = "/api/documents", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+ResponseEntity<DocumentDto> upload(@RequestPart("file") MultipartFile file) {
+  if (file.getSize() > 5 * 1024 * 1024) throw new PayloadTooLargeException();
+  String key = storage.save(file.getInputStream(), file.getContentType());
+  return ResponseEntity.status(HttpStatus.CREATED).body(documentService.register(key));
+}`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "Rate limiting & CORS in practice",
+          priority: "🔥",
+          theory: {
+            what: "Rate limiting caps requests per IP, user, or API key (token bucket / sliding window). CORS is a browser-enforced policy: servers send `Access-Control-Allow-*` on cross-origin XHR/fetch.",
+            why: "Public APIs face abuse; SPAs on `app.example.com` calling `api.example.com` fail without correct CORS and credential flags.",
+            how: "Implement limits at API gateway or Redis; return 429 + `Retry-After`. Spring: `CorsConfigurationSource` bean; never use `*` with credentials.",
+            keyPoints: [
+              "Preflight OPTIONS must succeed for non-simple requests",
+              "`Access-Control-Allow-Credentials: true` requires explicit origins",
+              "Separate rate limits for login vs read APIs",
+            ],
+            interviewQuestions: [
+              {
+                question: "Why does your React app get a CORS error even though Postman works?",
+                answer:
+                  "Browsers enforce CORS; Postman does not. The API must respond to OPTIONS with allowed origin/methods/headers. Cookies need `credentials: 'include'` and server must echo the exact origin, not `*`.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring Boot CORS + fixed window limiter sketch",
+            code: `@Bean
+CorsConfigurationSource cors() {
+  CorsConfiguration c = new CorsConfiguration();
+  c.setAllowedOrigins(List.of("https://app.example.com"));
+  c.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
+  c.setAllowCredentials(true);
+  UrlBasedCorsConfigurationSource src = new UrlBasedCorsConfigurationSource();
+  src.registerCorsConfiguration("/api/**", c);
+  return src;
+}`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "OpenAPI & springdoc workflow",
+          priority: "🔥",
+          theory: {
+            what: "OpenAPI (Swagger) describes REST paths, schemas, auth, and examples. springdoc-openapi generates live docs from Spring annotations at `/v3/api-docs` and Swagger UI.",
+            why: "Teams use OpenAPI for Postman import, client SDK generation, and contract review in interviews when you mention Postman collections.",
+            how: "Annotate DTOs with `@Schema`, secure schemes with `bearerAuth`, export JSON in CI for Newman contract tests.",
+            keyPoints: [
+              "Single source of truth: code annotations or spec-first YAML",
+              "Hide internal admin routes with `@Hidden`",
+              "Version the exported spec in git for breaking-change diff",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you keep OpenAPI in sync with Spring Boot controllers?",
+                answer:
+                  "Use springdoc to generate from runtime mappings; gate CI so a PR fails if generated spec diff is unexpected. Alternatively maintain `openapi.yaml` and validate controllers with springdoc or contract tests.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "springdoc bearer JWT + operation summary",
+            code: `@Operation(summary = "List orders for current user")
+@SecurityRequirement(name = "bearerAuth")
+@GetMapping("/api/orders")
+List<OrderDto> myOrders(@AuthenticationPrincipal UserPrincipal user) { ... }
+
+// application.yml: springdoc.swagger-ui.path=/swagger-ui.html`,
+          },
+        },
+        {
+          id: "11",
+          number: 11,
+          title: "HATEOAS & hypermedia (light touch)",
+          theory: {
+            what: "HATEOAS embeds links (`self`, `next`, `related`) in JSON so clients discover actions without hard-coded URLs. Spring HATEOAS provides `EntityModel` / `RepresentationModel`.",
+            why: "Rarely full hypermedia in startups, but interviewers mention Richardson maturity model—know level 2 (HTTP verbs) vs level 3 (links).",
+            how: "Add `_links` for pagination next/prev and related resources; most teams stop at consistent JSON + OpenAPI instead of full HATEOAS.",
+            keyPoints: [
+              "Level 2 REST: resources + verbs + status codes (most production APIs)",
+              "Links reduce client coupling when URL patterns change",
+              "Do not over-engineer unless public platform API",
+            ],
+            interviewQuestions: [
+              {
+                question: "What is Richardson Maturity Model level 3?",
+                answer:
+                  "Level 0: single URI RPC; Level 1: resources; Level 2: HTTP verbs + status codes; Level 3: hypermedia controls (HATEOAS). Most teams target Level 2 with OpenAPI documentation.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Pagination links in JSON envelope",
+            code: `{
+  "items": [{ "id": "ord_1", "total": 4200 }],
+  "_links": {
+    "self": { "href": "/api/orders?cursor=abc" },
+    "next": { "href": "/api/orders?cursor=def" }
+  }
+}`,
+          },
+        },
+        {
+          id: "12",
+          number: 12,
+          title: "Nginx reverse proxy (SPA + Spring API)",
+          priority: "🔥",
+          theory: {
+            what: "Nginx terminates HTTP/TLS, serves static React build files, and reverse-proxies `/api/` to Spring Boot on `localhost:8080` with headers for real client IP and WebSocket upgrade.",
+            why: "Common Java FS interview and resume setup—single public port, gzip, basic rate limiting at edge.",
+            how: "`try_files` for SPA client routing fallback to `index.html`; `proxy_pass` to upstream; `client_max_body_size` for uploads.",
+            keyPoints: [
+              "Separate `location /api/` from static `/`",
+              "`proxy_set_header X-Forwarded-For` for audit logs",
+              "TLS certificates via Let's Encrypt or load balancer",
+            ],
+            interviewQuestions: [
+              {
+                question: "Why put Nginx in front of Spring Boot instead of exposing port 8080?",
+                answer:
+                  "Static asset efficiency, TLS termination, gzip/brotli, request buffering, path-based routing to multiple services, and hiding internal topology—Boot serves API only on private network.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "nginx.conf sketch",
+            code: `server {
+  listen 443 ssl;
+  root /var/www/app/dist;
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+  location /api/ {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+}`,
+          },
+        },
+      ],
+    },
+    {
       id: "api-paradigms",
       title: "Real-time & API paradigms",
       icon: "⚡",

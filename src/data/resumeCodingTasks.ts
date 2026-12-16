@@ -7,7 +7,8 @@ export type ResumeTaskStack =
   | "SQL"
   | "Node"
   | "Git"
-  | "Docker";
+  | "Docker"
+  | "QA";
 
 export interface ResumeCodingTask {
   id: string;
@@ -1044,6 +1045,85 @@ EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]`,
     },
   },
+  {
+    id: "qa-rest-assured-status",
+    stack: "QA",
+    minutes: 12,
+    difficulty: "common",
+    prompt: "Write a REST Assured test: GET /api/users/1 returns 200 and JSON field `email` equals expected.",
+    whatTheyCheck: ["given/when/then", "status + body assertions", "test naming"],
+    approach: ["Start Spring with random port or @SpringBootTest", "given().when().get().then()", "hamcrest matchers"],
+    solution: {
+      title: "REST Assured (JUnit 5)",
+      code: `given()
+  .header("Authorization", "Bearer " + token)
+.when()
+  .get("/api/users/1")
+.then()
+  .statusCode(200)
+  .body("email", equalTo("user@example.com"));`,
+    },
+  },
+  {
+    id: "qa-playwright-login",
+    stack: "QA",
+    minutes: 15,
+    difficulty: "common",
+    prompt: "Playwright: open login page, fill credentials, assert dashboard heading visible.",
+    whatTheyCheck: ["locators", "await expect", "no brittle sleeps"],
+    approach: ["getByRole/getByLabel", "await expect(...).toBeVisible()", "use test data factory"],
+    solution: {
+      title: "Playwright TypeScript",
+      code: `test("login shows dashboard", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("Email").fill("user@example.com");
+  await page.getByLabel("Password").fill("secret");
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+});`,
+    },
+  },
+  {
+    id: "qa-karate-health",
+    stack: "QA",
+    minutes: 10,
+    difficulty: "warm-up",
+    prompt: "Karate feature: GET /actuator/health returns status 200 and status UP.",
+    whatTheyCheck: ["Feature syntax", "match keywords", "readable BDD"],
+    approach: ["Background url", "Scenario outline if needed", "match response status + json"],
+    solution: {
+      title: "Karate feature",
+      code: `Feature: health
+  Background:
+    * url baseUrl
+  Scenario: actuator health
+    Given path 'actuator', 'health'
+    When method get
+    Then status 200
+    And match response.status == 'UP'`,
+    },
+  },
+  {
+    id: "qa-appium-login",
+    stack: "QA",
+    minutes: 15,
+    difficulty: "stretch",
+    prompt: "Appium: launch Android app, enter username/password, tap Login, assert home screen element is displayed.",
+    whatTheyCheck: ["capabilities", "locator strategy", "explicit wait not Thread.sleep"],
+    approach: ["UiAutomator2 capabilities", "findElement AppiumBy.id/accessibilityId", "WebDriverWait or driver.findElement with timeout"],
+    solution: {
+      title: "Appium Java (JUnit)",
+      code: `UiAutomator2Options options = new UiAutomator2Options()
+    .setDeviceName("emulator-5554")
+    .setAppPackage("com.example.hrms")
+    .setAppActivity(".ui.LoginActivity");
+AndroidDriver driver = new AndroidDriver(new URL("http://127.0.0.1:4723"), options);
+driver.findElement(AppiumBy.accessibilityId("username")).sendKeys("user@test.com");
+driver.findElement(AppiumBy.accessibilityId("password")).sendKeys("secret");
+driver.findElement(AppiumBy.accessibilityId("login-button")).click();
+assertTrue(driver.findElement(AppiumBy.id("home-dashboard")).isDisplayed());`,
+    },
+  },
 ];
 
 export const RESUME_TASK_STACKS: ResumeTaskStack[] = [
@@ -1056,4 +1136,5 @@ export const RESUME_TASK_STACKS: ResumeTaskStack[] = [
   "Node",
   "Git",
   "Docker",
+  "QA",
 ];

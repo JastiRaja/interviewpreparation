@@ -248,6 +248,146 @@ const client = new SecretsManagerClient({ region: "us-east-1" });
 const secret = await client.send(new GetSecretValueCommand({ SecretId: "prod/db/credentials" }));`,
           },
         },
+        {
+          id: "6",
+          number: 6,
+          title: "SSRF & outbound request hardening",
+          theory: {
+            what: "Server-Side Request Forgery tricks your backend into calling internal URLs (`http://169.254.169.254/`, internal admin) via user-supplied URL parameters.",
+            why: "Webhook testers and ‘import from URL’ features are common SSRF footguns.",
+            how: "Allowlist domains, block private IP ranges, disable redirects, use separate egress proxy for untrusted fetches.",
+            keyPoints: [
+              "Never pass raw user URL to `RestTemplate` without validation",
+              "Metadata service IPs are high-value targets in cloud",
+              "Log and rate-limit URL fetch features",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you mitigate SSRF in a Spring service that fetches user URLs?",
+                answer:
+                  "Parse URL, resolve DNS, reject private/link-local IPs, allowlist schemes (https only), cap response size/time, disable redirects or re-validate each hop, run fetch from isolated network segment.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Blocked IP check sketch",
+            code: `InetAddress addr = InetAddress.getByName(host);
+if (addr.isAnyLocalAddress() || addr.isLoopbackAddress() || addr.isLinkLocalAddress()
+    || addr.isSiteLocalAddress()) {
+  throw new SecurityException("SSRF blocked");
+}`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "Secrets in CI/CD & Spring config",
+          priority: "🔥",
+          theory: {
+            what: "Secrets belong in CI masked variables, vault, or cloud secret managers—never in repo, Dockerfile ARG defaults, or client bundles.",
+            why: "Interview tie-in with GitLab CI and Spring `spring.config.import`.",
+            how: "GitLab masked/protected vars; Spring `${DB_PASSWORD}` from env; rotate on leak.",
+            keyPoints: [
+              "Separate secrets per environment",
+              "Audit who can view protected variables",
+              "`.env` only local; `.env.example` documents keys",
+            ],
+            interviewQuestions: [
+              {
+                question: "Where do JDBC passwords live in a Spring Boot pipeline?",
+                answer:
+                  "Injected at deploy via K8s Secret or GitLab CI variable mapped to `SPRING_DATASOURCE_PASSWORD`; not in application.properties in git; Actuator and logs must not print datasource URL with credentials.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring externalized secret",
+            code: `spring.datasource.password=\${DB_PASSWORD}
+# GitLab CI: DB_PASSWORD masked variable on deploy job`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "CORS misconfigurations & Spring alignment",
+          theory: {
+            what: "Overly permissive CORS (`*`, reflecting any Origin) enables token theft via malicious sites when combined with credential mistakes.",
+            why: "Pairs with HTTP track—security lens on same browser policy.",
+            how: "Explicit origin list, minimal methods/headers, avoid reflecting Origin header without validation.",
+            keyPoints: [
+              "CORS is not auth—still need JWT/session checks",
+              "Preflight cache `Access-Control-Max-Age` carefully",
+              "Mobile native apps ignore CORS",
+            ],
+            interviewQuestions: [
+              {
+                question: "Is CORS a server-side security boundary?",
+                answer:
+                  "CORS restricts browser JavaScript from reading cross-origin responses—it does not stop curl/Postman. Real authorization is authentication + server-side AuthZ on every API call.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Avoid reflect-any-origin",
+            code: `// Bad: setAllowedOriginPatterns("*") with allowCredentials true
+// Good: setAllowedOrigins(List.of("https://app.example.com"))`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "Dependency scanning in the pipeline",
+          theory: {
+            what: "Automated `npm audit`, OWASP Dependency-Check, Snyk, or Trivy scan container images for CVEs; fail builds on critical severities with waiver process.",
+            why: "Supply chain question follow-up from concept #5—operational detail for 2 YOE.",
+            how: "Run on every PR; pin lockfiles; upgrade path documented in ticket.",
+            keyPoints: [
+              "Distinction: direct vs transitive CVE",
+              "Container base image updates matter",
+              "SBOM export for compliance asks",
+            ],
+            interviewQuestions: [
+              {
+                question: "A critical CVE appears in a transitive Maven dependency—what do you do?",
+                answer:
+                  "Check if parent BOM already has fixed version, bump dependency or override version in dependencyManagement, run tests, deploy patch release; if no fix, assess exploitability and apply WAF/network mitigation temporarily.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Maven OWASP check (CI)",
+            code: `mvn org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "Secure SDLC checklist for full-stack",
+          theory: {
+            what: "Shift-left: threat sketch per feature, code review security checklist, pre-commit secret scan, automated tests for authz, penetration test before major launch.",
+            why: "Summarizes security mindset module for interview ‘how does your team handle security?’",
+            how: "Use STRIDE-lite on new endpoints; verify 401/403/404 behavior; log auth failures without leaking stack traces.",
+            keyPoints: [
+              "Parameterized queries / JPA—no string concat SQL",
+              "Output encode for XSS in React (default JSX escaping)",
+              "Least privilege IAM and DB roles",
+            ],
+            interviewQuestions: [
+              {
+                question: "What security checks do you add in code review?",
+                answer:
+                  "AuthZ on new endpoints, input validation, no secrets in diff, SQL/JPQL parameterization, safe redirects, dependency version bumps for CVEs, and logging without PII/passwords.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "PR security mini-checklist",
+            code: `[ ] AuthN + AuthZ tested
+[ ] Validation on DTOs (@Valid)
+[ ] No secrets / PII in logs
+[ ] npm audit / mvn verify clean`,
+          },
+        },
       ],
     },
   ], "security"),

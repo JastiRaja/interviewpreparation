@@ -198,6 +198,38 @@ FROM OrgChart
 ORDER BY level, path;`,
           },
         },
+        {
+          id: "10",
+          number: 10,
+          title: "Interview query patterns (duplicates, gaps, ranks)",
+          priority: "🔥",
+          theory: {
+            what: "Common live-SQL prompts: second highest salary, consecutive sessions, customers with no orders, running totals, and duplicate detection—usually solved with window functions, self-joins, or GROUP BY HAVING.",
+            why: "Resume lists SQL; interviewers often paste a schema and ask one query in 10 minutes.",
+            how: "Sketch tables aloud, identify keys, prefer CTEs for readability, and mention indexes on filter/join columns.",
+            keyPoints: [
+              "Duplicates: `GROUP BY email HAVING COUNT(*) > 1`",
+              "Gaps in sequences: `LAG`/`LEAD` or left join to number series",
+              "N per group: `ROW_NUMBER` in CTE then filter `rn = 1`",
+            ],
+            interviewQuestions: [
+              {
+                question: "Find employees earning the second-highest salary per department.",
+                answer:
+                  "Use `DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC)` in a CTE and filter `rank_num = 2`, or subquery with `MAX` less than department max for simpler schemas.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Second salary per department",
+            code: `WITH ranked AS (
+  SELECT department_id, name, salary,
+         DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC) AS rk
+  FROM employees
+)
+SELECT department_id, name, salary FROM ranked WHERE rk = 2;`,
+          },
+        },
       ],
     },
     {
@@ -366,6 +398,62 @@ CREATE INDEX CONCURRENTLY idx_users_full_name ON users(full_name);
 UPDATE users 
 SET full_name = first_name || ' ' || last_name 
 WHERE full_name IS NULL AND id BETWEEN 1 AND 10000;`,
+          },
+        },
+        {
+          id: "11",
+          number: 11,
+          title: "PostgreSQL vs MySQL (interview contrasts)",
+          theory: {
+            what: "Both are relational OLTP engines; Postgres emphasizes standards, JSONB, partial indexes, and MVCC; MySQL InnoDB emphasizes simple replication and wide hosting support.",
+            why: "Your resume lists both—expect when you pick one for a feature (JSON document column vs strict FK graph).",
+            how: "Use Postgres for complex queries, extensions, and JSONB; MySQL for teams standardized on managed RDS/Aurora with simpler ops.",
+            keyPoints: [
+              "Postgres: richer window functions, CTE recursion, `RETURNING`",
+              "MySQL: auto-increment hot spots on single writer; 8+ JSON type improved",
+              "Both: connection pooling (HikariCP) required in Spring Boot",
+            ],
+            interviewQuestions: [
+              {
+                question: "When would you choose PostgreSQL over MySQL for a new Spring Boot service?",
+                answer:
+                  "When you need advanced SQL (CTEs, partial indexes, JSONB queries), strict integrity, or Postgres-specific extensions; choose MySQL when org standard or hosting cost favors Aurora/MySQL expertise already on team.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring Boot HikariCP (either engine)",
+            code: `spring.datasource.url=jdbc:postgresql://localhost:5432/hrms
+spring.datasource.hikari.maximum-pool-size=20
+spring.datasource.hikari.minimum-idle=5
+spring.jpa.hibernate.ddl-auto=validate`,
+          },
+        },
+        {
+          id: "12",
+          number: 12,
+          title: "ORM ↔ SQL debugging (N+1, slow query log)",
+          theory: {
+            what: "JPA/Hibernate generate SQL you must verify: enable SQL logging in dev, use `EXPLAIN` on suspicious statements, and fix N+1 with `JOIN FETCH` or `@EntityGraph`.",
+            why: "2 YOE full-stack interviews connect Hibernate symptoms to raw SQL fixes.",
+            how: "Reproduce with integration test + `statistics` or p6spy; capture slow query log threshold in DB; add missing index before caching.",
+            keyPoints: [
+              "`spring.jpa.show-sql` only in local—use structured logging in prod",
+              "Batch size (`@BatchSize`) reduces N+1 for collections",
+              "Measure before `@Cacheable`—cache hides bad SQL",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you find which Hibernate query is slow in production?",
+                answer:
+                  "Correlate request trace id with datasource proxy logs, enable DB slow query log (e.g. >200ms), reproduce in staging with `EXPLAIN ANALYZE`, then fix fetch plan or indexes before ORM tuning knobs.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "JOIN FETCH to kill N+1",
+            code: `@Query("SELECT o FROM Order o JOIN FETCH o.items WHERE o.user.id = :userId")
+List<Order> findWithItems(@Param("userId") Long userId);`,
           },
         },
       ],

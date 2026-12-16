@@ -1,5 +1,4 @@
 import { useMemo, type ReactNode } from "react";
-import CodeExample from "./CodeExample";
 import LearningConceptCard from "./shared/LearningConceptCard";
 import LearningTrackLayout, { type LearningTrackSection } from "./shared/LearningTrackLayout";
 import type { FullStackTrack } from "../data/fullstackTrackTypes";
@@ -60,16 +59,9 @@ export default function FullStackTrackView({
                   priority={c.priority}
                   accent={track.accent}
                   theory={c.theory}
+                  codeExamples={examples}
                 >
                   {c.demo && renderDemo ? renderDemo(c.demo, c.id) : null}
-                  {examples.map((ex) => (
-                    <CodeExample
-                      key={`${c.id}-${ex.title}`}
-                      title={ex.title}
-                      description={ex.description}
-                      code={ex.code}
-                    />
-                  ))}
                 </LearningConceptCard>
               );
             })}

@@ -8,6 +8,10 @@ export interface ConceptHit {
   conceptId: string;
   conceptTitle: string;
   snippet: string;
+  /** Jump to Home section (e.g. live coding task) instead of a topic module. */
+  homeTarget?: { sectionId: string; expandTaskId?: string };
+  /** Override scroll target when element id is not concept-{conceptId}. */
+  scrollTargetId?: string;
 }
 
 let cachedIndex: ConceptHit[] | null = null;
@@ -89,8 +93,9 @@ export function ensureConceptIndex(): Promise<ConceptHit[]> {
         allHits.push(...buildIndexFromTrack(entry.id, entry.title, entry.icon, track));
       })
     );
-    cachedIndex = allHits;
-    return allHits;
+    const { buildSupplementalHits } = await import("./supplementalIndex");
+    cachedIndex = [...allHits, ...buildSupplementalHits()];
+    return cachedIndex;
     } catch (err) {
       indexPromise = null;
       throw err;

@@ -182,6 +182,136 @@ db.orders.aggregate([
 ) WITH CLUSTERING ORDER BY (recorded_at DESC);`,
           },
         },
+        {
+          id: "5",
+          number: 5,
+          title: "MongoDB Atlas & connection strings",
+          priority: "🔥",
+          theory: {
+            what: "MongoDB Atlas hosts managed clusters with replica sets, backups, and IP allowlists. Apps connect via `mongodb+srv://` URI with credentials in secrets, not git.",
+            why: "On your resume—explain dev vs prod cluster, TLS, and read preference.",
+            how: "Spring Data MongoDB: `spring.data.mongodb.uri=${MONGODB_URI}`; Node: Mongoose `connect(process.env.MONGODB_URI)`.",
+            keyPoints: [
+              "Replica set gives failover—drivers retry reads",
+              "Use least-privilege DB user per service",
+              "Index design still required in Atlas",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you connect a Spring Boot app to MongoDB Atlas?",
+                answer:
+                  "Store full SRV URI in env/secret, enable TLS (default on Atlas), set `spring.data.mongodb.uri`, whitelist deploy IPs or use VPC peering for prod, and validate indexes on staging before load.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "mongosh Atlas + Spring uri",
+            code: `mongosh "mongodb+srv://cluster0.xxxxx.mongodb.net/hrms" --username appuser
+
+# application.yml
+spring.data.mongodb.uri: \${MONGODB_URI}`,
+          },
+        },
+        {
+          id: "6",
+          number: 6,
+          title: "Schema validation & document modeling",
+          theory: {
+            what: "MongoDB JSON Schema validation enforces required fields and types at insert/update. Modeling balances embed vs reference like normalized vs denormalized SQL.",
+            why: "Cyan Gold / catalog projects use documents—interviewers ask when embedding breaks document size limits.",
+            how: "Embed 1-few children accessed together; reference with manual `$lookup` when unbounded arrays (comments, audit).",
+            keyPoints: [
+              "16MB document limit caps embedding",
+              "Atomic updates per document—no multi-doc ACID without transactions",
+              "Validator rules live on collection",
+            ],
+            interviewQuestions: [
+              {
+                question: "When would you reference instead of embed in MongoDB?",
+                answer:
+                  "When child collection grows without bound (messages, events), when same child is shared across parents, or when independent update frequency would cause write amplification on huge parent docs.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Collection validator sketch",
+            code: `db.createCollection("products", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["sku", "priceCents"],
+      properties: {
+        sku: { bsonType: "string" },
+        priceCents: { bsonType: "int", minimum: 0 }
+      }
+    }
+  }
+});`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "Multi-document transactions",
+          theory: {
+            what: "MongoDB 4+ supports multi-document ACID transactions on replica sets (start session, `startTransaction`, commit/abort) similar to SQL BEGIN/COMMIT.",
+            why: "Ledger or inventory moves may need all-or-nothing writes across collections—know cost vs SQL.",
+            how: "Prefer single-document atomic updates when possible; use transactions for rare cross-collection invariants.",
+            keyPoints: [
+              "Transactions add latency and oplog pressure",
+              "Not a replacement for relational ledgers at huge scale",
+              "Always set write concern majority for commits",
+            ],
+            interviewQuestions: [
+              {
+                question: "Would you use MongoDB transactions for a financial ledger?",
+                answer:
+                  "For moderate volume, yes with careful schema and transactions; at high throughput strict ledger invariants often favor PostgreSQL. Mention idempotency keys and reconciliation jobs either way.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Node transaction sketch",
+            code: `const session = client.startSession();
+try {
+  await session.withTransaction(async () => {
+    await accounts.updateOne({ _id: from }, { $inc: { balance: -amount } }, { session });
+    await accounts.updateOne({ _id: to }, { $inc: { balance: amount } }, { session });
+  });
+} finally {
+  await session.endSession();
+}`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "When NOT to use Mongo for core ledgers",
+          priority: "🔥",
+          theory: {
+            what: "Relational engines excel at multi-table constraints, joins, and mature reporting. Mongo fits flexible catalog/content, event logs with schema drift, and rapid iteration.",
+            why: "Shows judgment—not ‘Mongo for everything’ because resume lists it.",
+            how: "Choose SQL when invariants span tables, heavy reporting, or strict ACID across rows is default path.",
+            keyPoints: [
+              "Polyglot persistence: SQL system of record + Mongo cache/view",
+              "Change streams for sync to analytics",
+              "Migration story: export → transform → SQL when product matures",
+            ],
+            interviewQuestions: [
+              {
+                question: "Your resume has MongoDB and PostgreSQL—how do you split data?",
+                answer:
+                  "PostgreSQL for accounts, orders, payroll-style relational data with FK integrity; Mongo for product catalog, CMS-like content, or high-write telemetry where schema evolves—never duplicate source of truth without sync plan.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Decision checklist",
+            code: `SQL: joins, FK, reports, money invariants
+Mongo: nested docs, flexible attrs, horizontal shard read patterns
+Both: index + pool + backups + observability`,
+          },
+        },
       ],
     },
   ], "nosql"),

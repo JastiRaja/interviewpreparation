@@ -105,9 +105,40 @@ export const RESUME_STUDY_MAP: ResumeStudyRow[] = [
       {
         moduleId: "containers",
         label: "Docker, K8s & GitLab CI",
-        hint: "section=kubernetes-deploy&concept=6",
+        hint: "section=kubernetes-deploy&concept=7",
+      },
+      {
+        moduleId: "containers",
+        label: "Ingress & NGINX controller (#10)",
+        hint: "section=kubernetes-deploy&concept=10",
       },
       { moduleId: "git", label: "Git & GitHub" },
+    ],
+  },
+  {
+    resumeLine: "Nginx reverse proxy (React + Spring)",
+    coverage: "see-also",
+    links: [
+      { moduleId: "http", label: "Nginx SPA + /api proxy (#12)", hint: "section=rest-design&concept=12" },
+      { moduleId: "javafullstack", label: "Full-stack deploy Q&A" },
+      { moduleId: "containers", label: "K8s Ingress (#10)", hint: "section=kubernetes-deploy&concept=10" },
+    ],
+  },
+  {
+    resumeLine: "Redis caching & Spring @Cacheable",
+    coverage: "see-also",
+    links: [
+      { moduleId: "java", label: "Spring Cache + Redis (#62)", hint: "section=enterprise&concept=62" },
+      { moduleId: "caching", label: "Cache-aside & Redis" },
+      { moduleId: "sql", label: "Fix SQL before caching", hint: "section=engine&concept=12" },
+    ],
+  },
+  {
+    resumeLine: "Flyway / DB migrations",
+    coverage: "see-also",
+    links: [
+      { moduleId: "java", label: "Flyway in Spring Boot (#61)", hint: "section=enterprise&concept=61" },
+      { moduleId: "sql", label: "Zero-downtime migrations (#9)", hint: "section=engine&concept=9" },
     ],
   },
   {
@@ -123,15 +154,41 @@ export const RESUME_STUDY_MAP: ResumeStudyRow[] = [
     resumeLine: "Live coding mini-tasks (8–15 min)",
     coverage: "strong",
     links: [{ label: "Jump to live tasks", homeSectionId: "resume-live-tasks" }],
-    note: "On Home, scroll to the green Live coding section—filter by Java, Spring, React, SQL, Node, Git, Docker.",
+    note: "On Home, scroll to the green Live coding section—filter by Java, Spring, React, SQL, Node, Git, Docker, QA.",
   },
   {
     resumeLine: "Postman",
     coverage: "strong",
     links: [
       { moduleId: "http", label: "Postman recap (HTTP track)" },
+      { moduleId: "testing", label: "Manual API testing (#7)", hint: "section=manual-api-ui&concept=7" },
       { moduleId: "javafullstack", label: "Postman in debugging workflow" },
     ],
+  },
+  {
+    resumeLine: "Manual & automation testing (JUnit, Playwright)",
+    coverage: "strong",
+    links: [
+      { moduleId: "testing", label: "QA & automation track" },
+      {
+        moduleId: "testing",
+        label: "Playwright E2E (#18)",
+        hint: "section=automation-e2e-ci&concept=18",
+      },
+      { moduleId: "interviewready129", label: "Unit vs E2E (Q92)", hint: "section=part5-projects&concept=92" },
+      { moduleId: "frontendeng", label: "FE test tooling recap" },
+      {
+        moduleId: "testing",
+        label: "Selenium / Karate / Appium (#45–55)",
+        hint: "section=selenium-karate-mobile&concept=45",
+      },
+      {
+        moduleId: "testing",
+        label: "Testing keywords glossary",
+        hint: "section=testing-keywords&concept=56",
+      },
+    ],
+    note: "ZenyraHR story: Postman + Playwright + CI — adjust #23 to what you actually shipped.",
   },
   {
     resumeLine: "OOP, SOLID, Microservices",
@@ -140,6 +197,53 @@ export const RESUME_STUDY_MAP: ResumeStudyRow[] = [
       { moduleId: "java", label: "OOP + SOLID (#56)", hint: "section=enterprise&concept=56" },
       { moduleId: "java", label: "Microservices (#54)", hint: "section=enterprise&concept=54" },
       { moduleId: "systemdesign", label: "System design cases" },
+    ],
+  },
+  {
+    resumeLine: "Behavioral & STAR stories",
+    coverage: "see-also",
+    links: [
+      { moduleId: "behavioral", label: "Behavioral & Lead track" },
+      { moduleId: "behavioral", label: "2 YOE conflict / deadline (#11–13)", hint: "section=star-framework&concept=11" },
+      { moduleId: "interviewready129", label: "Project storytelling (Part 5)" },
+    ],
+    note: "Practice aloud—metrics and your specific role, not team-only wins.",
+  },
+  {
+    resumeLine: "DSA live-coding warm-up",
+    coverage: "see-also",
+    links: [
+      { moduleId: "dsa", label: "DSA patterns" },
+      { moduleId: "dsa", label: "Two pointers & hash map (#19–20)", hint: "section=advanced-complexity&concept=19" },
+      { label: "Live coding tasks", homeSectionId: "resume-live-tasks" },
+    ],
+  },
+  {
+    resumeLine: "System design (scoped for 2 YOE)",
+    coverage: "see-also",
+    links: [
+      { moduleId: "systemdesign", label: "URL shortener (#17)", hint: "section=case-studies&concept=17" },
+      { moduleId: "systemdesign", label: "Rate limiter & notifications (#18–19)", hint: "section=case-studies&concept=18" },
+      { moduleId: "http", label: "REST API design", hint: "section=rest-design&concept=6" },
+    ],
+  },
+  {
+    resumeLine: "Security, caching & observability",
+    coverage: "see-also",
+    links: [
+      { moduleId: "security", label: "Security mindset" },
+      { moduleId: "caching", label: "Caching & perf" },
+      { moduleId: "observability", label: "Logs, metrics & traces", hint: "section=metrics-sre&concept=6" },
+      { moduleId: "auth", label: "CSRF & SPA tokens (#8–9)", hint: "section=spring-spa&concept=8" },
+    ],
+  },
+  {
+    resumeLine: "Next.js SEO (i18n, Schema.org)",
+    coverage: "partial",
+    links: [
+      { moduleId: "nextjs", label: "i18n (#30)", hint: "section=advanced&concept=30" },
+      { moduleId: "nextjs", label: "Schema.org JSON-LD (#31)", hint: "section=advanced&concept=31" },
+      { moduleId: "interviewready129", label: "Anmole / Next Q&A (Part 5)", hint: "section=part5-projects&concept=113" },
     ],
   },
 ];

@@ -706,6 +706,108 @@ export const gitlabCiCommandGroups: CommandRecapGroup[] = [
   },
 ];
 
+export const testingCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "JUnit & Maven/Gradle",
+    rows: [
+      { command: "./mvnw test", purpose: "Run all unit/integration tests (Maven Wrapper)." },
+      { command: "./mvnw -Dtest=EmployeeServiceTest test", purpose: "Run a single test class." },
+      { command: "./mvnw verify", purpose: "Tests plus integration/quality gates (if configured)." },
+      { command: "./gradlew test", purpose: "Run tests in a Gradle project." },
+      { command: "./gradlew test --tests \"*Employee*\"", purpose: "Gradle: filter test classes by pattern." },
+    ],
+  },
+  {
+    title: "Playwright & frontend tests",
+    rows: [
+      { command: "npx playwright test", purpose: "Run E2E tests headless." },
+      { command: "npx playwright test --ui", purpose: "Interactive UI mode for debugging." },
+      { command: "npx playwright show-report", purpose: "Open HTML report after a run." },
+      { command: "npx playwright codegen http://localhost:5173", purpose: "Record actions into a starter spec." },
+      { command: "npx vitest run", purpose: "Run Vitest unit/component tests." },
+    ],
+  },
+  {
+    title: "Postman & Newman (CLI)",
+    rows: [
+      { command: "newman run collection.json -e staging.json", purpose: "Run Postman collection from CI/shell." },
+      { command: "newman run collection.json --reporters cli,junit", purpose: "Emit JUnit XML for GitLab/Jenkins." },
+    ],
+  },
+  {
+    title: "Docker for test DB",
+    rows: [
+      { command: "docker compose -f docker-compose.test.yml up -d", purpose: "Start deps (e.g. Postgres) for local/CI tests." },
+      { command: "docker run --rm -p 5432:5432 -e POSTGRES_PASSWORD=test postgres:16-alpine", purpose: "Ephemeral Postgres for manual API testing." },
+    ],
+  },
+  {
+    title: "Load & a11y (optional)",
+    rows: [
+      { command: "k6 run script.js", purpose: "Run k6 load test script." },
+      { command: "npx playwright test --grep @smoke", purpose: "Run tagged smoke subset only." },
+    ],
+  },
+  {
+    title: "Karate, Selenium & Appium",
+    rows: [
+      { command: "./mvnw test -Dtest=KarateRunner", purpose: "Run Karate feature suite via JUnit runner." },
+      { command: "appium", purpose: "Start Appium server (default port 4723)." },
+      { command: "appium driver doctor", purpose: "Check UiAutomator2/XCUITest driver setup." },
+      { command: "java -jar selenium-server.jar standalone", purpose: "Local Selenium Grid 4 standalone (legacy setups)." },
+    ],
+  },
+];
+
+export const starInterviewCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "STAR answer prep",
+    rows: [
+      { command: "Situation (1–2 sentences)", purpose: "Context: team, product, constraint — no jargon dump." },
+      { command: "Task", purpose: "Your responsibility, not the whole team's." },
+      { command: "Action", purpose: "What you did — tech choices, collaboration, tradeoffs." },
+      { command: "Result", purpose: "Metric or outcome + one lesson learned." },
+    ],
+  },
+];
+
+export const systemDesignInterviewCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "45-minute design timeline",
+    rows: [
+      { command: "0–5 min: clarify", purpose: "Users, scale, read/write ratio, latency, consistency." },
+      { command: "5–15 min: API + data", purpose: "REST/JSON shapes, core tables or KV keys." },
+      { command: "15–30 min: diagram", purpose: "LB, app tier, cache, DB, queue — label bottlenecks." },
+      { command: "30–40 min: deep dive", purpose: "One path: cache, sharding, or failure mode." },
+      { command: "40–45 min: tradeoffs", purpose: "What you'd monitor; MVP vs phase 2." },
+    ],
+  },
+];
+
+export const dsaInterviewCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "Live coding checklist",
+    rows: [
+      { command: "Restate + example", purpose: "Confirm input/output and edge cases aloud." },
+      { command: "Brute force → optimize", purpose: "Name complexity before coding." },
+      { command: "Talk while typing", purpose: "Interviewers score communication." },
+      { command: "Test walkthrough", purpose: "Dry-run empty, single, typical, large." },
+    ],
+  },
+];
+
+export const interview129StudyCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "129 Q&A study loop",
+    rows: [
+      { command: "Part 1–2: Java + Spring", purpose: "Core language, Boot, Security/JWT — daily drill." },
+      { command: "Part 3–4: JPA + React", purpose: "SQL/N+1 then hooks/TS — tie to resume." },
+      { command: "Part 5–6: Projects + coding", purpose: "Say stories aloud; time box coding answers." },
+      { command: "Part 7: extras", purpose: "SOLID, Docker, CI — same day as mock playbook." },
+    ],
+  },
+];
+
 export const frontendEngCommandGroups: CommandRecapGroup[] = [
   {
     title: "Testing CLIs",

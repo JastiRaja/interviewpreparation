@@ -1,5 +1,9 @@
-import { useState, type ReactNode } from "react";
+import { Children, useState, type ReactNode } from "react";
 import TheorySection from "./TheorySection";
+
+function visibleChildCount(children: ReactNode): number {
+  return Children.toArray(children).filter((child) => child != null && child !== "").length;
+}
 
 export interface JavaConceptTheory {
   what: string;
@@ -30,7 +34,8 @@ export function JavaConceptCard({
   theory,
   accent = "amber",
 }: ConceptCardProps) {
-  const [showExamples, setShowExamples] = useState(false);
+  const hasExamples = visibleChildCount(children) > 0;
+  const [showExamples, setShowExamples] = useState(true);
   const borderAccent = accent === "emerald" ? "border-l-emerald-600" : "border-l-amber-600";
   const numberColor = accent === "emerald" ? "text-emerald-700" : "text-amber-700";
   const buttonClass =
@@ -60,17 +65,19 @@ export function JavaConceptCard({
         </div>
       )}
 
-      {children && (
+      {hasExamples && (
         <div className="mt-6 w-full max-w-full overflow-visible">
           <button
             type="button"
             onClick={() => setShowExamples(!showExamples)}
             className={`z-10 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold text-white shadow-md transition-colors duration-200 ${buttonClass}`}
           >
-            <span className="font-semibold text-white">{showExamples ? "Hide Examples" : "See Examples"}</span>
+            <span className="font-semibold text-white">
+              {showExamples ? "Hide code examples" : "Show code examples"}
+            </span>
             <span className="text-xl text-white">{showExamples ? "▲" : "▼"}</span>
           </button>
-          {showExamples && <div className="mt-4 flex w-full max-w-full flex-col space-y-4 overflow-hidden">{children}</div>}
+          {showExamples && <div className="mt-4 flex w-full max-w-full flex-col space-y-4">{children}</div>}
         </div>
       )}
     </div>

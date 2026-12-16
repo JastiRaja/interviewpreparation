@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { EXPAND_LIVE_TASK_STORAGE_KEY } from "../search/supplementalIndex";
 import CodeExample from "./CodeExample";
 import {
   RESUME_CODING_TASKS,
@@ -20,6 +21,19 @@ export default function ResumeCodingTasks() {
     setOpenId((cur) => (cur === id ? null : id));
     setShowSolution((s) => ({ ...s, [id]: false }));
   };
+
+  useEffect(() => {
+    const pending = sessionStorage.getItem(EXPAND_LIVE_TASK_STORAGE_KEY);
+    if (!pending) return;
+    sessionStorage.removeItem(EXPAND_LIVE_TASK_STORAGE_KEY);
+    const exists = RESUME_CODING_TASKS.some((t) => t.id === pending);
+    if (!exists) return;
+    setStack("All");
+    setOpenId(pending);
+    requestAnimationFrame(() => {
+      document.getElementById(`live-task-${pending}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
 
   return (
     <section
@@ -51,6 +65,7 @@ export default function ResumeCodingTasks() {
           return (
             <li
               key={task.id}
+              id={`live-task-${task.id}`}
               className="rounded-2xl border border-zinc-200/80 bg-white/95 shadow-sm"
             >
               <button

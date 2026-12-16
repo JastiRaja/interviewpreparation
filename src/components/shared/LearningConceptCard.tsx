@@ -1,5 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { Children, useState, type ReactNode } from "react";
+import CodeExample from "../CodeExample";
 import TheorySection from "../TheorySection";
+import type { FullStackCodeExample } from "../../data/fullstackTrackTypes";
+
+function visibleChildCount(children: ReactNode): number {
+  return Children.toArray(children).filter((child) => child != null && child !== "").length;
+}
 
 export type LearningAccent =
   | "amber"
@@ -78,6 +84,7 @@ interface LearningConceptCardProps {
   description?: string;
   priority?: string;
   children?: ReactNode;
+  codeExamples?: FullStackCodeExample[];
   accent?: LearningAccent;
   theory?: LearningConceptTheory;
 }
@@ -89,10 +96,13 @@ export default function LearningConceptCard({
   description,
   priority,
   children,
+  codeExamples = [],
   theory,
   accent = "indigo",
 }: LearningConceptCardProps) {
-  const [showExamples, setShowExamples] = useState(false);
+  const extraCount = visibleChildCount(children);
+  const hasCodeBlocks = codeExamples.length > 0 || extraCount > 0;
+  const [showExamples, setShowExamples] = useState(true);
   const styles = ACCENT_STYLES[accent];
 
   return (
@@ -119,17 +129,33 @@ export default function LearningConceptCard({
         </div>
       )}
 
-      {children && (
+      {hasCodeBlocks && (
         <div className="mt-6 w-full max-w-full overflow-visible">
           <button
             onClick={() => setShowExamples(!showExamples)}
             className={`z-10 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-semibold text-white shadow-md transition-colors duration-200 ${styles.button}`}
             type="button"
           >
-            <span className="font-semibold text-white">{showExamples ? "Hide Examples" : "See Examples"}</span>
+            <span className="font-semibold text-white">
+              {showExamples ? "Hide code examples" : "Show code examples"}
+            </span>
             <span className="text-xl text-white">{showExamples ? "▲" : "▼"}</span>
           </button>
-          {showExamples && <div className="mt-4 w-full max-w-full flex flex-col space-y-4 overflow-hidden">{children}</div>}
+          {showExamples && (
+            <div className="mt-4 flex w-full max-w-full flex-col gap-4">
+              {codeExamples.map((ex) => (
+                <CodeExample
+                  key={`${id ?? number}-${ex.title}`}
+                  title={ex.title}
+                  description={ex.description}
+                  code={ex.code}
+                />
+              ))}
+              {extraCount > 0 ? (
+                <div className="flex w-full max-w-full flex-col space-y-4">{children}</div>
+              ) : null}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -23,4 +23,5 @@ export { gitTrack } from "./git";
 export { nextjsTrack } from "./nextjs";
 export { tailwindTrack } from "./tailwind";
 export { javaTrack } from "./java";
+export { testingTrack } from "./testing";
 

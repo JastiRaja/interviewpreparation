@@ -423,6 +423,101 @@ export function AccessibleModal({ isOpen, onClose, title, children }: any) {
 }`,
           },
         },
+        {
+          id: "8",
+          number: 8,
+          title: "Axios interceptors & 401 refresh flow",
+          priority: "🔥",
+          theory: {
+            what: "Axios interceptors attach auth headers globally and centralize 401 handling (refresh token, retry once, logout on failure).",
+            why: "Java Full Stack and resume React apps use Axios—interviewers ask for clean error handling.",
+            how: "Request interceptor adds Bearer; response interceptor on 401 queues failed requests while refresh runs once (singleflight).",
+            keyPoints: [
+              "Avoid infinite retry loops—max one refresh",
+              "Surface network vs 4xx vs 5xx to UI",
+              "Base URL from env `VITE_API_URL`",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you attach JWT and handle token expiry in Axios?",
+                answer:
+                  "Memory-held access token on request interceptor; on 401 call refresh endpoint with HttpOnly cookie; update token and retry original request; if refresh fails, clear session and redirect login.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Response interceptor sketch",
+            code: `api.interceptors.response.use(
+  (r) => r,
+  async (error) => {
+    if (error.response?.status === 401 && !error.config._retry) {
+      error.config._retry = true;
+      await refreshAccessToken();
+      return api.request(error.config);
+    }
+    return Promise.reject(error);
+  }
+);`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "MUI theming & layout primitives",
+          theory: {
+            what: "Material UI provides `ThemeProvider`, design tokens (palette, typography, spacing), and components (`DataGrid`, `AppBar`) used in enterprise React apps.",
+            why: "Resume lists MUI in Java FS track—connect visual consistency to interview answers.",
+            how: "Create theme with brand colors; use `sx` prop for one-off layout; prefer styled components for reuse.",
+            keyPoints: [
+              "CssBaseline for consistent box model",
+              "Responsive breakpoints in theme",
+              "Accessible defaults on MUI buttons/inputs",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you customize MUI for a company design system?",
+                answer:
+                  "Define `createTheme` with palette/typography/components overrides; wrap app in `ThemeProvider`; use module-scoped `sx` sparingly; document tokens so dashboards look consistent.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "createTheme snippet",
+            code: `const theme = createTheme({
+  palette: { primary: { main: "#1565c0" } },
+  typography: { fontFamily: "Inter, sans-serif" },
+});
+// <ThemeProvider theme={theme}><CssBaseline /><App /></ThemeProvider>`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "React error boundaries & API error UX",
+          theory: {
+            what: "Error boundaries catch render errors in child trees and show fallback UI without crashing the whole SPA. API errors should map to toast/banner with retry.",
+            why: "Production React maturity—pair with testing track Playwright flows.",
+            how: "Class component or `react-error-boundary` package; segment boundaries per route; log to observability with user-safe message.",
+            keyPoints: [
+              "Boundaries do not catch event handler errors—use try/catch there",
+              "Differentiate validation 422 vs server 500 messaging",
+              "Optional global boundary around router outlet",
+            ],
+            interviewQuestions: [
+              {
+                question: "What do React error boundaries not catch?",
+                answer:
+                  "Errors in event handlers, async code (unless rethrown during render), or SSR—those need try/catch or promise handlers separately.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "react-error-boundary usage",
+            code: `<ErrorBoundary FallbackComponent={ErrorFallback} onError={logToService}>
+  <DashboardRoutes />
+</ErrorBoundary>`,
+          },
+        },
       ],
     },
   ], "frontendEng"),

@@ -19,6 +19,11 @@ import {
   pythonCommandGroups,
   securityCliCommandGroups,
   sqlCommandGroups,
+  testingCommandGroups,
+  starInterviewCommandGroups,
+  systemDesignInterviewCommandGroups,
+  dsaInterviewCommandGroups,
+  interview129StudyCommandGroups,
 } from "./techCommandRecaps";
 
 export interface ModuleCommandRecapConfig {
@@ -131,10 +136,45 @@ export const MODULE_COMMAND_RECAP: Partial<Record<TopicModuleId, ModuleCommandRe
   },
   javafullstack: {
     id: "javafs-command-recap",
+    subtitle: "Java/Spring build, Node/npm scripts, and Nginx ops commands.",
     variant: "blue",
     title: "Full-stack interview CLI recap",
-    subtitle: "Java/Spring build, Node/npm scripts, and Nginx ops commands.",
     groups: [...javaCommandGroups, ...nodeCommandGroups.slice(0, 2), ...nginxCommandGroups],
+  },
+  testing: {
+    id: "testing-command-recap",
+    variant: "emerald",
+    title: "QA & automation CLI recap",
+    subtitle: "Maven/Gradle test, Playwright, Vitest, Newman, and test database Docker.",
+    groups: [...testingCommandGroups, ...postmanCommandGroups],
+  },
+  interviewready129: {
+    id: "i129-study-recap",
+    variant: "violet",
+    title: "129 Q&A study guide",
+    subtitle: "Part order and CLI/tools to rehearse answers out loud.",
+    groups: interview129StudyCommandGroups,
+  },
+  systemdesign: {
+    id: "sysdesign-recap",
+    variant: "indigo",
+    title: "System design interview timeline",
+    subtitle: "Minute-by-minute structure for 2 YOE scoped designs.",
+    groups: systemDesignInterviewCommandGroups,
+  },
+  dsa: {
+    id: "dsa-recap",
+    variant: "blue",
+    title: "Live coding checklist",
+    subtitle: "Communication and testing steps interviewers expect.",
+    groups: dsaInterviewCommandGroups,
+  },
+  behavioral: {
+    id: "behavioral-recap",
+    variant: "violet",
+    title: "STAR framework recap",
+    subtitle: "Structure behavioral answers with measurable results.",
+    groups: starInterviewCommandGroups,
   },
 };
 

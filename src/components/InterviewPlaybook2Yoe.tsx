@@ -1,10 +1,13 @@
 import type { ModuleId } from "../config/moduleRegistry";
 import { INTERVIEW_PLAYBOOK_2YOE } from "../data/interviewPlaybook2Yoe";
+import { EXPAND_LIVE_TASK_STORAGE_KEY } from "../search/supplementalIndex";
 
 export default function InterviewPlaybook2Yoe({
   onNavigate,
+  onJumpToHomeSection,
 }: {
   onNavigate?: (moduleId: ModuleId, query?: string) => void;
+  onJumpToHomeSection?: (sectionId: string) => void;
 }) {
   const totalMin = INTERVIEW_PLAYBOOK_2YOE.reduce((s, step) => s + parseInt(step.minutes, 10), 0);
 
@@ -38,7 +41,18 @@ export default function InterviewPlaybook2Yoe({
               </span>
               <button
                 type="button"
-                onClick={() => onNavigate?.(step.moduleId, step.hint)}
+                onClick={() => {
+                  if (step.homeSectionId) {
+                    if (step.liveTaskId) {
+                      sessionStorage.setItem(EXPAND_LIVE_TASK_STORAGE_KEY, step.liveTaskId);
+                    }
+                    onJumpToHomeSection?.(step.homeSectionId);
+                    return;
+                  }
+                  if (step.moduleId) {
+                    onNavigate?.(step.moduleId, step.hint);
+                  }
+                }}
                 className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
               >
                 Open

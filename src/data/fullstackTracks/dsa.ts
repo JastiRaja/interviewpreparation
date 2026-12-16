@@ -945,6 +945,78 @@ export function isPowerOfTwo(n: number): boolean {
 }`,
           },
         },
+        {
+          id: "19",
+          number: 19,
+          title: "Two pointers (sorted array pairs)",
+          priority: "🔥",
+          theory: {
+            what: "Two indices move toward each other or in same direction on sorted data to find pairs, remove duplicates, or partition in O(n).",
+            why: "Common live-coding warm-up easier than graphs—interviewers test before medium DP.",
+            how: "Left/right on sorted array for sum targets; slow/fast for linked list cycle (related pattern).",
+            keyPoints: [
+              "Requires sorted order or monotonic structure",
+              "Avoid nested loops O(n²) when possible",
+              "Watch off-by-one when moving pointers",
+            ],
+            interviewQuestions: [
+              {
+                question: "Find two numbers in sorted array that sum to target.",
+                answer:
+                  "Left=0, right=n-1; if sum too small increment left, too large decrement right; O(n) time O(1) space.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Two sum II sorted",
+            code: `function twoSum(nums: number[], target: number): [number, number] {
+  let lo = 0, hi = nums.length - 1;
+  while (lo < hi) {
+    const s = nums[lo] + nums[hi];
+    if (s === target) return [lo + 1, hi + 1];
+    if (s < target) lo++; else hi--;
+  }
+  return [-1, -1];
+}`,
+          },
+        },
+        {
+          id: "20",
+          number: 20,
+          title: "Hash map frequency (anagram / two-sum unsorted)",
+          priority: "🔥",
+          theory: {
+            what: "Hash maps count frequencies or store seen values for O(1) lookups—classic for anagrams, first non-repeat, subarray sum equals k.",
+            why: "Pairs with Java HashMap interview questions.",
+            how: "Single pass: update map; compare complement `target - x` in map.",
+            keyPoints: [
+              "Key choice: char counts vs index",
+              "Space O(k) alphabet or distinct elements",
+              "Java: `HashMap` / `getOrDefault`",
+            ],
+            interviewQuestions: [
+              {
+                question: "Check if two strings are anagrams.",
+                answer:
+                  "If lengths differ false; count chars in map for first string, decrement for second; all counts zero at end—or sort copies O(n log n).",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Anagram check",
+            code: `function isAnagram(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const m = new Map<string, number>();
+  for (const c of a) m.set(c, (m.get(c) ?? 0) + 1);
+  for (const c of b) {
+    const n = (m.get(c) ?? 0) - 1;
+    if (n < 0) return false;
+    m.set(c, n);
+  }
+  return true;
+}`,
+          },
+        },
       ],
     },
   ], "dsa"),

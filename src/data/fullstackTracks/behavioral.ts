@@ -416,6 +416,86 @@ STRANGLER FIG MIGRATION (Legacy Monolith -> Modern Microservice)
             code: `Now: lead frontend @ B2B SaaS, 40k MAU\nWin: cut bundle 38%, improved LCP 2.1→1.3s\nNext: deepen platform perf + mentor\nWhy you: your edge compute + design system scale matches my goals`,
           },
         },
+        {
+          id: "11",
+          number: 11,
+          title: "First-job conflict with a teammate",
+          priority: "🔥",
+          theory: {
+            what: "Early-career conflict stories show maturity: disagreement on approach, code review tone, or priority—not blame.",
+            why: "2 YOE panels ask for realistic stories, not only staff-level outages.",
+            how: "STAR: listen first, align on goal, propose experiment or split ownership, escalate only after direct talk.",
+            keyPoints: [
+              "Focus on outcome and learning",
+              "No naming people negatively",
+              "Show you sought feedback from lead",
+            ],
+            interviewQuestions: [
+              {
+                question: "Tell me about a disagreement with a coworker.",
+                answer:
+                  "Describe shared goal, your proposal, their concern, how you paired or wrote a short RFC, metric or demo that settled it, and what you changed in how you communicate.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "STAR skeleton (conflict)",
+            code: `S: release deadline, differing API shapes\nT: ship stable contract\nA: 30-min sync, wrote comparison table, prototyped both\nR: picked versioned /v1, fewer regressions in QA`,
+          },
+        },
+        {
+          id: "12",
+          number: 12,
+          title: "Missed deadline & recovery",
+          theory: {
+            what: "Missing a date happens; interviewers watch transparency, replanning, and stakeholder communication.",
+            why: "Honesty beats heroics—especially at 2 YOE.",
+            how: "Flag risk early, cut scope, pair for bottleneck, post-mortem one process fix.",
+            keyPoints: [
+              "Quantify slip (2 days, one story deferred)",
+              "What you learned about estimation",
+              "How you prevented repeat",
+            ],
+            interviewQuestions: [
+              {
+                question: "Describe a time you missed a deadline.",
+                answer:
+                  "Explain original estimate miss (unknown dependency), when you surfaced risk, scope negotiation with PM, what shipped vs deferred, and process change (spike ticket, checklist).",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Recovery talking points",
+            code: `Early warning → options (cut scope / add help)\nDaily update → demo partial value\nRetro: add integration test / template`,
+          },
+        },
+        {
+          id: "13",
+          number: 13,
+          title: "Learning new tech on the job",
+          priority: "🔥",
+          theory: {
+            what: "Stories about picking up Playwright, Spring Security, or Mongo on a project prove growth mindset.",
+            why: "Matches resume project stacks (Anmole, ZenyraHR).",
+            how: "Structured learning: docs, small spike, mentor review, ship thin vertical slice.",
+            keyPoints: [
+              "Time-boxed spike (2–3 days)",
+              "Share notes with team",
+              "Tie to business deliverable",
+            ],
+            interviewQuestions: [
+              {
+                question: "How did you learn Playwright or Spring Security quickly?",
+                answer:
+                  "Official docs + one happy-path test/auth flow, paired with senior on review, expanded coverage after merge, documented patterns for team.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Learning plan template",
+            code: `Day 1: hello-world + read security/test pyramid\nDay 2: vertical slice in dev\nDay 3: PR + team demo`,
+          },
+        },
       ],
     },
   ], "behavioral"),

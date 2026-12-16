@@ -359,5 +359,167 @@ export function verifyWebhookSignature(
         },
       ],
     },
+    {
+      id: "spring-spa",
+      title: "Spring Security & multi-tenant SPA",
+      icon: "🛡️",
+      heroTitle: "🛡️ Cookies, CSRF, OAuth login & tenant claims",
+      heroSubtitle: "Patterns you use with Spring Security + React resumes",
+      heroGradient: "from-purple-600 to-fuchsia-700",
+      concepts: [
+        {
+          id: "8",
+          number: 8,
+          title: "SPA cookie sessions vs Bearer JWT",
+          priority: "🔥",
+          theory: {
+            what: "SPAs can use HttpOnly session cookies (BFF pattern) or in-memory Bearer access tokens with refresh in HttpOnly cookie. Pure localStorage JWT is discouraged due to XSS.",
+            why: "Interviewers connect your ZenyraHR / HRMS auth stories to concrete storage choices.",
+            how: "BFF (Next.js or Spring serving HTML) sets session cookie; API validates server-side. Or React keeps access token in memory, refresh via `/api/auth/refresh` cookie rotation.",
+            keyPoints: [
+              "XSS steals localStorage; HttpOnly blocks JS reads",
+              "CORS + credentials must align with cookie domain",
+              "Short access TTL limits stolen token window",
+            ],
+            interviewQuestions: [
+              {
+                question: "Where should the React app store JWT access tokens?",
+                answer:
+                  "Prefer memory (module variable) for access tokens with refresh in HttpOnly SameSite cookie, or skip JWT in browser entirely via session cookie + BFF. Avoid localStorage for bearer tokens.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Axios memory token + cookie refresh sketch",
+            code: `let accessToken: string | null = null;
+api.interceptors.request.use((cfg) => {
+  if (accessToken) cfg.headers.Authorization = \`Bearer \${accessToken}\`;
+  return cfg;
+});
+// 401 → POST /api/auth/refresh (cookie) → set accessToken → retry`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "CSRF when using cookies",
+          theory: {
+            what: "CSRF tricks a logged-in browser into mutating state via forged POST. Spring Security enables CSRF tokens for cookie sessions; JWT Bearer in Authorization header is not CSRF-vulnerable (browser does not auto-send).",
+            why: "If you switch from Bearer to cookie session, you must discuss CSRF protection.",
+            how: "Double-submit cookie, synchronizer token, or SameSite=Strict cookies for same-site SPAs.",
+            keyPoints: [
+              "CSRF matters for cookie-based auth, not typical Bearer header APIs",
+              "Spring: `CsrfToken` in form or `X-XSRF-TOKEN` header",
+              "State-changing GET must be avoided",
+            ],
+            interviewQuestions: [
+              {
+                question: "Do you need CSRF protection for a JWT API?",
+                answer:
+                  "Not when clients send `Authorization: Bearer` manually—browsers do not attach it cross-site. You need CSRF when authentication is automatic via session cookies on mutating requests.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Spring CSRF with SPA header",
+            code: `http.csrf(csrf -> csrf
+  .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+  .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler()));`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "OAuth2 login with Google (OIDC sketch)",
+          priority: "🔥",
+          theory: {
+            what: "OAuth2 authorization code flow with OIDC adds identity layer (`id_token` with `sub`, `email`). Spring Security OAuth2 Client redirects to Google, exchanges code server-side, creates local session/JWT.",
+            why: "Common “how would you add Google login?” question for full-stack roles.",
+            how: "Register redirect URI, store client secret server-only, map `sub` to local user row, issue your own session or JWT after login.",
+            keyPoints: [
+              "Never put client secret in React bundle",
+              "Use `state` param against login CSRF",
+              "Link Google `sub` to internal user id",
+            ],
+            interviewQuestions: [
+              {
+                question: "Walk through OAuth2 authorization code flow for Google login.",
+                answer:
+                  "User clicks login → redirect to Google with client_id, scope, state, redirect_uri → user consents → Google redirects back with code → backend exchanges code (+ client_secret) for tokens → validate id_token → upsert user → create app session/JWT.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "spring.security.oauth2.client registration (yaml)",
+            code: `spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: \${GOOGLE_CLIENT_ID}
+            client-secret: \${GOOGLE_CLIENT_SECRET}
+            scope: openid, profile, email`,
+          },
+        },
+        {
+          id: "11",
+          number: 11,
+          title: "Multi-tenant JWT claims",
+          theory: {
+            what: "SaaS apps encode `tenantId` or `orgId` in JWT claims and enforce tenant isolation in every query (`WHERE tenant_id = :claim`).",
+            why: "Multi-tenant HRMS-style products appear on resumes—show defense in depth beyond the claim.",
+            how: "Validate tenant claim in filter; repository methods always filter by tenant; never trust client-sent tenant id without matching token.",
+            keyPoints: [
+              "Tenant in claim + DB row check on sensitive ops",
+              "Admin cross-tenant requires explicit super-role",
+              "Test isolation with two tenants in integration tests",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you prevent cross-tenant data leaks in JPA?",
+                answer:
+                  "Include tenant id from security context in every repository query, use Hibernate filters or shared base entity with `@Filter`, and never use user-supplied tenant id without matching JWT claim.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "JWT claim + repository guard",
+            code: `UUID tenantId = principal.getTenantId();
+return orderRepo.findByIdAndTenantId(orderId, tenantId)
+  .orElseThrow(() -> new NotFoundException());`,
+          },
+        },
+        {
+          id: "12",
+          number: 12,
+          title: "@PreAuthorize vs filter chain",
+          priority: "🔥",
+          theory: {
+            what: "Spring Security filter chain authenticates early; `@PreAuthorize` / `@Secured` enforce method-level authorization using SpEL (`hasRole`, `hasAuthority`, custom beans).",
+            why: "Bridges Java track #55 with auth theory—interviewers ask when to use URL matchers vs method security.",
+            how: "Use `authorizeHttpRequests` for coarse rules (public vs authenticated); use `@PreAuthorize` for ownership checks needing service inputs.",
+            keyPoints: [
+              "Enable `@EnableMethodSecurity`",
+              "`@PreAuthorize(\"#userId == authentication.principal.id\")` for self-service",
+              "Keep SpEL readable—extract to `@authz.canEditOrder(id)` bean",
+            ],
+            interviewQuestions: [
+              {
+                question: "When do you prefer @PreAuthorize over URL-based security?",
+                answer:
+                  "When authorization depends on resource id or ownership that URL patterns cannot express—e.g. only order owner or ADMIN may delete. Filters handle authentication; method security handles fine-grained rules.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "@PreAuthorize ownership check",
+            code: `@PreAuthorize("@orderAuth.canManage(authentication, #orderId)")
+@DeleteMapping("/api/orders/{orderId}")
+void delete(@PathVariable UUID orderId) { orderService.delete(orderId); }`,
+          },
+        },
+      ],
+    },
   ], "auth"),
 };

@@ -252,8 +252,125 @@ data "aws_iam_policy_document" "s3_oac_policy" {
       type        = "Service"
       identifiers = ["cloudfront.amazonaws.com"]
     }
-  }
+    }
 }`,
+          },
+        },
+        {
+          id: "6",
+          number: 6,
+          title: "IAM roles & least privilege",
+          priority: "🔥",
+          theory: {
+            what: "AWS IAM policies grant actions on resources to users, roles, or services. Workloads should use instance/task roles—not long-lived access keys on disk.",
+            why: "Baseline cloud security question for full-stack roles touching AWS.",
+            how: "Attach role to ECS task/Lambda; policy allows `s3:GetObject` on one bucket prefix only.",
+            keyPoints: [
+              "Prefer roles over IAM users for apps",
+              "Condition keys: `aws:SourceIp`, `aws:PrincipalTag`",
+              "Rotate keys if legacy integration requires them",
+            ],
+            interviewQuestions: [
+              {
+                question: "How should a Spring Boot app on ECS access S3?",
+                answer:
+                  "ECS task role with IAM policy scoped to required bucket/prefix; AWS SDK picks up credentials from container metadata—no keys in env files committed to git.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Minimal S3 read policy snippet",
+            code: `{
+  "Effect": "Allow",
+  "Action": ["s3:GetObject"],
+  "Resource": "arn:aws:s3:::app-uploads-prod/user-docs/*"
+}`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "S3 presigned URLs",
+          theory: {
+            what: "Presigned URLs grant time-limited GET/PUT access to private S3 objects without making bucket public.",
+            why: "Pairs with file upload security in HTTP track.",
+            how: "Backend signs with IAM role; client uploads directly to S3; metadata saved in SQL.",
+            keyPoints: [
+              "Short TTL (5–15 minutes)",
+              "Content-Type constraint on PUT",
+              "Virus scan after upload event",
+            ],
+            interviewQuestions: [
+              {
+                question: "Why use presigned URLs instead of proxying files through API?",
+                answer:
+                  "Reduces API bandwidth and latency—clients upload/download directly to S3 while authZ remains on your server issuing the signed URL.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "AWS SDK v2 presign GET",
+            code: `S3Presigner presigner = S3Presigner.create();
+GetObjectRequest get = GetObjectRequest.builder().bucket(b).key(key).build();
+PresignedGetObjectRequest signed = presigner.presignGetObject(r -> r.getObjectRequest(get)
+  .signatureDuration(Duration.ofMinutes(10)));`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "Lambda + API Gateway sketch",
+          theory: {
+            what: "API Gateway routes HTTP to Lambda functions for event-driven, spiky workloads without managing servers.",
+            why: "Optional resume stretch—know when serverless fits vs Spring Boot container.",
+            how: "Keep functions small, cold-start aware; use provisioned concurrency for latency-sensitive paths.",
+            keyPoints: [
+              "15 min max timeout—not long batch jobs",
+              "VPC Lambda needs ENI cold start tradeoff",
+              "Idempotent handlers for retries",
+            ],
+            interviewQuestions: [
+              {
+                question: "When would you not choose Lambda for an API?",
+                answer:
+                  "Steady high RPS with low latency needs, long-running requests, heavy JDBC connection pooling, or complex Spring ecosystem—containers often simpler operationally for your HRMS-style apps.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "API Gateway proxy event (concept)",
+            code: `export const handler = async (event) => ({
+  statusCode: 200,
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ ok: true, path: event.path }),
+});`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "VPC basics for private databases",
+          theory: {
+            what: "VPC isolates networks with public subnets (ALB) and private subnets (RDS, ECS tasks). Security groups are stateful firewalls per resource.",
+            why: "Explain how prod DB is not internet-facing.",
+            how: "ALB in public subnet; ECS + RDS in private; security group allows 5432 only from app SG.",
+            keyPoints: [
+              "NAT gateway for private subnet outbound internet",
+              "No public IP on RDS",
+              "Bastion or SSM Session Manager for break-glass admin",
+            ],
+            interviewQuestions: [
+              {
+                question: "How does traffic reach a private RDS from users?",
+                answer:
+                  "Users hit public ALB → forwards to app tier in private subnet → app security group allowed to RDS security group on DB port; RDS has no public endpoint.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Security group rule idea",
+            code: `RDS SG inbound: TCP 5432 from source = App-Tier-SG
+App SG inbound: TCP 8080 from source = ALB-SG`,
           },
         },
       ],

@@ -16,6 +16,7 @@ import {
   type TopicModuleId,
 } from "./config/moduleRegistry";
 import type { ConceptHit } from "./search/conceptIndex";
+import { EXPAND_LIVE_TASK_STORAGE_KEY } from "./search/supplementalIndex";
 import { setAppHash } from "./navigation/appHash";
 
 const HOME_NAV = {
@@ -108,14 +109,33 @@ export default function LearningApp() {
   };
 
   const jumpToConcept = (hit: ConceptHit) => {
+    if (hit.homeTarget) {
+      handleModuleChange("home");
+      if (hit.homeTarget.expandTaskId) {
+        sessionStorage.setItem(EXPAND_LIVE_TASK_STORAGE_KEY, hit.homeTarget.expandTaskId);
+      }
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          document
+            .getElementById(hit.homeTarget!.sectionId)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (hit.homeTarget?.expandTaskId) {
+            const el = document.getElementById(`live-task-${hit.homeTarget.expandTaskId}`);
+            el?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+      return;
+    }
     const params = new URLSearchParams({
       section: hit.sectionId,
       concept: hit.conceptId,
     });
     handleModuleChange(hit.moduleId, params.toString());
+    const scrollId = hit.scrollTargetId ?? `concept-${hit.conceptId}`;
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        document.getElementById(`concept-${hit.conceptId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.getElementById(scrollId)?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
   };
@@ -293,7 +313,7 @@ function HomePage({
     <div className="w-full space-y-10 sm:space-y-12">
       <ResumeStudyPath onNavigate={onNavigate} onJumpToHomeSection={onJumpToHomeSection} />
 
-      <InterviewPlaybook2Yoe onNavigate={onNavigate} />
+      <InterviewPlaybook2Yoe onNavigate={onNavigate} onJumpToHomeSection={onJumpToHomeSection} />
 
       <ResumeCodingTasks />
 

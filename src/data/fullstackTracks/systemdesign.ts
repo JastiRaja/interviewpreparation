@@ -800,6 +800,91 @@ Intersection: Intersect Doc_1 and Doc_4 posting lists -> Returns Doc_1 (Ranked b
 */`,
           },
         },
+        {
+          id: "17",
+          number: 17,
+          title: "Design a URL shortener (2 YOE scope)",
+          priority: "🔥",
+          theory: {
+            what: "Users submit long URLs; service returns short codes; redirects resolve with analytics. Core pieces: id generation, key-value store, cache, rate limit.",
+            why: "Compact system design warm-up—fits 2 YOE without staff-level depth.",
+            how: "API → write DB + Redis cache; redirect path reads cache then DB; base62 encoding of counter or random 7-char with collision check.",
+            keyPoints: [
+              "301 vs 302 for analytics",
+              "TTL or archival policy for stale links",
+              "Abuse: blocklist + rate limit create endpoint",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you generate unique short codes?",
+                answer:
+                  "Monotonic counter encoded base62 stored in KV, or random strings with DB unique constraint and retry; pre-generate batch in high QPS.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Redirect flow",
+            code: `GET /{code} → Redis GET code → 302 Location longUrl
+Miss → SQL lookup → populate cache → redirect`,
+          },
+        },
+        {
+          id: "18",
+          number: 18,
+          title: "Design a rate limiter",
+          priority: "🔥",
+          theory: {
+            what: "Token bucket or sliding window limits requests per user/IP/API key; returns 429 with Retry-After.",
+            why: "Pairs with HTTP track rate limiting—system design framing.",
+            how: "Redis INCR with EXPIRE per window, or centralized gateway (Envoy/Kong) with plugin.",
+            keyPoints: [
+              "Distributed counters need Redis",
+              "Burst vs steady rate",
+              "Different limits per tier",
+            ],
+            interviewQuestions: [
+              {
+                question: "Token bucket vs fixed window?",
+                answer:
+                  "Token bucket allows controlled bursts with refill rate; fixed window is simpler but can allow 2x burst at window edges—sliding window logs smoother.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Redis fixed window",
+            code: `key = "rl:" + userId + ":" + floor(now/60)
+count = INCR key
+if count == 1: EXPIRE key 60
+if count > 100: return 429`,
+          },
+        },
+        {
+          id: "19",
+          number: 19,
+          title: "Design a notification system (email/SMS/push)",
+          theory: {
+            what: "Events enqueue notification jobs; workers fan out to providers (SendGrid, SNS); template service and preference center avoid spam.",
+            why: "Relatable full-stack feature—queues and idempotency without over-scoping.",
+            how: "API writes outbox/event → queue → worker sends → delivery webhooks update status.",
+            keyPoints: [
+              "Idempotency key per event",
+              "Retry with exponential backoff",
+              "User opt-out flags",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you avoid duplicate emails on retries?",
+                answer:
+                  "Store idempotency key per (user, eventType, entityId); worker checks sent log before provider call; provider message id persisted.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Outbox pattern sketch",
+            code: `BEGIN; INSERT order; INSERT notification_outbox; COMMIT;
+Worker polls outbox → send → mark processed`,
+          },
+        },
       ],
     },
   ], "systemdesign"),

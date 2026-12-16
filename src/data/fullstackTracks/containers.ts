@@ -357,6 +357,159 @@ jobs:
           exit-code: '1'`,
           },
         },
+        {
+          id: "7",
+          number: 7,
+          title: "GitLab CI/CD full pipeline (Spring / Node)",
+          priority: "🔥",
+          theory: {
+            what: "GitLab CI uses `.gitlab-ci.yml` with `stages`, `jobs`, `rules`, caches, and registry push. Typical flow: test → build image → deploy to staging/prod with manual gate.",
+            why: "Explicit on your resume—interviewers ask for stage names and how secrets are injected.",
+            how: "Use `image: docker:24` + dind service for builds; `rules: if: $CI_COMMIT_BRANCH == 'main'` for deploy; masked CI variables for registry credentials.",
+            keyPoints: [
+              "Cache `~/.m2` or `node_modules` keying on lockfile",
+              "Tag images with `$CI_COMMIT_SHA` for traceability",
+              "Same artifact promoted—only env vars change",
+            ],
+            interviewQuestions: [
+              {
+                question: "What stages would you put in GitLab CI for a Spring Boot Docker app?",
+                answer:
+                  "test (`mvn verify`), build (docker build/push to registry with SHA tag), deploy (kubectl/ssh pull image to server or GitLab environments). Add optional quality stage (Sonar, Trivy scan) before deploy on main.",
+              },
+            ],
+          },
+          codeExample: {
+            title: ".gitlab-ci.yml sketch",
+            code: `stages: [test, build, deploy]
+
+test:
+  image: eclipse-temurin:21
+  script: [mvn -B verify]
+  cache: { key: maven, paths: [.m2/repository] }
+
+build:
+  stage: build
+  image: docker:24
+  services: [docker:24-dind]
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA .
+    - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+
+deploy_prod:
+  stage: deploy
+  rules: [{ if: '$CI_COMMIT_BRANCH == "main"' }]
+  script: [kubectl set image deploy/api api=$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA]`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "Liveness, readiness & startup probes",
+          theory: {
+            what: "Kubernetes probes: liveness restarts crashed pods; readiness removes pod from Service endpoints; startup handles slow JVM boot before liveness kicks in.",
+            why: "Spring Boot apps need 30–90s warm-up—wrong probes cause restart loops during deploy.",
+            how: "Use Spring Boot Actuator `/actuator/health/liveness` and `/readiness`; point readiness at DB check.",
+            keyPoints: [
+              "Readiness failing = traffic drained, pod kept",
+              "Liveness failing = container restarted",
+              "initialDelaySeconds must exceed cold start",
+            ],
+            interviewQuestions: [
+              {
+                question: "Difference between liveness and readiness probes?",
+                answer:
+                  "Liveness detects deadlocks/hung JVM and restarts the container. Readiness detects temporary unready state (DB down, warming caches) and stops routing traffic until healthy again without restart.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Deployment probe snippet",
+            code: `livenessProbe:
+  httpGet: { path: /actuator/health/liveness, port: 8080 }
+  periodSeconds: 10
+readinessProbe:
+  httpGet: { path: /actuator/health/readiness, port: 8080 }
+  periodSeconds: 5
+startupProbe:
+  httpGet: { path: /actuator/health, port: 8080 }
+  failureThreshold: 30`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "Secrets, ConfigMaps & rollbacks",
+          theory: {
+            what: "ConfigMaps hold non-secret config; Secrets hold sensitive values (base64 at rest, encrypted at rest with KMS). Deployments roll out ReplicaSets; `kubectl rollout undo` reverts bad releases.",
+            why: "Production debugging stories often involve bad config deploy and quick rollback.",
+            how: "Mount secrets as env vars or files; never bake secrets into images; keep previous ReplicaSet for fast undo.",
+            keyPoints: [
+              "Twelve-factor: config via environment",
+              "Helm/compose for repeatable env parity",
+              "Record deployment revision in CI output",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you rollback a bad Docker deploy on Kubernetes?",
+                answer:
+                  "`kubectl rollout undo deployment/api` or `kubectl rollout undo deployment/api --to-revision=3`. Because images are immutable and tagged by SHA, you revert to previous ReplicaSet manifest quickly while investigating.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Secret as env var",
+            code: `env:
+  - name: SPRING_DATASOURCE_PASSWORD
+    valueFrom:
+      secretKeyRef: { name: api-db, key: password }`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "Ingress & NGINX Ingress Controller",
+          priority: "🔥",
+          theory: {
+            what: "Ingress defines HTTP(S) routing rules (host, path → Service). The NGINX Ingress Controller implements those rules on a shared load balancer with TLS, redirects, and timeouts.",
+            why: "Kubernetes interview follow-up to GitLab deploy—how users reach pods without NodePort per app.",
+            how: "Install ingress-nginx chart; create Ingress resource pointing `api.example.com` to `api-service:80`; cert-manager for TLS; annotations for body size and timeouts.",
+            keyPoints: [
+              "Ingress is L7; Service remains ClusterIP behind it",
+              "One controller handles many Ingress resources",
+              "Alternative: cloud ALB Ingress controller on AWS",
+            ],
+            interviewQuestions: [
+              {
+                question: "Difference between Kubernetes Service LoadBalancer and Ingress?",
+                answer:
+                  "LoadBalancer Service provisions one external LB per service (costly). Ingress shares one LB via host/path rules to many internal Services—better for HTTP microservices on one domain.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Ingress → NGINX → Spring Service",
+            code: `apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api-service
+                port:
+                  number: 80`,
+          },
+        },
       ],
     },
   ], "containers"),

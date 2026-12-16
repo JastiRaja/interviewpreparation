@@ -20,4 +20,7 @@ for (const t of jsonTracks) {
 }
 
 // Count thin wrapper modules still "legacy"
-console.log("\nAll app topics: 25 (see moduleRegistry)");
+const registryPath = path.join(root, "src/config/moduleRegistry.ts");
+const registrySrc = fs.readFileSync(registryPath, "utf8");
+const topicCount = (registrySrc.match(/kind: "(legacy|track)"/g) || []).length;
+console.log(`\nAll app topics: ${topicCount} (see moduleRegistry.ts)`);

@@ -222,6 +222,152 @@ Availability Level | Allowed Downtime / Month | Allowed Downtime / Year
 */`,
           },
         },
+        {
+          id: "6",
+          number: 6,
+          title: "Structured logging & correlation IDs",
+          priority: "🔥",
+          theory: {
+            what: "Structured logs are JSON lines with fields (`traceId`, `userId`, `level`, `message`) instead of printf strings. Correlation/trace IDs propagate from ingress through microservices.",
+            why: "Production debugging on your resume: ‘follow one request across Spring + React BFF’.",
+            how: "Ingress generates `X-Request-Id`; MDC in Logback puts it on every log line; pass to downstream HTTP calls.",
+            keyPoints: [
+              "Never log passwords, tokens, full PAN",
+              "Log levels: ERROR for pages, WARN for retryable",
+              "Centralize with ELK, Loki, or CloudWatch",
+            ],
+            interviewQuestions: [
+              {
+                question: "How do you trace one checkout request across three services?",
+                answer:
+                  "Generate trace/correlation id at edge, store in MDC, include in outbound headers, echo in error JSON `instance` field, search logs by same id across services; optional OpenTelemetry spans for timeline view.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Logback MDC filter sketch",
+            code: `String id = request.getHeader("X-Request-Id");
+if (id == null) id = UUID.randomUUID().toString();
+MDC.put("traceId", id);
+try { filterChain.doFilter(request, response); }
+finally { MDC.clear(); }`,
+          },
+        },
+        {
+          id: "7",
+          number: 7,
+          title: "Debug production with logs only",
+          theory: {
+            what: "When you cannot attach a debugger in prod: reproduce time window, filter logs by trace id/user id, compare error rate metrics, capture slow query logs, replay in staging with same payload.",
+            why: "Java FS playbook debugging flow—say it confidently.",
+            how: "Network tab → API logs → DB explain → Postman replay; document hypothesis and rollback plan.",
+            keyPoints: [
+              "Safe read-only SQL in prod with limits",
+              "Feature flags to bisect releases",
+              "Capture request body hash—not full PII",
+            ],
+            interviewQuestions: [
+              {
+                question: "Walk through debugging a 500 spike after deploy without SSH debugger.",
+                answer:
+                  "Check error dashboard and deploy time correlation, grep structured logs for stack trace fingerprint, identify failing dependency, roll back or toggle flag, reproduce in staging with captured trace id payload, add test to prevent regression.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Incident triage order",
+            code: `1. Metrics (5xx rate, latency)
+2. Logs (traceId, exception class)
+3. DB slow query / pool saturation
+4. Postman replay minimal request
+5. Rollback vs hotfix decision`,
+          },
+        },
+        {
+          id: "8",
+          number: 8,
+          title: "Distributed tracing (OpenTelemetry basics)",
+          theory: {
+            what: "Traces are trees of spans showing time spent in each service/DB call. OpenTelemetry instruments HTTP clients, JDBC, and manual spans.",
+            why: "Explains latency beyond single-service logs—common follow-up at 2+ YOE.",
+            how: "Auto-instrument Spring Boot 3 with OTel agent or Micrometer tracing; export to Jaeger/Tempo.",
+            keyPoints: [
+              "Span attributes: http.route, db.statement sanitized",
+              "Sampling in high traffic—head-based 1-10%",
+              "Correlate trace id with logs",
+            ],
+            interviewQuestions: [
+              {
+                question: "What is the difference between metrics and traces?",
+                answer:
+                  "Metrics aggregate (p95 latency, error rate) over time; traces show one request’s path and per-span duration to find which hop is slow.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Manual span (conceptual)",
+            code: `Span span = tracer.spanBuilder("inventory.reserve").startSpan();
+try (Scope s = span.makeCurrent()) {
+  inventoryClient.reserve(orderId);
+} finally { span.end(); }`,
+          },
+        },
+        {
+          id: "9",
+          number: 9,
+          title: "Alerting noise vs signal",
+          theory: {
+            what: "Good alerts page humans for user-impacting SLO burns; bad alerts fire on single blips. Use multi-window burn rates and runbooks linked in PagerDuty.",
+            why: "Shows maturity on observability questions without claiming staff SRE.",
+            how: "Alert on symptom (checkout success rate) not cause (CPU > 80%) unless saturation risks SLO.",
+            keyPoints: [
+              "Every alert needs owner + runbook link",
+              "Synthetic checks for critical journeys",
+              "Post-incident blameless review",
+            ],
+            interviewQuestions: [
+              {
+                question: "What would you alert on for a REST API?",
+                answer:
+                  "SLO-based: elevated 5xx rate or p95 latency vs baseline; saturation warning when connection pool >90% sustained; avoid paging on single pod restart during deploy.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "Runbook link in alert annotation",
+            code: `annotations:
+  runbook: https://wiki.example.com/runbooks/checkout-5xx
+  summary: Checkout 5xx burn rate > 2x for 15m`,
+          },
+        },
+        {
+          id: "10",
+          number: 10,
+          title: "Spring Boot Actuator in ops workflows",
+          theory: {
+            what: "Actuator exposes `/actuator/health`, `metrics`, `info`, env (secured). Kubernetes probes and Grafana scrape these endpoints.",
+            why: "Ties containers module probes to Java stack.",
+            how: "Expose only health/metrics publicly; secure others with admin role; custom health indicators for Redis/DB.",
+            keyPoints: [
+              "health groups: liveness/readiness",
+              "Do not expose `/actuator/env` publicly",
+              "Custom HealthIndicator for dependency checks",
+            ],
+            interviewQuestions: [
+              {
+                question: "How does Actuator support Kubernetes readiness?",
+                answer:
+                  "Configure readiness group to include DataSource and Redis health; K8s readinessProbe hits `/actuator/health/readiness` so traffic stops when DB is down without killing pod.",
+              },
+            ],
+          },
+          codeExample: {
+            title: "application.yml health groups",
+            code: `management.endpoint.health.probes.enabled: true
+management.health.readinessstate.enabled: true
+management.health.livenessstate.enabled: true`,
+          },
+        },
       ],
     },
   ], "observability"),

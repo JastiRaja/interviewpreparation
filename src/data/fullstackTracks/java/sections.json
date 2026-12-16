@@ -1586,6 +1586,171 @@
             "code": "interface NotificationSender { void send(String to, String body); }\n\n@Service\nclass OrderService {\n  private final NotificationSender sender;\n  OrderService(NotificationSender sender) { this.sender = sender; }\n}"
           }
         ]
+      },
+      {
+        "id": "57",
+        "number": 57,
+        "title": "Bean Validation & groups",
+        "priority": "🔥",
+        "theory": {
+          "what": "Jakarta Bean Validation (`@NotNull`, `@Size`, `@Email`) on DTOs with `@Valid` on controller parameters; groups target different create vs update rules.",
+          "why": "Standard input validation story in Spring REST interviews.",
+          "how": "Use `@Validated(Create.class)` on method; global exception handler maps `MethodArgumentNotValidException` to 422 Problem Details.",
+          "keyPoints": [
+            "Validate at boundary (controller), not only DB",
+            "Custom constraints for business rules",
+            "Groups avoid reusing same DTO blindly"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you return field errors from validation?",
+              "answer": "Catch `MethodArgumentNotValidException`, map `FieldError` list to RFC 9457 `invalidParams` JSON with 422 status."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "DTO validation",
+            "code": "public record CreateUserRequest(\n  @NotBlank @Email String email,\n  @Size(min = 8) String password\n) {}\n\n@PostMapping(\"/users\")\nResponseEntity<?> create(@Valid @RequestBody CreateUserRequest req) { ... }"
+          }
+        ]
+      },
+      {
+        "id": "58",
+        "number": 58,
+        "title": "Spring scheduling & async",
+        "theory": {
+          "what": "`@Scheduled` runs cron/fixed-rate jobs in Spring; `@Async` runs methods on task executor thread pool.",
+          "why": "Background jobs (reports, cleanup) appear in enterprise apps.",
+          "how": "Enable `@EnableScheduling` / `@EnableAsync`; externalize cron; make jobs idempotent.",
+          "keyPoints": [
+            "Cluster: use ShedLock or Quartz for single-runner",
+            "Do not long-block @Async without pool sizing",
+            "Log job start/end with trace id"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you prevent duplicate scheduled runs on two pods?",
+              "answer": "Distributed lock (ShedLock, DB advisory lock) or run scheduler only on designated worker deployment."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "@Scheduled cron",
+            "code": "@Scheduled(cron = \"0 0 2 * * *\")\npublic void purgeExpiredSessions() { sessionRepo.deleteExpired(); }"
+          }
+        ]
+      },
+      {
+        "id": "59",
+        "number": 59,
+        "title": "Spring Boot Actuator & health",
+        "theory": {
+          "what": "Actuator exposes production-ready endpoints: health, metrics, info; integrates with Kubernetes probes.",
+          "why": "Links Java service to DevOps interview answers.",
+          "how": "Add `spring-boot-starter-actuator`; secure sensitive endpoints; custom `HealthIndicator` for Redis.",
+          "keyPoints": [
+            "Expose only needed endpoints publicly",
+            "Liveness vs readiness groups",
+            "Micrometer metrics for Prometheus"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "What Actuator endpoint would Kubernetes readiness use?",
+              "answer": "`/actuator/health/readiness` with DB/Redis contributors—traffic drains when readiness fails."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "management endpoints",
+            "code": "management.endpoints.web.exposure.include=health,info,metrics\nmanagement.endpoint.health.show-details=when_authorized"
+          }
+        ]
+      },
+      {
+        "id": "60",
+        "number": 60,
+        "title": "OpenAPI annotations & MapStruct",
+        "theory": {
+          "what": "springdoc documents REST APIs; MapStruct generates type-safe mappers between entity and DTO at compile time.",
+          "why": "Resume/API tooling questions—less boilerplate than manual mapping.",
+          "how": "Annotate operations with `@Operation`; define `@Mapper` interfaces; keep entities out of JSON layer.",
+          "keyPoints": [
+            "DTO boundary prevents lazy-load leaks",
+            "MapStruct + Lombok need annotation processor config",
+            "OpenAPI spec export in CI"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "Why use MapStruct instead of manual mapping?",
+              "answer": "Compile-time generated mappers are fast, refactor-safe, and keep mapping logic out of controllers—easier to test than reflection mappers."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "MapStruct mapper",
+            "code": "@Mapper(componentModel = \"spring\")\npublic interface UserMapper {\n  UserDto toDto(User entity);\n}"
+          }
+        ]
+      },
+      {
+        "id": "61",
+        "number": 61,
+        "title": "Flyway database migrations in Spring Boot",
+        "priority": "🔥",
+        "theory": {
+          "what": "Flyway applies versioned SQL migrations from `classpath:db/migration` (V1__init.sql, V2__add_column.sql) on startup or via CI job before deploy.",
+          "why": "Resume HRMS-style apps need safe schema changes aligned with JPA entities—interviewers ask how you ship DDL with code.",
+          "how": "Add `flyway-core` + JDBC driver; `spring.flyway.enabled=true`; never edit applied migrations—add V3 for fixes; baseline prod with `flyway baseline` if adopting late.",
+          "keyPoints": [
+            "Naming: V{version}__{description}.sql",
+            "CI: `mvn flyway:migrate` or migrate on app start in controlled envs",
+            "Pair with zero-downtime expand/contract for breaking changes"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How does Flyway differ from Hibernate ddl-auto=update?",
+              "answer": "Flyway is explicit versioned SQL reviewed in PRs—safe for production. ddl-auto update lets Hibernate alter schema automatically—fine for local dev only; dangerous in prod."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "application.yml + migration",
+            "code": "spring.flyway.enabled=true\nspring.jpa.hibernate.ddl-auto=validate\n\n-- V2__add_employee_department.sql\nALTER TABLE employees ADD COLUMN department_id BIGINT;\nCREATE INDEX idx_employees_department ON employees(department_id);"
+          }
+        ]
+      },
+      {
+        "id": "62",
+        "number": 62,
+        "title": "Spring Cache with Redis (@Cacheable)",
+        "priority": "🔥",
+        "theory": {
+          "what": "Spring Cache abstraction (`@Cacheable`, `@CacheEvict`, `@CachePut`) backs cache stores—often Redis via `spring-boot-starter-data-redis` and `RedisCacheManager`.",
+          "why": "Full-stack resume pairs Redis caching track with Spring—explain cache-aside at the service layer.",
+          "how": "Enable `@EnableCaching`; configure TTL per cache name; evict on writes; cache keys from method args—watch serializing entities with lazy collections.",
+          "keyPoints": [
+            "Cache names map to Redis key prefixes",
+            "Do not cache broken SQL—fix query first",
+            "@CacheEvict on update/delete methods"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "When would you avoid @Cacheable on a JPA entity method?",
+              "answer": "When returned entities have lazy associations that break outside transaction, or when data changes frequently and invalidation is error-prone—prefer caching DTOs with explicit TTL."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "@Cacheable service method",
+            "code": "@Cacheable(value = \"departments\", key = \"#id\")\npublic DepartmentDto getDepartment(Long id) {\n  return mapper.toDto(repo.findById(id).orElseThrow());\n}\n\n@CacheEvict(value = \"departments\", key = \"#id\")\npublic void updateDepartment(Long id, UpdateDeptRequest req) { ... }"
+          }
+        ]
       }
     ]
   }

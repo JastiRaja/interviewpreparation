@@ -984,6 +984,35 @@
             "code": "# Using next-intl (App Router)\n# Install: npm install next-intl\n\n# next.config.js\nconst createNextIntlPlugin = require('next-intl/plugin');\nconst withNextIntl = createNextIntlPlugin();\n\nmodule.exports = withNextIntl({\n  # config\n});\n\n# Middleware for locale detection\n# middleware.ts\nimport createMiddleware from 'next-intl/middleware';\nimport { routing } from './i18n/routing';\n\nexport default createMiddleware(routing);\n\nexport const config = {\n  matcher: ['/', '/(de|en)/:path*'],\n};\n\n# i18n/routing.ts\nimport { defineRouting } from 'next-intl/routing';\n\nexport const routing = defineRouting({\n  locales: ['en', 'de', 'fr'],\n  defaultLocale: 'en',\n});\n\n# Translation files\n# messages/en.json\n{\n  \"HomePage\": {\n    \"title\": \"Welcome\",\n    \"description\": \"Welcome to our app\"\n  }\n}\n\n# messages/de.json\n{\n  \"HomePage\": {\n    \"title\": \"Willkommen\",\n    \"description\": \"Willkommen in unserer App\"\n  }\n}\n\n# Using translations\n# app/[locale]/page.tsx\nimport { useTranslations } from 'next-intl';\n\nexport default function HomePage() {\n  const t = useTranslations('HomePage');\n  \n  return (\n    <div>\n      <h1>{t('title')}</h1>\n      <p>{t('description')}</p>\n    </div>\n  );\n}\n\n# Pages Router - next.config.js\nmodule.exports = {\n  i18n: {\n    locales: ['en', 'de', 'fr'],\n    defaultLocale: 'en',\n  },\n};\n\n# Using next-i18next\n# Install: npm install next-i18next react-i18next\n\n# public/locales/en/common.json\n{\n  \"welcome\": \"Welcome\"\n}\n\n# Using in component\nimport { useTranslation } from 'next-i18next';\n\nexport default function Component() {\n  const { t } = useTranslation('common');\n  return <h1>{t('welcome')}</h1>;\n}"
           }
         ]
+      },
+      {
+        "id": "31",
+        "number": 31,
+        "title": "Schema.org JSON-LD structured data",
+        "description": "Rich results & Anmole-style SEO",
+        "priority": "🔥",
+        "theory": {
+          "what": "Schema.org JSON-LD describes entities (Organization, Product, FAQ) in a script tag search engines parse for rich snippets.",
+          "why": "Ties to resume Next.js SEO work and interview-ready 129 project questions.",
+          "how": "App Router: inject `<script type=\"application/ld+json\">` in layout or page with serialized JSON; validate in Google Rich Results Test.",
+          "keyPoints": [
+            "Match visible on-page content",
+            "Use correct @type and required fields",
+            "LocalBusiness vs Product schemas differ"
+          ],
+          "interviewQuestions": [
+            {
+              "question": "How do you add structured data in Next.js App Router?",
+              "answer": "Build a JSON object, stringify safely, render in Server Component via script tag with type application/ld+json; avoid duplicate conflicting schemas per page."
+            }
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "JSON-LD in Server Component",
+            "code": "const jsonLd = {\n  '@context': 'https://schema.org',\n  '@type': 'Organization',\n  name: 'Anmole Commerce',\n  url: 'https://example.com',\n};\n\nexport default function Page() {\n  return (\n    <>\n      <script\n        type=\"application/ld+json\"\n        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}\n      />\n      <main>...</main>\n    </>\n  );\n}"
+          }
+        ]
       }
     ]
   }

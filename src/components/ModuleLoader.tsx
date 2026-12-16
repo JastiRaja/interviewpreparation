@@ -3,6 +3,7 @@ import type { FullStackTrack } from "../data/fullstackTrackTypes";
 import type { ModuleEntry } from "../config/moduleRegistry";
 import FullStackTrackView from "./FullStackTrackView";
 import ModuleCommandRecap from "./ModuleCommandRecap";
+import TestingKeywordsReference from "./TestingKeywordsReference";
 
 interface ModuleLoaderProps {
   entry: ModuleEntry;
@@ -73,7 +74,12 @@ export default function ModuleLoader({ entry }: ModuleLoaderProps) {
       <FullStackTrackView
         track={track}
         moduleId={entry.id}
-        renderBeforeContent={() => <ModuleCommandRecap moduleId={entry.id} />}
+        renderBeforeContent={() => (
+          <>
+            {entry.id === "testing" && <TestingKeywordsReference />}
+            <ModuleCommandRecap moduleId={entry.id} />
+          </>
+        )}
       />
     );
   }
