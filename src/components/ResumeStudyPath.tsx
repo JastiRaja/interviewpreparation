@@ -39,19 +39,31 @@ export default function ResumeStudyPath({
             </div>
             {row.note ? <p className="mt-2 text-sm leading-relaxed text-zinc-600">{row.note}</p> : null}
             <div className="mt-3 flex flex-wrap gap-2">
-              {row.links.map((link) => (
-                <button
-                  key={`${row.resumeLine}-${link.moduleId}-${link.label}`}
-                  type="button"
-                  onClick={() => {
-                    if (link.homeSectionId) onJumpToHomeSection?.(link.homeSectionId);
-                    else if (link.moduleId) onNavigate?.(link.moduleId, link.hint);
-                  }}
-                  className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-900 transition hover:bg-indigo-100"
-                >
-                  {link.label}
-                </button>
-              ))}
+              {row.links.map((link) =>
+                link.externalUrl ? (
+                  <a
+                    key={`${row.resumeLine}-${link.label}-${link.externalUrl}`}
+                    href={link.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-fuchsia-200 bg-fuchsia-50 px-3 py-1.5 text-sm font-medium text-fuchsia-900 transition hover:bg-fuchsia-100"
+                  >
+                    {link.label} ↗
+                  </a>
+                ) : (
+                  <button
+                    key={`${row.resumeLine}-${link.moduleId ?? link.homeSectionId}-${link.label}`}
+                    type="button"
+                    onClick={() => {
+                      if (link.homeSectionId) onJumpToHomeSection?.(link.homeSectionId);
+                      else if (link.moduleId) onNavigate?.(link.moduleId, link.hint);
+                    }}
+                    className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-900 transition hover:bg-indigo-100"
+                  >
+                    {link.label}
+                  </button>
+                )
+              )}
             </div>
           </div>
         ))}

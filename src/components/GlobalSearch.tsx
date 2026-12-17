@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { COMMAND_REFERENCE_BLOCKS } from "./QuickCommandReference";
+import { COMPANION_APPS } from "../data/companionApps";
 import { searchConcepts, type ConceptHit } from "../search/conceptIndex";
 
 export interface GlobalSearchTopic {
@@ -16,6 +17,7 @@ interface GlobalSearchProps {
   onSelectTopic: (id: string) => void;
   onSelectConcept: (hit: ConceptHit) => void;
   onJumpToCommandBlock: (blockId: string) => void;
+  onJumpToHomeSection?: (sectionId: string) => void;
   compact?: boolean;
 }
 
@@ -30,6 +32,7 @@ export default function GlobalSearch({
   onSelectTopic,
   onSelectConcept,
   onJumpToCommandBlock,
+  onJumpToHomeSection,
   compact,
 }: GlobalSearchProps) {
   const [query, setQuery] = useState("");
@@ -40,12 +43,13 @@ export default function GlobalSearch({
   const [conceptHits, setConceptHits] = useState<ConceptHit[]>([]);
   const [conceptSearchPending, setConceptSearchPending] = useState(false);
 
-  const { topicHits, commandHits } = useMemo(() => {
+  const { topicHits, commandHits, companionHits } = useMemo(() => {
     const q = query.trim();
     if (!q) {
       return {
         topicHits: [] as GlobalSearchTopic[],
         commandHits: [] as typeof COMMAND_REFERENCE_BLOCKS,
+        companionHits: [] as typeof COMPANION_APPS,
       };
     }
     const topicHits = topics.filter((t) =>
@@ -54,7 +58,20 @@ export default function GlobalSearch({
     const commandHits = COMMAND_REFERENCE_BLOCKS.filter((b) =>
       matches(q, b.title, b.summary, b.code.slice(0, 200))
     );
-    return { topicHits, commandHits };
+    const companionHits = COMPANION_APPS.filter((app) =>
+      matches(
+        q,
+        app.title,
+        app.shortLabel,
+        app.description,
+        app.url,
+        app.tags.join(" "),
+        "ui helper",
+        "myuihelper",
+        "jastiraja"
+      )
+    );
+    return { topicHits, commandHits, companionHits };
   }, [query, topics]);
 
   useEffect(() => {
@@ -82,7 +99,11 @@ export default function GlobalSearch({
   }, [query]);
 
   const hasResults =
-    topicHits.length > 0 || conceptHits.length > 0 || commandHits.length > 0 || conceptSearchPending;
+    topicHits.length > 0 ||
+    conceptHits.length > 0 ||
+    commandHits.length > 0 ||
+    companionHits.length > 0 ||
+    conceptSearchPending;
   const showPanel = open && query.trim().length > 0;
 
   const close = useCallback(() => {
@@ -182,6 +203,40 @@ export default function GlobalSearch({
               )}
               {!conceptSearchPending && !hasResults && (
                 <p className="px-4 py-6 text-center text-sm text-zinc-500">No matches. Try another keyword.</p>
+              )}
+              {companionHits.length > 0 && (
+                <div className="border-b border-zinc-100 pb-2">
+                  <p className="px-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    Companion apps
+                  </p>
+                  <ul>
+                    {companionHits.map((app) => (
+                      <li key={app.id}>
+                        <button
+                          type="button"
+                          role="option"
+                          className="flex w-full flex-col gap-0.5 px-4 py-2.5 text-left text-sm transition-colors hover:bg-fuchsia-50"
+                          onClick={() => {
+                            if (onJumpToHomeSection) {
+                              onJumpToHomeSection("companion-apps");
+                            } else {
+                              window.open(app.url, "_blank", "noopener,noreferrer");
+                            }
+                            close();
+                          }}
+                        >
+                          <span className="flex items-center gap-2 font-semibold text-zinc-900">
+                            <span>{app.icon}</span>
+                            <span>{app.title}</span>
+                          </span>
+                          <span className="text-xs text-zinc-500">
+                            {app.url.replace(/^https?:\/\//, "")} — tap to jump on Home, then open link
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {conceptHits.length > 0 && (
                 <div className="border-b border-zinc-100 pb-2">

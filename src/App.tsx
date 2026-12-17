@@ -4,6 +4,7 @@ import QuickCommandReference from "./components/QuickCommandReference";
 import ResumeStudyPath from "./components/ResumeStudyPath";
 import InterviewPlaybook2Yoe from "./components/InterviewPlaybook2Yoe";
 import ResumeCodingTasks from "./components/ResumeCodingTasks";
+import CompanionApps from "./components/CompanionApps";
 import GlobalSearch from "./components/GlobalSearch";
 import ModuleLoader from "./components/ModuleLoader";
 import {
@@ -194,6 +195,7 @@ export default function LearningApp() {
               onSelectTopic={(id) => handleModuleChange(id as TopicModuleId)}
               onSelectConcept={jumpToConcept}
               onJumpToCommandBlock={jumpToCommandBlock}
+              onJumpToHomeSection={jumpToHomeSection}
               compact={isTopicModule}
             />
           </div>
@@ -312,6 +314,8 @@ function HomePage({
   return (
     <div className="w-full space-y-10 sm:space-y-12">
       <ResumeStudyPath onNavigate={onNavigate} onJumpToHomeSection={onJumpToHomeSection} />
+
+      <CompanionApps />
 
       <InterviewPlaybook2Yoe onNavigate={onNavigate} onJumpToHomeSection={onJumpToHomeSection} />
 

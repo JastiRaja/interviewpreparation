@@ -7,6 +7,8 @@ export interface ResumeStudyLink {
   hint?: string;
   /** Scroll to this element id on Home (e.g. resume-live-tasks). */
   homeSectionId?: string;
+  /** Open external companion app in a new tab. */
+  externalUrl?: string;
 }
 
 export interface ResumeStudyRow {
@@ -78,6 +80,14 @@ export const RESUME_STUDY_MAP: ResumeStudyRow[] = [
       { moduleId: "react", label: "React.js" },
       { moduleId: "nextjs", label: "Next.js" },
       { moduleId: "frontendeng", label: "FE architecture" },
+      {
+        label: "My UI Helper (live examples)",
+        homeSectionId: "companion-apps",
+      },
+      {
+        label: "Open myuihelper.jastiraja.in",
+        externalUrl: "https://myuihelper.jastiraja.in",
+      },
     ],
   },
   {
@@ -86,8 +96,12 @@ export const RESUME_STUDY_MAP: ResumeStudyRow[] = [
     links: [
       { moduleId: "tailwind", label: "Tailwind CSS" },
       { moduleId: "react", label: "JSX & components (HTML in React)" },
+      {
+        label: "UI component gallery",
+        externalUrl: "https://myuihelper.jastiraja.in",
+      },
     ],
-    note: "No separate HTML/CSS course—use React fundamentals + Tailwind utilities; semantic HTML/a11y in FE Architecture.",
+    note: "No separate HTML/CSS course—use React fundamentals + Tailwind utilities; semantic HTML/a11y in FE Architecture. Practice layouts on My UI Helper.",
   },
   {
     resumeLine: "PostgreSQL, MySQL, MongoDB Atlas",
