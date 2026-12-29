@@ -487,6 +487,29 @@ message PaymentResponse {
 }`,
           },
         },
+        {
+          id: "13",
+          number: 13,
+          title: "WebSockets vs Server-Sent Events (SSE) vs Long Polling",
+          priority: "🔥 High Priority",
+          theory: {
+            what: "Real-time communication patterns beyond standard request/response HTTP: Long Polling (client repeatedly holds open HTTP requests), SSE (unidirectional server-to-client push over HTTP), and WebSockets (full-duplex bidirectional TCP connection).",
+            why: "Live chat, notifications, stock tickers, and AI token streaming require server-initiated updates without polling overhead.",
+            how: "Use SSE (`EventSource`) for one-way server streams (live feeds, LLM streaming); use WebSockets (`ws://` / `wss://`) for bidirectional real-time apps (chat, multiplayer, collaborative editors).",
+            keyPoints: [
+              "Short Polling: Client polls every N seconds — simple, high wasted bandwidth",
+              "Long Polling: Server holds HTTP request open until data is ready, then client reconnects",
+              "SSE (Server-Sent Events): Standard HTTP, automatic browser reconnect, text/event-stream, server -> client only",
+              "WebSockets: Upgrades HTTP (`101 Switching Protocols`) to persistent full-duplex TCP — lowest latency for 2-way messaging",
+            ],
+            interviewQuestions: [
+              {
+                question: "When would you choose Server-Sent Events (SSE) over WebSockets?",
+                answer: "Choose SSE when updates only flow from server to client (e.g., live notifications, dashboards, AI streaming responses) because it works over standard HTTP, auto-reconnects natively via `EventSource`, and is simpler to load-balance. Choose WebSockets when you need low-latency bidirectional communication like chat or collaborative editing.",
+              },
+            ],
+          },
+        },
       ],
     },
   ], "http"),

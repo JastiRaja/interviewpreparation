@@ -20,6 +20,7 @@ import {
   securityCliCommandGroups,
   sqlCommandGroups,
   testingCommandGroups,
+  qaBrowserCommandGroups,
   starInterviewCommandGroups,
   systemDesignInterviewCommandGroups,
   dsaInterviewCommandGroups,
@@ -147,6 +148,13 @@ export const MODULE_COMMAND_RECAP: Partial<Record<TopicModuleId, ModuleCommandRe
     title: "QA & automation CLI recap",
     subtitle: "Maven/Gradle test, Playwright, Vitest, Newman, and test database Docker.",
     groups: [...testingCommandGroups, ...postmanCommandGroups],
+  },
+  qa: {
+    id: "qa-browser-command-recap",
+    variant: "emerald",
+    title: "Browser automation cheat sheet (Selenium & Playwright)",
+    subtitle: "Page navigation, cursor/mouse actions, keyboard, dropdowns, checks/assertions, waits, and frames/tabs.",
+    groups: qaBrowserCommandGroups,
   },
   interviewready129: {
     id: "i129-study-recap",

@@ -30,7 +30,10 @@ export type TopicModuleId =
   | "csfundamentals"
   | "javafullstack"
   | "interviewready129"
-  | "testing";
+  | "testing"
+  | "qa"
+  | "javascript"
+  | "htmlcss";
 
 export type ModuleId = "home" | TopicModuleId;
 
@@ -79,6 +82,27 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     category: "frontend",
     featured: true,
     loadComponent: () => import("../components/ReactModule"),
+  },
+  {
+    kind: "track",
+    id: "javascript",
+    title: "JavaScript Core",
+    short: "JS",
+    icon: "🟨",
+    description: "Event loop, microtasks, closures, 'this' binding, prototypes, promises & debounce/throttle",
+    category: "frontend",
+    featured: true,
+    loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/javascript"), "javascriptTrack"),
+  },
+  {
+    kind: "track",
+    id: "htmlcss",
+    title: "HTML5 & Core CSS",
+    short: "HTML/CSS",
+    icon: "🧱",
+    description: "Semantic HTML, box model, specificity, positioning, Flexbox, CSS Grid & responsive design",
+    category: "frontend",
+    loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/htmlcss"), "htmlCssTrack"),
   },
   {
     kind: "legacy",
@@ -354,6 +378,18 @@ export const MODULE_REGISTRY: ModuleEntry[] = [
     category: "interview",
     featured: true,
     loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/testing"), "testingTrack"),
+  },
+  {
+    kind: "track",
+    id: "qa",
+    title: "QA & SDET (Fresher)",
+    short: "QA Prep",
+    icon: "📋",
+    description:
+      "32 fresher QA essentials: 7 principles, EP/BVA, bug lifecycle, JMeter/k6, Appium, SQL, Postman & Selenium",
+    category: "interview",
+    featured: true,
+    loadTrack: () => loadNamedTrack(() => import("../data/fullstackTracks/qa"), "qaTrack"),
   },
 ];
 

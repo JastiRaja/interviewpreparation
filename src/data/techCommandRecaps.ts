@@ -826,3 +826,76 @@ export const frontendEngCommandGroups: CommandRecapGroup[] = [
     ],
   },
 ];
+
+export const qaBrowserCommandGroups: CommandRecapGroup[] = [
+  {
+    title: "Page changes & navigation",
+    rows: [
+      { command: "driver.get(url)  |  await page.goto(url)", purpose: "Open a URL in Selenium (Java) or Playwright (JS/TS)." },
+      { command: "driver.navigate().back()  |  await page.goBack()", purpose: "Navigate back one page in browser history." },
+      { command: "driver.navigate().forward()  |  await page.goForward()", purpose: "Navigate forward one page in browser history." },
+      { command: "driver.navigate().refresh()  |  await page.reload()", purpose: "Refresh / reload the current page." },
+      { command: "driver.getCurrentUrl()  |  page.url()", purpose: "Read the current page URL." },
+      { command: "driver.getTitle()  |  await page.title()", purpose: "Read the current browser tab title." },
+      { command: "driver.close() / driver.quit()  |  page.close()", purpose: "Close current tab or quit the entire browser session." },
+    ],
+  },
+  {
+    title: "Cursor / mouse movements & clicks",
+    rows: [
+      { command: "el.click()  |  await locator.click()", purpose: "Left-click an element." },
+      { command: "actions.moveToElement(el).perform()  |  await locator.hover()", purpose: "Move cursor / hover over an element (menus, tooltips)." },
+      { command: "actions.moveByOffset(x, y).perform()  |  await page.mouse.move(x, y)", purpose: "Move mouse cursor to X, Y coordinates." },
+      { command: "actions.doubleClick(el).perform()  |  await locator.dblclick()", purpose: "Double-click an element." },
+      { command: "actions.contextClick(el).perform()  |  await locator.click({ button: \"right\" })", purpose: "Right-click (context menu) on an element." },
+      { command: "actions.dragAndDrop(src, dest).perform()  |  await src.dragTo(dest)", purpose: "Drag source element and drop onto target element." },
+    ],
+  },
+  {
+    title: "Typing & keyboard actions",
+    rows: [
+      { command: "el.sendKeys(\"text\")  |  await locator.fill(\"text\")", purpose: "Type text into an input (Playwright fill clears first)." },
+      { command: "el.clear()  |  await locator.clear()", purpose: "Clear existing text from an input field." },
+      { command: "el.sendKeys(Keys.ENTER)  |  await locator.press(\"Enter\")", purpose: "Press special keys (Enter, Tab, Escape, ArrowDown)." },
+      { command: "actions.keyDown(Keys.CONTROL).sendKeys(\"a\").keyUp(Keys.CONTROL).perform()  |  page.keyboard.press(\"Control+a\")", purpose: "Run keyboard shortcut combinations (Select All, Copy, Paste)." },
+    ],
+  },
+  {
+    title: "Dropdowns, checkboxes & scrolling",
+    rows: [
+      { command: "new Select(el).selectByVisibleText(\"India\")  |  await locator.selectOption(\"India\")", purpose: "Select option in a <select> dropdown (also selectByValue / selectByIndex)." },
+      { command: "if (!el.isSelected()) el.click()  |  await locator.check() / uncheck()", purpose: "Toggle or set checkbox / radio button state." },
+      { command: "((JavascriptExecutor)driver).executeScript(\"arguments[0].scrollIntoView(true);\", el)  |  await locator.scrollIntoViewIfNeeded()", purpose: "Scroll page until element is in the viewport." },
+      { command: "js.executeScript(\"window.scrollBy(0, 500)\")  |  await page.mouse.wheel(0, 500)", purpose: "Scroll page vertically by pixel offset." },
+      { command: "fileInput.sendKeys(\"C:\\\\file.png\")  |  await locator.setInputFiles(\"file.png\")", purpose: "Upload a file without interacting with the OS dialog." },
+    ],
+  },
+  {
+    title: "Checks & assertions (verification)",
+    rows: [
+      { command: "Assert.assertTrue(el.isDisplayed())  |  await expect(locator).toBeVisible()", purpose: "Verify element is visible on the page." },
+      { command: "ExpectedConditions.invisibilityOf(el)  |  await expect(locator).toBeHidden()", purpose: "Verify element is hidden or removed from DOM." },
+      { command: "Assert.assertTrue(el.isEnabled())  |  await expect(locator).toBeEnabled() / toBeDisabled()", purpose: "Verify button/input is enabled or disabled." },
+      { command: "Assert.assertTrue(el.isSelected())  |  await expect(locator).toBeChecked()", purpose: "Verify checkbox or radio button is selected." },
+      { command: "Assert.assertEquals(el.getText(), \"Welcome\")  |  await expect(locator).toHaveText(\"Welcome\")", purpose: "Check exact visible text (use toContainText for partial match)." },
+      { command: "Assert.assertEquals(el.getAttribute(\"value\"), \"abc\")  |  await expect(locator).toHaveValue(\"abc\")", purpose: "Check current value inside an input field." },
+      { command: "Assert.assertEquals(driver.getCurrentUrl(), url)  |  await expect(page).toHaveURL(/dashboard/)", purpose: "Verify current page URL matches expected pattern." },
+    ],
+  },
+  {
+    title: "Windows, tabs, frames & alerts",
+    rows: [
+      { command: "driver.switchTo().window(handle)  |  context.waitForEvent(\"page\")", purpose: "Switch control to a newly opened browser tab or window." },
+      { command: "driver.switchTo().frame(\"id\") / defaultContent()  |  page.frameLocator(\"#id\")", purpose: "Interact with elements inside an <iframe>." },
+      { command: "driver.switchTo().alert().accept() / dismiss()  |  page.on(\"dialog\", d => d.accept())", purpose: "Accept, dismiss, or read text from JS alert/confirm dialogs." },
+    ],
+  },
+  {
+    title: "Waits & synchronization",
+    rows: [
+      { command: "new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.visibilityOfElementLocated(by))", purpose: "Selenium Explicit Wait: poll until condition is met (avoid Thread.sleep)." },
+      { command: "await locator.waitFor({ state: \"visible\" })  |  await page.waitForURL(\"**/home\")", purpose: "Playwright explicit waits (note: click/fill/expect auto-wait by default)." },
+      { command: "await page.waitForResponse(\"**/api/users\")", purpose: "Wait for a specific backend API response to finish." },
+    ],
+  },
+];
